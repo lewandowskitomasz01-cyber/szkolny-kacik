@@ -24,3 +24,19 @@ Wszystkie treści po polsku, na poziomie 5 klasy (nie wyżej).
 - Poprawność merytoryczna przede wszystkim; zadania generowane losowo – przetestuj generator na wielu losowaniach.
 - Po każdej odpowiedzi pokazuj poprawną odpowiedź i krótkie wyjaśnienie.
 - Strona jest publiczna – żadnych danych osobowych córki.
+- Treść zgodna z polską podstawą programową klasy 5. Pytania i zadania piszemy własnymi słowami – nie przepisujemy podręczników ani zeszytów ćwiczeń.
+- Język prosty, zwracamy się do ucznia na „ty”. Bez reklam, bez linków na zewnątrz, bez logowania.
+- Wygląd: każdy materiał ma motyw kartki z zeszytu i kolor swojego przedmiotu (`hist` / `eng` / `math`). Nowy przedmiot = nowy `tone` z kolorem w `:root` i obu blokach ciemnego motywu.
+- Nie usuwaj ani nie przebudowuj istniejących materiałów bez wyraźnej prośby – córka może mieć w nich zapisane wyniki (localStorage).
+- Przy dodaniu materiału zaktualizuj też listę w `README.md`.
+
+## Testowanie przed pushem
+- Szerokość telefonu (ok. 375 px) i komputera, jasny i ciemny motyw.
+- Przejdź cały materiał do końca: odpowiedź dobra, zła i pusta; ekran wyniku; ponowne rozpoczęcie.
+- Brak błędów w konsoli; strona główna otwiera materiał przez `#id` i wraca przyciskiem „← Wróć”.
+
+## Współpraca z użytkownikiem
+- Rozmawiaj po polsku, krótko i bez żargonu – użytkownik nie musi znać kodu.
+- Jeśli nie podał tematu z podręcznika / zakresu (rozdziały, co jest na sprawdzianie), zapytaj o to przed pisaniem pytań. Może przysłać zdjęcie strony z podręcznika lub kartkówki jako wzór.
+- Push na `main` = od razu widoczne na stronie (GitHub Pages, ok. 1–2 min). Po pushu podaj link do nowego materiału (`…/szkolny-kacik/#id`).
+- Na koniec napisz w 2–3 zdaniach, co się zmieniło – bez opisywania kodu.
