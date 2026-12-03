@@ -3,367 +3,646 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skala i plan</title>
+<title>Skala</title>
 <style>
-:root{--paper:#fbfdf8;--grid:#e1ecdc;--ink:#1f2a24;--mute:#5d6b63;--green:#2f7d4f;--greenbg:#e3f3e8;--greenink:#1d4d31;
-  --yellow:#fdf0c4;--line:#cfdcd2;--ok:#2e8b57;--okbg:#e4f4ea;--bad:#c0392b;--badbg:#fbe9e7;--mid:#a86e00;--midbg:#fff4d6;--blue:#2457c5}
+:root{--paper:#fbfdf8;--grid:#e1ecdc;--margin:#e0525a;--ink:#1f2a24;--mute:#5d6b63;--card:#fff;--line:#cfdcd2;
+  --math:#2f7d4f;--mathbg:#e3f3e8;--mathink:#1d4d31;--onmath:#fff;--red:#c0392b;--focus:#2457c5;
+  --yellow:#fdf0c4;--yellowink:#6b4a00;--pinkbg:#fde7ea;--pinkink:#9b2335;
+  --ok:#2e8b57;--okbg:#e4f4ea;--okink:#1d5a37;--bad:#c0392b;--badbg:#fbe9e7;--badink:#8a2a1f;--mid:#a86e00;--midbg:#fff4d6;--midink:#6a4500;
+  --land:#eef6e8;--landline:#9cbf94;--water:#8ec5e8;--tree:#b8d9a8;--fig:#dff1e6}
+@media (prefers-color-scheme: dark){:root{--paper:#141a26;--grid:#1f2a3d;--margin:#ff7a80;--ink:#e7ecf6;--mute:#9aa7c0;--card:#1b2333;--line:#2d3a52;
+  --math:#7fd3a0;--mathbg:#1d3326;--mathink:#a8e6c0;--onmath:#0f1d15;--red:#ff8a80;--focus:#7ea6ff;
+  --yellow:#3a3220;--yellowink:#ffd98a;--pinkbg:#3a1d29;--pinkink:#ff9fb0;
+  --ok:#6fd39a;--okbg:#17321f;--okink:#a6ecc0;--bad:#ff8a80;--badbg:#3a1c1c;--badink:#ffc0b8;--mid:#f0b54a;--midbg:#352a12;--midink:#ffd98a;
+  --land:#1c2a22;--landline:#3d5c45;--water:#2f5f80;--tree:#2c4a33;--fig:#1d3326;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"DejaVu Sans",sans-serif;font-size:17px;
   background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
-header{background:var(--green);color:#fff;padding:16px 16px 14px;text-align:center}
-header h1{margin:0;font-size:clamp(21px,5vw,28px)}
+header{background:var(--math);color:var(--onmath);padding:16px 16px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,5vw,29px)}
 header p{margin:4px 0 0;opacity:.9;font-size:14px}
-main{max-width:720px;margin:0 auto;padding:14px 16px 40px}
-.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 10px;font-size:19px;color:var(--greenink)}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 8px;background:var(--card);border-bottom:2px solid var(--line)}
+.tab{font:inherit;font-size:15px;font-weight:800;border:2px solid var(--math);background:var(--card);color:var(--math);border-radius:999px;padding:7px 12px;cursor:pointer}
+@media (max-width:420px){.tab{font-size:14px;padding:6px 9px}}
+.tab.on{background:var(--math);color:var(--onmath)}
+main{max-width:720px;margin:0 auto;padding:14px 16px 48px;position:relative}
+main::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:var(--margin);opacity:.45}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:20px;color:var(--mathink)}
+h3{margin:14px 0 6px;font-size:17px;color:var(--mathink)}
+p{line-height:1.55;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.pill{font:inherit;font-size:15px;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:7px 15px;cursor:pointer;font-weight:700}
-.pill.on{background:var(--green);color:#fff}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
-.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--green)}
+.pill{font:inherit;font-size:15px;border:2px solid var(--math);background:var(--card);color:var(--math);border-radius:999px;padding:7px 15px;cursor:pointer;font-weight:700}
+.pill.on{background:var(--math);color:var(--onmath)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;line-height:1.4}
+.opt input{width:20px;height:20px;margin-top:1px;accent-color:var(--math);flex:none}
 .small{color:var(--mute);font-size:14px}
-.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 24px;cursor:pointer;background:var(--green);color:#fff;font-size:17px}
-.btn.sec{background:#fff;color:var(--green);border:2px solid var(--green)}
-.btn:focus-visible,.pill:focus-visible,.choice:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 24px;cursor:pointer;background:var(--math);color:var(--onmath);font-size:17px}
+.btn.sec{background:var(--card);color:var(--math);border:2px solid var(--math)}
+.btn.warm{background:var(--mid);color:var(--card)}
+.btn:focus-visible,.pill:focus-visible,.tab:focus-visible,.choice:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.center{justify-content:center}
 .top{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
-.bar{height:8px;background:#e4ece6;border-radius:99px;overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--green)}
-.tag{display:inline-block;background:var(--greenbg);color:var(--greenink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
-.q{font-size:18px;line-height:1.5;margin-bottom:12px}
-.q b{white-space:nowrap}
-.ans{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
-.ans label{display:flex;align-items:center;gap:8px;font-weight:600}
-.ans input{font:inherit;font-size:18px;width:130px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;text-align:right}
-.ans input:focus{outline:none;border-color:var(--green)}
-.ans input.ok{border-color:var(--ok);background:var(--okbg)} .ans input.bad{border-color:var(--bad);background:var(--badbg)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--math)}
+.tag{display:inline-block;background:var(--mathbg);color:var(--mathink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.q{font-size:18px;line-height:1.55;margin-bottom:10px}
+.q b,.nw{white-space:nowrap}
+.q ol{margin:6px 0 0;padding-left:24px}
+.inrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-weight:600}
+.inrow .lbl{min-width:0}
+.cf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.inrow input{font:inherit;font-size:18px;width:110px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;text-align:right;background:var(--card);color:var(--ink)}
+.inrow input.wide{width:140px}
+.inrow input.short{width:74px}
+.inrow input:focus{outline:none;border-color:var(--math)}
+.inrow input.ok{border-color:var(--ok);background:var(--okbg)} .inrow input.bad{border-color:var(--bad);background:var(--badbg)}
 .choices{display:grid;gap:8px}
-.choice{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink)}
-.choice.sel{border-color:var(--green);background:var(--greenbg)}
+.choice{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.choice.sel{border-color:var(--math);background:var(--mathbg)}
 .choice.ok{border-color:var(--ok);background:var(--okbg)} .choice.bad{border-color:var(--bad);background:var(--badbg)}
-.fb{border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.5;font-size:16px}
-.fb.ok{background:var(--okbg);color:#1d5a37} .fb.bad{background:var(--badbg);color:#8a2a1f} .fb.mid{background:var(--midbg);color:#6a4500}
-.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:3px 0}
-.pic{margin:4px 0 12px;max-width:100%}
-.pic svg{max-width:100%;height:auto;display:block}
-.remember{background:var(--yellow);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6;margin-bottom:14px}
-.remember b.h{color:#7a5300;font-size:17px}
-.big{font-size:46px;font-weight:900;color:var(--greenink)}
-.rev{border-top:1px solid var(--line);padding:10px 0}
-.rev .c{color:var(--ok)}.rev .y{color:var(--bad)}
-.hist{font-size:14px;color:var(--mute)}
+.fb{border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.55;font-size:16px}
+.fb.ok{background:var(--okbg);color:var(--okink)} .fb.bad{background:var(--badbg);color:var(--badink)} .fb.mid{background:var(--midbg);color:var(--midink)}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin:3px 0}
+.pic{margin:4px 0 12px;max-width:340px}
+.pic svg{width:100%;height:auto;display:block}
+.remember{background:var(--yellow);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.65;margin-bottom:14px}
+.remember b.h{color:var(--yellowink);font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.box{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:1.6}
+.box .bt{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:4px;background:var(--pinkbg);color:var(--pinkink)}
+.calc{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:15px;line-height:1.75;background:var(--mathbg);border-radius:10px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin:6px 0 10px}
+.sc span{text-align:center;font-weight:900;font-size:19px;border-radius:10px;padding:6px 4px}
+.sc .r{background:var(--pinkbg);color:var(--pinkink)} .sc .g{background:var(--mathbg);color:var(--mathink)} .sc .n{background:var(--yellow);color:var(--yellowink)}
+table.tri{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+table.tri td{padding:4px 6px;border-bottom:1px solid var(--line)} table.tri td:last-child{text-align:right;font-weight:700}
+.big{font-size:46px;font-weight:900;color:var(--mathink)}
+.rev{border-top:1px solid var(--line);padding:10px 0;line-height:1.5}
+.rev .c{color:var(--ok);font-weight:700}.rev .y{color:var(--bad)}
+.hist{font-size:14px;color:var(--mute);line-height:1.6}
+svg .t{fill:var(--ink);font:600 13px "Segoe UI",system-ui,sans-serif}
+svg .t.red{fill:var(--red)} svg .t.g{fill:var(--math)} svg .t.b{font-weight:800} svg .t.s{font-size:12px;fill:var(--mute)}
+svg .land{fill:var(--land);stroke:var(--landline);stroke-width:2}
+svg .water{fill:none;stroke:var(--water);stroke-width:7;stroke-linecap:round}
+svg .tree{fill:var(--tree)}
+svg .route{stroke:var(--red);stroke-width:3;stroke-dasharray:8 6;fill:none}
+svg .road{stroke:var(--red);stroke-width:3;fill:none;stroke-linecap:round}
+svg .dot{fill:var(--ink)}
+svg .lab{fill:var(--card);opacity:.92}
+svg .fig{fill:var(--fig);stroke:var(--math);stroke-width:2.5;stroke-linejoin:round}
+svg .ang{fill:none;stroke:var(--mute);stroke-width:1.5}
+@media (max-width:420px){.two{grid-template-columns:1fr}.inrow input{width:96px}.inrow input.short{width:66px}}
 </style>
 </head>
 <body>
-<header><h1>📏 Skala i plan</h1><p>Matematyka · klasa 5 · liczby losują się za każdym razem</p></header>
+<header><h1>📏 Skala</h1><p>Matematyka · klasa 5 · mapy, plany, powiększenia i pomniejszenia</p></header>
+<nav class="tabs" role="tablist">
+  <button class="tab" type="button" role="tab" data-t="lekcja">📖 Lekcja</button>
+  <button class="tab" type="button" role="tab" data-t="cwicz">✏️ Ćwicz</button>
+  <button class="tab" type="button" role="tab" data-t="test">✅ Sprawdzian</button>
+</nav>
 <main id="app"></main>
 <script>
 // ===================== POMOCNICZE =====================
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const NB = " ";
-// liczba po polsku: spacje w tysiącach, przecinek dziesiętny
+const r6 = x => Math.round(x * 1e6) / 1e6;
+const r1 = x => Math.round(x * 10) / 10;
+const dec = x => { const s = String(r6(x)); return s.includes(".") ? s.split(".")[1].length : 0; };
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// liczba po polsku: spacje w tysiącach (od 5 cyfr), przecinek dziesiętny
 function pl(x) {
-  x = Math.round(x * 1e6) / 1e6;
+  x = r6(x);
   let [i, d] = String(Math.abs(x)).split(".");
   if (i.length > 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, NB);
   return (x < 0 ? "−" : "") + i + (d ? "," + d : "");
 }
-const scaleTxt = n => `1${NB}:${NB}${pl(n)}`;
-function parseNum(s) {
-  s = String(s).trim().replace(/\s| /g, "").replace(",", ".");
-  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
-  return parseFloat(s);
+const sc = (a, b) => `${pl(a)}${NB}:${NB}${pl(b)}`;
+const S1 = n => sc(1, n);
+// mm -> „4 cm 2 mm”
+function cmmm(mm) { mm = r6(mm); const c = Math.floor(mm / 10), m = r6(mm - c * 10); if (!c) return `${pl(m)}${NB}mm`; return m ? `${pl(c)}${NB}cm ${pl(m)}${NB}mm` : `${pl(c)}${NB}cm`; }
+// cm -> „4 m 65 cm”
+function mcm(cm) { cm = r6(cm); const m = Math.floor(cm / 100), c = r6(cm - m * 100); if (!m) return `${pl(c)}${NB}cm`; return c ? `${pl(m)}${NB}m ${pl(c)}${NB}cm` : `${pl(m)}${NB}m`; }
+const cmd = mm => `${pl(mm / 10)}${NB}cm`;            // mm -> „3,5 cm”
+const u = (x, unit) => `${pl(x)}${NB}${unit}`;
+// zapis odległości na mapie: „4 cm 2 mm” albo „4,2 cm”
+const mapLen = mm => (mm % 10 && Math.random() < .4) ? cmd(mm) : cmmm(mm);
+// zamiana zapisu „x cm y mm” -> „x,y cm” (krok rozwiązania)
+const toCmStep = (txt, mm) => txt === cmd(mm) ? "" : `Zamieniamy: ${txt} = ${cmd(mm)}.`;
+// cm -> km krok po kroku
+function cmToKm(cm) { const m = cm / 100, k = m / 1000; return `${pl(cm)}${NB}cm = ${pl(m)}${NB}m = ${pl(k)}${NB}km`; }
+function realOut(mm) { // odległość w terenie: km (jeśli ładnie) albo m
+  const k = r6(mm / 1e6);
+  if (k >= 1 && dec(k) <= 2) return { unit: "km", val: k, txt: u(k, "km"), conv: `${cmToKm(mm / 10)}` };
+  return { unit: "m", val: r6(mm / 1000), txt: u(mm / 1000, "m"), conv: `${pl(mm / 10)}${NB}cm = ${pl(mm / 1000)}${NB}m` };
 }
-const same = (a, b) => Math.abs(a - b) < 1e-6;
-const UNIT = { km: 100000, m: 100, cm: 1, mm: 0.1 };      // ile cm w jednostce
-const toUnit = (cm, u) => Math.round(cm / UNIT[u] * 1e6) / 1e6;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-// zamiana cm -> jednostka w krokach rozwiązania
-function convStep(cm, u) {
-  if (u === "cm") return "";
-  if (u === "m") return `${pl(cm)} cm = ${pl(toUnit(cm, "m"))} m (1 m = 100 cm, więc dzielimy przez 100)`;
-  if (u === "km") return `${pl(cm)} cm = ${pl(toUnit(cm, "km"))} km (1 km = 100${NB}000 cm, więc dzielimy przez 100${NB}000)`;
-  if (u === "mm") return `${pl(cm)} cm = ${pl(toUnit(cm, "mm"))} mm`;
+// pola odpowiedzi
+const IN = (label, unit, ans, cls) => ({ label, unit, ans, cls });
+const CM_MM = (label, ansMm) => ({ label, comp: [["cm", 10], ["mm", 1]], ans: ansMm });
+const M_CM = (label, ansCm) => ({ label, comp: [["m", 100], ["cm", 1]], ans: ansCm });
+const SCALE = (label, n) => ({ label: (label ? label + " " : "") + "1" + NB + ":", pre: label && label !== "Skala:" ? label + " " : "", unit: "", ans: n, scale: true, cls: "wide" });
+function ansTxt(inp) {
+  if (inp.comp) return inp.comp[0][0] === "cm" ? cmmm(inp.ans) : mcm(inp.ans);
+  if (inp.scale) return S1(inp.ans);
+  return inp.unit ? u(inp.ans, inp.unit) : pl(inp.ans);
 }
-// najlepsza jednostka dla odległości w terenie
-const realUnit = cm => (cm >= 100000 ? "km" : "m");
 
-// ===================== DANE DO TREŚCI =====================
-const PLACES = ["Dębowo", "Lipki", "Zalesie", "Brzozów", "Kamionka", "Olszyny", "Stawki", "Górki", "Jabłonna", "Wierzbica", "Modrzew", "Sosnówka"];
-const KIDS = [["Ola","zmierzyła"],["Zosia","zmierzyła"],["Kuba","zmierzył"],["Antek","zmierzył"],["Maja","zmierzyła"],["Lena","zmierzyła"],["Staś","zmierzył"],["Hania","zmierzyła"],["Franek","zmierzył"],["Julka","zmierzyła"]];
-const PAIR = () => { const [a, b] = shuffle(PLACES); return [a, b]; };
-const BUGS = [["mrówka", 6], ["biedronka", 8], ["mucha", 7], ["pszczoła", 14], ["osa", 18], ["chrabąszcz", 25], ["konik polny", 30], ["pchła", 2], ["komar", 5], ["ziarnko ryżu", 6]];
-const ROOMS = ["pokój", "kuchnia", "łazienka", "przedpokój", "pokój Oli", "salon", "klasa", "garaż"];
-const ITEMS = [["łóżko", 200], ["biurko", 120], ["szafa", 150], ["stół", 160], ["kanapa", 220], ["dywan", 250], ["regał", 90], ["wanna", 170]];
-
-const MAP_SCALES = {
-  1: [100, 200, 500, 1000, 2000, 5000],
-  2: [10000, 20000, 25000, 50000, 100000],
-  3: [20000, 25000, 50000, 100000, 200000, 250000, 500000, 1000000]
-};
-const PLAN_SCALES = { 1: [50, 100], 2: [20, 25, 50, 100], 3: [20, 25, 50, 100, 200] };
+// ===================== DANE =====================
+const PLACES = ["Dębowo", "Lipki", "Zalesie", "Brzozów", "Kamionka", "Olszyny", "Stawki", "Górki", "Jabłonna", "Wierzbica", "Modrzewie", "Sosnówka", "Malinowo", "Jeziorki", "Przylesie", "Kalinówka"];
+const MAP_N = [10000, 20000, 25000, 50000, 100000, 110000, 120000, 150000, 200000, 250000, 300000, 400000, 500000, 600000, 750000, 1000000, 2000000, 2500000, 4000000, 5000000];
+const T = (x, y, t, cls = "", anchor = "middle") => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}" class="t ${cls}">${t}</text>`;
+// dopasuj punkty do pola rysunku
+function fit(pts, W, H, pad, padY = pad) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const mx = Math.min(...xs), Mx = Math.max(...xs), my = Math.min(...ys), My = Math.max(...ys);
+  const s = Math.min((W - 2 * pad) / ((Mx - mx) || 1), (H - 2 * padY) / ((My - my) || 1));
+  const ox = (W - (Mx - mx) * s) / 2, oy = (H - (My - my) * s) / 2;
+  return pts.map(([x, y]) => [r1(ox + (x - mx) * s), r1(oy + (y - my) * s)]);
+}
 
 // ===================== OBRAZKI =====================
-function mapSvg(d, label, scaleN) {
-  const x1 = 50, x2 = 270;
-  return `<div class="pic"><svg viewBox="0 0 320 130" width="320" role="img" aria-label="Mapa z odcinkiem ${label}">
-  <rect x="2" y="2" width="316" height="126" rx="10" fill="#eef6e8" stroke="#9cbf94" stroke-width="2"/>
-  <path d="M10 100 C60 80 90 115 150 95 S250 70 310 90" fill="none" stroke="#8ec5e8" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="230" cy="35" r="14" fill="#b8d9a8"/><circle cx="250" cy="42" r="11" fill="#a6cf93"/><circle cx="85" cy="30" r="10" fill="#b8d9a8"/>
-  <line x1="${x1}" y1="62" x2="${x2}" y2="62" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 6"/>
-  <circle cx="${x1}" cy="62" r="7" fill="#1f2a24"/><circle cx="${x2}" cy="62" r="7" fill="#1f2a24"/>
-  <text x="${x1}" y="88" font-size="14" text-anchor="middle" fill="#1f2a24" font-family="sans-serif">${d[0]}</text>
-  <text x="${x2}" y="88" font-size="14" text-anchor="middle" fill="#1f2a24" font-family="sans-serif">${d[1]}</text>
-  <rect x="${(x1 + x2) / 2 - 40}" y="40" width="80" height="20" rx="5" fill="#fff"/>
-  <text x="${(x1 + x2) / 2}" y="55" font-size="15" font-weight="bold" text-anchor="middle" fill="#c0392b" font-family="sans-serif">${label}</text>
-  ${scaleN ? `<text x="310" y="122" font-size="12" text-anchor="end" fill="#3b5b3f" font-family="sans-serif">skala ${scaleTxt(scaleN)}</text>` : ""}
-  </svg></div>`;
+function mapPic(A, B, label, n) {
+  return `<div class="pic"><svg viewBox="0 0 320 130" role="img" aria-label="Mapa: ${A} – ${B}, ${label}">
+  <rect x="2" y="2" width="316" height="126" rx="10" class="land"/>
+  <path d="M10 112 C60 94 90 127 150 108 S250 88 310 106" class="water"/>
+  <circle cx="232" cy="30" r="13" class="tree"/><circle cx="252" cy="38" r="10" class="tree"/><circle cx="86" cy="28" r="10" class="tree"/>
+  <line x1="50" y1="62" x2="270" y2="62" class="route"/>
+  <circle cx="50" cy="62" r="6" class="dot"/><circle cx="270" cy="62" r="6" class="dot"/>
+  ${T(50, 87, A)}${T(270, 87, B)}
+  <rect x="105" y="39" width="110" height="20" rx="5" class="lab"/>${T(160, 54, label, "red b")}
+  ${n ? T(310, 122, "skala " + S1(n), "s", "end") : ""}</svg></div>`;
 }
-function roomSvg(name, wLabel, hLabel, ratio) {
-  const W = 220, H = Math.max(80, Math.min(170, Math.round(220 * ratio)));
-  return `<div class="pic"><svg viewBox="0 0 320 ${H + 50}" width="320" role="img" aria-label="Plan: ${name}">
-  <rect x="50" y="15" width="${W}" height="${H}" fill="#fff" stroke="#1f2a24" stroke-width="4"/>
-  <line x1="50" y1="15" x2="50" y2="${15 + H}" stroke="#1f2a24" stroke-width="4"/>
-  <path d="M${50 + W - 60} ${15 + H} a40 40 0 0 1 40 -40" fill="none" stroke="#999" stroke-width="1.5"/>
-  <text x="${50 + W / 2}" y="${15 + H / 2 + 5}" font-size="15" text-anchor="middle" fill="#5d6b63" font-family="sans-serif">${name}</text>
-  <text x="${50 + W / 2}" y="${H + 40}" font-size="14" text-anchor="middle" fill="#2f7d4f" font-weight="bold" font-family="sans-serif">${wLabel}</text>
-  <text x="38" y="${15 + H / 2}" font-size="14" text-anchor="end" fill="#2f7d4f" font-weight="bold" font-family="sans-serif" dominant-baseline="middle">${hLabel}</text>
-  </svg></div>`;
+// wielokąt z podpisanymi bokami (labels[i] = bok od wierzchołka i do i+1)
+function polyPic(raw, labels, names, extra = "") {
+  const H = 200, p = fit(raw, 320, H, 78, 30);
+  const gx = p.reduce((s, q) => s + q[0], 0) / p.length, gy = p.reduce((s, q) => s + q[1], 0) / p.length;
+  let out = `<polygon points="${p.map(q => q.join(",")).join(" ")}" class="fig"/>`;
+  p.forEach((q, i) => {
+    const nq = p[(i + 1) % p.length];
+    if (labels[i]) {
+      const mx = (q[0] + nq[0]) / 2, my = (q[1] + nq[1]) / 2;
+      let dx = nq[1] - q[1], dy = -(nq[0] - q[0]); const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L; // prostopadle do boku…
+      if (dx * (mx - gx) + dy * (my - gy) < 0) { dx = -dx; dy = -dy; }                                  // …na zewnątrz figury
+      const an = dx > .4 ? "start" : dx < -.4 ? "end" : "middle", off = an === "middle" ? 15 : 8;
+      out += T(mx + dx * off, my + dy * off + (an === "middle" ? (dy > 0 ? 9 : 0) : 5), labels[i], "g b", an);
+    }
+    if (names) { let dx = q[0] - gx, dy = q[1] - gy; const L = Math.hypot(dx, dy) || 1; out += T(q[0] + dx / L * 14, q[1] + dy / L * 14 + 5, names[i], "b"); }
+  });
+  return `<div class="pic"><svg viewBox="0 0 320 ${H}" role="img" aria-label="Rysunek figury">${out}${extra}</svg></div>`;
+}
+function trianglePic(a, b, c, labels) { // a=BC, b=CA, c=AB
+  const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x));
+  return polyPic([[0, y], [c, y], [x, 0]], [labels[2], labels[0], labels[1]], ["A", "B", "C"]);
+}
+function trapezPic(t, h, bottom, labels) { // prostokątny: A dół-lewy, B dół-prawy, C góra-prawy, D góra-lewy
+  return polyPic([[0, h], [bottom, h], [t, 0], [0, 0]], [labels.bottom, labels.slant, labels.top, labels.h], ["A", "B", "C", "D"]);
+}
+// mapka z kilkoma miejscowościami połączonymi odcinkami
+function chainPic(names, lens, labels, n) {
+  // zygzak: w dół, w górę, w dół (rysunek poglądowy – liczą się podpisy)
+  const dirs = [R(25, 40), R(-45, -30), R(25, 40)];
+  let pts = [[0, 0]];
+  lens.forEach((L, i) => { const a = dirs[i] * Math.PI / 180, q = pts[pts.length - 1], D = 45 + L; pts.push([q[0] + Math.cos(a) * D, q[1] + Math.sin(a) * D]); });
+  const W = 320, H = 210, p = fit(pts, W, H, 40, 50);
+  let out = `<rect x="2" y="2" width="316" height="206" rx="10" class="land"/><path d="M8 190 C80 170 120 200 200 185 S290 165 312 178" class="water"/>`;
+  out += `<polyline points="${p.map(q => q.join(",")).join(" ")}" class="road"/>`;
+  for (let i = 0; i < lens.length; i++) {
+    const A = p[i], B = p[i + 1]; const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const lx = mx, ly = my + 5, w = labels[i].length * 6.8 + 8;   // podpis na środku odcinka
+    out += `<rect x="${r1(lx - w / 2)}" y="${r1(ly - 14)}" width="${r1(w)}" height="18" rx="4" class="lab"/>` + T(lx, ly, labels[i], "red b");
+  }
+  p.forEach((q, i) => { out += `<circle cx="${q[0]}" cy="${q[1]}" r="5.5" class="dot"/>`; const up = i % 2 === 0; out += T(q[0], q[1] + (up ? -11 : 22), names[i], "b"); });
+  out += T(310, 202, "skala " + S1(n), "s", "end");
+  return `<div class="pic"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapka: ${names.join(", ")}">${out}</svg></div>`;
 }
 
-// ===================== GENERATORY =====================
-// Każdy zwraca: { cat, tag, q (html), pic?, inputs:[{label, unit, ans}] | choices+correct, steps:[...] }
+// ===================== GENERATORY ZADAŃ =====================
+// Każdy zwraca: { tag, q, pic?, inputs:[…] albo choices+correct, steps:[…] }
 const GEN = {
-  // 1 cm na mapie to ile w terenie
-  jednostka(lv) {
-    const n = pick(MAP_SCALES[lv]); const u = realUnit(n);
-    return { cat: "zapis", tag: "Co oznacza skala?",
-      q: `Mapa ma skalę <b>${scaleTxt(n)}</b>. Jaką odległość w terenie oznacza <b>1 cm</b> na tej mapie?`,
-      inputs: [{ label: "1 cm na mapie to", unit: u, ans: toUnit(n, u) }],
-      steps: [`Skala ${scaleTxt(n)} znaczy: 1 cm na mapie to ${pl(n)} cm w terenie.`, convStep(n, u)] };
-  },
-  // odległość w terenie z mapy
-  teren(lv) {
-    const n = pick(MAP_SCALES[lv]);
-    let d, dTxt, dCm;
-    if (lv === 3 && Math.random() < .5) { if (Math.random() < .5) { d = R(2, 9) + .5; dTxt = `${pl(d)} cm`; dCm = d; } else { const mm = R(3, 19) * 5; dTxt = `${mm} mm`; dCm = mm / 10; } }
-    else { d = lv === 1 ? R(2, 9) : R(2, 12); dTxt = `${d} cm`; dCm = d; }
-    const realCm = dCm * n; const u = realUnit(realCm);
-    const [A, B] = PAIR(); const kid = pick(KIDS);
-    const q = pick([
-      `Na mapie w skali <b>${scaleTxt(n)}</b> odległość między miejscowościami ${A} i ${B} wynosi <b>${dTxt}</b>. Jaka jest ta odległość w rzeczywistości?`,
-      `${kid[0]} ${kid[1]} na mapie w skali <b>${scaleTxt(n)}</b> trasę wycieczki: <b>${dTxt}</b>. Ile wynosi ta trasa naprawdę?`,
-      `Na planie w skali <b>${scaleTxt(n)}</b> droga od domu do szkoły ma <b>${dTxt}</b>. Jak długa jest ta droga w rzeczywistości?`
-    ]);
-    const steps = [];
-    if (dTxt.endsWith("mm")) steps.push(`Najpierw zamieniamy: ${dTxt} = ${pl(dCm)} cm.`);
-    steps.push(`1 cm na mapie to ${pl(n)} cm w terenie, więc ${pl(dCm)} cm to ${pl(dCm)} · ${pl(n)} = ${pl(realCm)} cm.`);
-    steps.push(convStep(realCm, u));
-    return { cat: "mapa", tag: "Odległość w terenie", q, pic: mapSvg([A, B], dTxt, n),
-      inputs: [{ label: "W rzeczywistości", unit: u, ans: toUnit(realCm, u) }], steps };
-  },
-  // odległość na mapie z terenu
-  mapa(lv) {
-    const n = pick(MAP_SCALES[lv]);
-    const half = lv === 3 && Math.random() < .5;
-    const d = half ? R(1, 9) + .5 : (lv === 1 ? R(2, 9) : R(2, 15));
-    const realCm = d * n; const u = realUnit(realCm); const realTxt = `${pl(toUnit(realCm, u))} ${u}`;
-    const [A, B] = PAIR();
-    const askMm = lv === 3 && !half && Math.random() < .3;
-    const q = pick([
-      `Odległość między ${A} a ${B} w rzeczywistości wynosi <b>${realTxt}</b>. Ile centymetrów będzie miała na mapie w skali <b>${scaleTxt(n)}</b>?`,
-      `Ścieżka rowerowa ma długość <b>${realTxt}</b>. Jaką długość będzie miała na mapie w skali <b>${scaleTxt(n)}</b>?`,
-      `Most ma w rzeczywistości <b>${realTxt}</b> długości. Ile będzie miał na mapie w skali <b>${scaleTxt(n)}</b>?`
-    ]);
-    const steps = [];
-    if (u !== "cm") steps.push(`Zamieniamy na centymetry: ${realTxt} = ${pl(realCm)} cm.`);
-    steps.push(`Każde ${pl(n)} cm w terenie to 1 cm na mapie, więc dzielimy: ${pl(realCm)} : ${pl(n)} = ${pl(d)} cm.`);
-    if (askMm) steps.push(`${pl(d)} cm = ${pl(d * 10)} mm.`);
-    return { cat: "mapa", tag: "Odległość na mapie", q: q + (askMm ? " Podaj wynik w milimetrach." : ""), pic: mapSvg([A, B], "? cm", n),
-      inputs: [{ label: "Na mapie", unit: askMm ? "mm" : "cm", ans: askMm ? d * 10 : d }], steps };
-  },
-  // jaka to skala
-  jakaSkala(lv) {
-    const n = pick(MAP_SCALES[lv]); const d = lv === 1 ? R(2, 6) : R(2, 10);
-    const realCm = d * n; const u = realUnit(realCm); const realTxt = `${pl(toUnit(realCm, u))} ${u}`;
-    return { cat: "zapis", tag: "Wyznacz skalę",
-      q: `Odcinek o długości <b>${d} cm</b> na mapie oznacza <b>${realTxt}</b> w terenie. W jakiej skali jest ta mapa?`,
-      inputs: [{ label: "Skala 1 :", unit: "", ans: n }],
-      steps: [`Zamieniamy na centymetry: ${realTxt} = ${pl(realCm)} cm.`, `${d} cm na mapie to ${pl(realCm)} cm w terenie, więc 1 cm to ${pl(realCm)} : ${d} = ${pl(n)} cm.`, `Skala: ${scaleTxt(n)}.`] };
-  },
-  // skala mianowana <-> liczbowa
-  mianowana(lv) {
-    const n = pick(MAP_SCALES[lv]); const u = realUnit(n); const v = toUnit(n, u);
+  // --- powiększanie i pomniejszanie ---
+  odcinek() {
+    const enl = Math.random() < .45, k = enl ? pick([2, 3, 4, 5]) : pick([2, 3, 4, 5, 10]);
+    let L; // rzeczywista długość w mm
+    if (enl) L = R(8, 60); else do { L = R(20, 240); } while (L % k || L / k < 5);
+    const D = enl ? L * k : L / k; const S = enl ? sc(k, 1) : S1(k);
+    const rule = enl ? `Skala ${S} jest powiększająca – rysunek jest ${k} razy większy od rzeczywistości.` : `Skala ${S} jest pomniejszająca – rysunek jest ${k} razy mniejszy od rzeczywistości.`;
     if (Math.random() < .5) {
-      return { cat: "zapis", tag: "Zamień zapis skali",
-        q: `Na mapie napisano: <b>1 cm – ${pl(v)} ${u}</b>. Zapisz tę skalę liczbowo.`,
-        inputs: [{ label: "Skala 1 :", unit: "", ans: n }],
-        steps: [`${pl(v)} ${u} = ${pl(n)} cm.`, `1 cm na mapie to ${pl(n)} cm w terenie, więc skala to ${scaleTxt(n)}.`] };
+      return { tag: "Odcinek w skali", q: `Odcinek AB ma w rzeczywistości długość <b>${cmmm(L)}</b>. Jaką długość będzie miał ten odcinek narysowany w skali <b>${S}</b>?`,
+        inputs: [CM_MM("Na rysunku:", D)],
+        steps: [rule, L >= 10 ? `Zamieniamy na milimetry: ${cmmm(L)} = ${pl(L)}${NB}mm.` : "",
+          enl ? `${pl(L)}${NB}mm · ${k} = ${pl(D)}${NB}mm = ${cmmm(D)}.` : `${pl(L)}${NB}mm : ${k} = ${pl(D)}${NB}mm = ${cmmm(D)}.`] };
     }
-    return { cat: "zapis", tag: "Zamień zapis skali",
-      q: `Zapisz skalę <b>${scaleTxt(n)}</b> w postaci „1 cm – … ${u}”.`,
-      inputs: [{ label: "1 cm –", unit: u, ans: v }],
-      steps: [`1 cm na mapie to ${pl(n)} cm w terenie.`, convStep(n, u)] };
+    return { tag: "Odcinek w skali", q: `Odcinek CD narysowano w skali <b>${S}</b>. Na rysunku ma on długość <b>${cmmm(D)}</b>. Jaka jest jego rzeczywista długość?`,
+      inputs: [CM_MM("W rzeczywistości:", L)],
+      steps: [rule, D >= 10 ? `Zamieniamy na milimetry: ${cmmm(D)} = ${pl(D)}${NB}mm.` : "",
+        enl ? `Rzeczywisty odcinek jest ${k} razy krótszy: ${pl(D)}${NB}mm : ${k} = ${pl(L)}${NB}mm = ${cmmm(L)}.` : `Rzeczywisty odcinek jest ${k} razy dłuższy: ${pl(D)}${NB}mm · ${k} = ${pl(L)}${NB}mm = ${cmmm(L)}.`] };
   },
-  // plan pokoju
-  plan(lv) {
-    const k = pick(PLAN_SCALES[lv]); const name = pick(ROOMS);
-    // wymiary tak, by wynik był liczbą całkowitą (lub ,5 na poziomie 3)
-    const step = lv === 3 ? k / 2 : k;  // w cm
-    let a, b; do { a = R(2, 9) * 100 + (lv >= 2 ? pick([0, 0, 50]) : 0); b = R(2, 7) * 100 + (lv >= 2 ? pick([0, 0, 50]) : 0); } while (a % step || b % step || a === b);
-    if (a < b) [a, b] = [b, a];
-    const pa = a / k, pb = b / k;
-    if (lv === 3 && Math.random() < .5) {
-      return { cat: "plan", tag: "Plan mieszkania", pic: roomSvg(name, `${pl(pa)} cm`, `${pl(pb)} cm`, b / a),
-        q: `Na planie w skali <b>${scaleTxt(k)}</b> ${name} ma wymiary <b>${pl(pa)} cm</b> na <b>${pl(pb)} cm</b>. Jakie są prawdziwe wymiary?`,
-        inputs: [{ label: "Długość", unit: "m", ans: a / 100 }, { label: "Szerokość", unit: "m", ans: b / 100 }],
-        steps: [`Mnożymy przez ${k}: ${pl(pa)} · ${k} = ${pl(a)} cm = ${pl(a / 100)} m.`, `${pl(pb)} · ${k} = ${pl(b)} cm = ${pl(b / 100)} m.`] };
-    }
-    return { cat: "plan", tag: "Plan mieszkania", pic: roomSvg(name, `${pl(a / 100)} m`, `${pl(b / 100)} m`, b / a),
-      q: `${name[0].toUpperCase() + name.slice(1)} ma wymiary <b>${pl(a / 100)} m</b> na <b>${pl(b / 100)} m</b>. Jakie wymiary będzie mieć na planie w skali <b>${scaleTxt(k)}</b>?`,
-      inputs: [{ label: "Długość", unit: "cm", ans: pa }, { label: "Szerokość", unit: "cm", ans: pb }],
-      steps: [`Zamieniamy na centymetry: ${pl(a / 100)} m = ${pl(a)} cm, ${pl(b / 100)} m = ${pl(b)} cm.`, `Skala ${scaleTxt(k)}: dzielimy przez ${k}.`, `${pl(a)} : ${k} = ${pl(pa)} cm, ${pl(b)} : ${k} = ${pl(pb)} cm.`] };
-  },
-  // mebel na planie
-  mebel(lv) {
-    const k = pick(PLAN_SCALES[Math.min(lv, 2)]); let [it, L] = pick(ITEMS);
-    while (L % k && lv < 3) { [it, L] = pick(ITEMS); }
-    const p = L / k;
-    if (Math.random() < .5) return { cat: "plan", tag: "Plan mieszkania",
-      q: `${it[0].toUpperCase() + it.slice(1)} ma długość <b>${pl(L / 100)} m</b>. Jaką długość będzie mieć na planie w skali <b>${scaleTxt(k)}</b>?`,
-      inputs: [{ label: "Na planie", unit: "cm", ans: p }],
-      steps: [`${pl(L / 100)} m = ${L} cm.`, `${L} : ${k} = ${pl(p)} cm.`] };
-    return { cat: "plan", tag: "Plan mieszkania",
-      q: `Na planie w skali <b>${scaleTxt(k)}</b> ${it} ma długość <b>${pl(p)} cm</b>. Jaka jest jego prawdziwa długość w centymetrach?`,
-      inputs: [{ label: "Naprawdę", unit: "cm", ans: L }],
-      steps: [`Skala ${scaleTxt(k)}: 1 cm na planie to ${k} cm naprawdę.`, `${pl(p)} · ${k} = ${L} cm (czyli ${pl(L / 100)} m).`] };
-  },
-  // powiększenie k:1
-  powiekszenie(lv) {
-    const k = pick(lv === 1 ? [2, 3, 5, 10] : [2, 3, 4, 5, 10]); const [bug, mm] = pick(BUGS);
-    const big = k * mm;
-    if (lv === 1 || Math.random() < .5) return { cat: "powiekszenie", tag: "Powiększenie",
-      q: `${bug[0].toUpperCase() + bug.slice(1)} ma długość <b>${mm} mm</b>. Narysowano ją w skali <b>${k}${NB}:${NB}1</b>. Jaką długość ma na rysunku?`,
-      inputs: [{ label: "Na rysunku", unit: "mm", ans: big }],
-      steps: [`Skala ${k} : 1 oznacza, że rysunek jest ${k} razy WIĘKSZY niż w rzeczywistości.`, `${mm} · ${k} = ${big} mm${big >= 10 ? ` (czyli ${pl(big / 10)} cm)` : ""}.`] };
-    const unitCm = big % 10 === 0 && Math.random() < .5;
-    return { cat: "powiekszenie", tag: "Powiększenie",
-      q: `Na rysunku w skali <b>${k}${NB}:${NB}1</b> ${bug} ma długość <b>${unitCm ? pl(big / 10) + " cm" : big + " mm"}</b>. Jaka jest jej prawdziwa długość?`,
-      inputs: [{ label: "Naprawdę", unit: "mm", ans: mm }],
-      steps: [unitCm ? `${pl(big / 10)} cm = ${big} mm.` : "", `Rysunek jest ${k} razy większy, więc dzielimy: ${big} : ${k} = ${mm} mm.`] };
-  },
-  // pytania z wyborem
-  wybor(lv) {
+  wybor() {
     const t = R(1, 4);
-    if (t <= 2) {
-      const sc = shuffle(MAP_SCALES[Math.max(2, lv)]).slice(0, 3);
-      const mostDetail = Math.min(...sc), biggestDist = Math.max(...sc);
-      const want = t === 1 ? mostDetail : biggestDist;
-      return { cat: "wybor", tag: "Wybierz odpowiedź",
-        q: t === 1 ? "Która mapa jest <b>najdokładniejsza</b> (widać na niej najwięcej szczegółów)?" : "Na której mapie <b>1 cm oznacza największą odległość</b> w terenie?",
-        choices: sc.map(scaleTxt), correct: sc.indexOf(want),
-        steps: t === 1 ? [`Im mniejsza liczba po dwukropku, tym mniejsza odległość mieści się w 1 cm, więc mapa jest dokładniejsza. Najdokładniejsza: ${scaleTxt(want)}.`]
-                       : [`Im większa liczba po dwukropku, tym większą odległość oznacza 1 cm. Największa: ${scaleTxt(want)}.`] };
+    if (t === 1 || t === 2) {
+      const big = t === 1, k = R(2, 6);
+      const good = big ? sc(k, 1) : S1(k);
+      const pool = big ? [S1(k), "1" + NB + ":" + NB + "1", S1(R(2, 9) * 10), S1(k + 1), S1(100)] : [sc(k, 1), "1" + NB + ":" + NB + "1", sc(k + 1, 1), sc(10, 1)];
+      const ch = shuffle([good, ...shuffle([...new Set(pool)].filter(x => x !== good)).slice(0, 3)]);
+      return { tag: "Wybierz odpowiedź", q: `Która z tych skal jest <b>${big ? "powiększająca" : "pomniejszająca"}</b>?`, choices: ch, correct: ch.indexOf(good),
+        steps: [big ? `Skala powiększająca ma większą liczbę na początku, np. ${good} – rysunek jest ${k} razy większy od rzeczywistości.` : `Skala pomniejszająca ma 1 na początku i większą liczbę na końcu, np. ${good} – rysunek jest ${k} razy mniejszy od rzeczywistości.`, "Skala 1 : 1 oznacza rzeczywiste wymiary – ani nie powiększa, ani nie pomniejsza."] };
     }
     if (t === 3) {
-      const k = pick([2, 3, 4, 5, 10]);
-      const opts = [`rysunek jest ${k} razy większy niż przedmiot`, `rysunek jest ${k} razy mniejszy niż przedmiot`, `rysunek ma taką samą wielkość jak przedmiot`, `1 cm na rysunku to ${k} m w rzeczywistości`];
-      return { cat: "wybor", tag: "Wybierz odpowiedź", q: `Skala <b>${k}${NB}:${NB}1</b> oznacza, że…`, choices: opts, correct: 0,
-        steps: [`Pierwsza liczba dotyczy rysunku, druga rzeczywistości. ${k} : 1 – na rysunku ${k} razy więcej, czyli powiększenie.`] };
+      const k = pick([2, 3, 4, 5, 10, 100]), enl = k <= 5 && Math.random() < .5;
+      const S = enl ? sc(k, 1) : S1(k);
+      const good = enl ? `${k} razy większy od rzeczywistości` : `${k} razy mniejszy od rzeczywistości`;
+      const ch = shuffle([good, enl ? `${k} razy mniejszy od rzeczywistości` : `${k} razy większy od rzeczywistości`, "taki sam jak w rzeczywistości", `o ${k}${NB}cm ${enl ? "większy" : "mniejszy"} od rzeczywistości`]);
+      return { tag: "Wybierz odpowiedź", q: `Przedmiot narysowano w skali <b>${S}</b>. Rysunek jest…`, choices: ch, correct: ch.indexOf(good),
+        steps: [`Pierwsza liczba w skali dotyczy rysunku, a druga – rzeczywistości.`, `${S}: ${enl ? `${k} cm na rysunku to 1 cm naprawdę, więc rysunek jest ${k} razy większy` : `1 cm na rysunku to ${k} cm naprawdę, więc rysunek jest ${k} razy mniejszy`}.`] };
     }
-    const n = pick(MAP_SCALES[Math.max(2, lv)]); const u = realUnit(n); const v = toUnit(n, u);
-    const wrong = shuffle([`1 cm – ${pl(v * 10)} ${u}`, `1 cm – ${pl(v / 10)} ${u}`, `1 m – ${pl(v)} ${u}`]).slice(0, 2);
-    const ch = shuffle([`1 cm – ${pl(v)} ${u}`, ...wrong]);
-    return { cat: "wybor", tag: "Wybierz odpowiedź", q: `Który zapis oznacza to samo co skala <b>${scaleTxt(n)}</b>?`, choices: ch, correct: ch.indexOf(`1 cm – ${pl(v)} ${u}`),
-      steps: [`1 cm na mapie to ${pl(n)} cm w terenie.`, convStep(n, u)] };
+    const k = pick([2, 3, 4, 5]), enl = Math.random() < .5;
+    let L; do { L = R(6, 40); } while (!enl && (L * k) > 250);
+    const real = enl ? L : L * k, draw = enl ? L * k : L;
+    const good = enl ? sc(k, 1) : S1(k);
+    const ch = shuffle([good, enl ? S1(k) : sc(k, 1), "1" + NB + ":" + NB + "1", enl ? sc(k + 1, 1) : S1(k + 1)]);
+    return { tag: "Wybierz odpowiedź", q: `Odcinek ma w rzeczywistości <b>${cmmm(real)}</b>, a na rysunku <b>${cmmm(draw)}</b>. W jakiej skali go narysowano?`, choices: ch, correct: ch.indexOf(good),
+      steps: [`Na milimetry: ${cmmm(real)} = ${pl(real)}${NB}mm, ${cmmm(draw)} = ${pl(draw)}${NB}mm.`, enl ? `Rysunek jest większy: ${pl(draw)} : ${pl(real)} = ${k}, czyli ${k} razy większy. Skala ${good}.` : `Rysunek jest mniejszy: ${pl(real)} : ${pl(draw)} = ${k}, czyli ${k} razy mniejszy. Skala ${good}.`] };
   },
-  // zadanie dwuetapowe
-  dwaKroki(lv) {
-    const n = pick(MAP_SCALES[Math.max(2, lv)]); const d1 = R(2, 6); let d2; do { d2 = R(2, 12); } while (d2 === d1);
-    const r1 = d1 * n, r2 = d2 * n; const u1 = realUnit(r1), u2 = realUnit(r2);
-    return { cat: "mapa", tag: "Zadanie dwuetapowe",
-      q: `Na mapie odcinek <b>${d1} cm</b> oznacza <b>${pl(toUnit(r1, u1))} ${u1}</b> w terenie. a) W jakiej skali jest mapa? b) Jaką odległość w terenie oznacza na tej mapie <b>${d2} cm</b>?`,
-      inputs: [{ label: "a) Skala 1 :", unit: "", ans: n }, { label: "b)", unit: u2, ans: toUnit(r2, u2) }],
-      steps: [`a) ${pl(toUnit(r1, u1))} ${u1} = ${pl(r1)} cm; ${pl(r1)} : ${d1} = ${pl(n)}, więc skala ${scaleTxt(n)}.`, `b) ${d2} · ${pl(n)} = ${pl(r2)} cm. ${convStep(r2, u2)}`] };
+  okrag() {
+    const enl = Math.random() < .65, k = enl ? pick([2, 3]) : 2;
+    let r; do { r = R(12, 45); } while (r % 10 === 0 || (!enl && r % 2));
+    if (enl) {
+      const d1 = 2 * r, d2 = 2 * r * k;
+      return { tag: "Okrąg w skali", q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${sc(k, 1)}</b>.<ol type="a"><li>Jaką średnicę ma większy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+        inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d2 - d1) / 10), IN("c)", "razy", k, "short")],
+        steps: [`Średnica to 2 promienie. W skali 1 : 1: ${cmmm(r)} = ${pl(r)}${NB}mm, średnica 2 · ${pl(r)} = ${pl(d1)}${NB}mm.`,
+          `W skali ${sc(k, 1)} promień jest ${k} razy dłuższy: ${pl(r)} · ${k} = ${pl(r * k)}${NB}mm, średnica ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
+          `b) ${pl(d2)} − ${pl(d1)} = ${pl(d2 - d1)}${NB}mm = ${cmd(d2 - d1)}.`, `c) Skala ${sc(k, 1)}, więc promień jest ${k} razy większy.`] };
+    }
+    const d1 = 2 * r, d2 = r;
+    return { tag: "Okrąg w skali", q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${S1(2)}</b>.<ol type="a"><li>Jaką średnicę ma mniejszy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+      inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d1 - d2) / 10), IN("c)", "razy", 2, "short")],
+      steps: [`W skali 1 : 1 średnica to 2 · ${pl(r)}${NB}mm = ${pl(d1)}${NB}mm.`, `W skali 1 : 2 promień jest 2 razy krótszy: ${pl(r)} : 2 = ${pl(r / 2)}${NB}mm, więc średnica ma ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
+        `b) ${pl(d1)} − ${pl(d2)} = ${pl(d1 - d2)}${NB}mm = ${cmd(d1 - d2)}.`, `c) Promień w skali 1 : 1 jest 2 razy większy niż w skali 1 : 2.`] };
+  },
+  // --- figury ---
+  obwod() {
+    if (Math.random() < .5) { // prostokąt: rzeczywiste wymiary -> obwód na rysunku
+      const enl = Math.random() < .5, k = enl ? pick([2, 3, 4]) : pick([2, 3, 4, 5]);
+      let a, b; do { a = R(12, 90); b = R(8, 60); } while (a <= b || a > 3 * b || (enl ? a * k > 260 : (a % k || b % k)));
+      const da = enl ? a * k : a / k, db = enl ? b * k : b / k, P = 2 * (da + db);
+      const S = enl ? sc(k, 1) : S1(k);
+      return { tag: "Obwód w skali", q: `Prostokąt ma w rzeczywistości wymiary <b>${cmmm(a)}</b> na <b>${cmmm(b)}</b>. Narysowano go w skali <b>${S}</b>. Jaki obwód ma prostokąt na rysunku?`,
+        pic: polyPic([[0, b], [a, b], [a, 0], [0, 0]], [cmmm(a), cmmm(b), "", ""], null),
+        inputs: [CM_MM("Obwód na rysunku:", P)],
+        steps: [`Na milimetry: ${pl(a)}${NB}mm i ${pl(b)}${NB}mm.`, enl ? `W skali ${S} boki są ${k} razy dłuższe: ${pl(a)} · ${k} = ${pl(da)}${NB}mm, ${pl(b)} · ${k} = ${pl(db)}${NB}mm.` : `W skali ${S} boki są ${k} razy krótsze: ${pl(a)} : ${k} = ${pl(da)}${NB}mm, ${pl(b)} : ${k} = ${pl(db)}${NB}mm.`,
+          `Obwód: 2 · ${pl(da)} + 2 · ${pl(db)} = ${pl(P)}${NB}mm = ${cmmm(P)}.`, `Zauważ: obwód też zmienia się ${k} razy, tak jak boki.`] };
+    }
+    // trójkąt narysowany w skali -> obwód rzeczywisty
+    const enl = Math.random() < .5, k = enl ? pick([2, 3, 4]) : pick([2, 3, 5, 10]);
+    let a, b, c; do { a = R(10, 55); b = R(10, 55); c = R(14, 60); } while (a + b <= c + 4 || a + c <= b + 4 || b + c <= a + 4 || (enl && Math.max(a, b, c) * k > 220) || (!enl && Math.max(a, b, c) * k > 900));
+    // a,b,c = rzeczywiste boki (mm); rysunek: *k albo /k
+    let ra = a, rb = b, rc = c, da, db, dc;
+    if (enl) { da = a * k; db = b * k; dc = c * k; } else { da = a; db = b; dc = c; ra = a * k; rb = b * k; rc = c * k; }
+    const P = ra + rb + rc, S = enl ? sc(k, 1) : S1(k);
+    return { tag: "Obwód w skali", q: `Trójkąt ABC narysowano w skali <b>${S}</b>. Długości boków na rysunku podano obok. Jaki obwód ma ten trójkąt w rzeczywistości?`,
+      pic: trianglePic(da, db, dc, [cmmm(da), cmmm(db), cmmm(dc)]),
+      inputs: [CM_MM("Obwód w rzeczywistości:", P)],
+      steps: [`Obwód na rysunku: ${pl(da)} + ${pl(db)} + ${pl(dc)} = ${pl(da + db + dc)}${NB}mm.`,
+        enl ? `Skala ${S}: rysunek jest ${k} razy większy, więc rzeczywisty obwód jest ${k} razy mniejszy: ${pl(da + db + dc)} : ${k} = ${pl(P)}${NB}mm.` : `Skala ${S}: rysunek jest ${k} razy mniejszy, więc rzeczywisty obwód jest ${k} razy większy: ${pl(da + db + dc)} · ${k} = ${pl(P)}${NB}mm.`,
+        `${pl(P)}${NB}mm = ${cmmm(P)}.`] };
+  },
+  zmianaSkali() {
+    const a = pick([2, 3, 4, 5, 6, 8, 10]), b = pick([2, 3, 4, 5]);
+    let r; do { r = R(15, 120); } while (r % b || r * a > 900 || r / b < 5);
+    const D = r * a, ans = r / b;
+    const steps = [`Najpierw rzeczywista długość: skala ${sc(a, 1)}, więc dzielimy przez ${a}: ${cmmm(D)} = ${pl(D)}${NB}mm, ${pl(D)} : ${a} = ${pl(r)}${NB}mm.`,
+      `Teraz skala ${S1(b)}: rysunek ${b} razy mniejszy, więc ${pl(r)} : ${b} = ${pl(ans)}${NB}mm = ${cmmm(ans)}.`];
+    const q = `Odcinek narysowany w skali <b>${sc(a, 1)}</b> ma długość <b>${cmmm(D)}</b>. Jaką długość ma ten odcinek narysowany w skali <b>${S1(b)}</b>?`;
+    if (Math.random() < .5) {
+      const opts = [...new Set([ans, r, r * b, D / b, D * b].filter(x => Number.isInteger(x)))].map(cmmm);
+      const good = cmmm(ans), ch = shuffle([good, ...shuffle(opts.filter(x => x !== good)).slice(0, 3)]);
+      if (ch.length === 4) return { tag: "Zmiana skali", q, choices: ch, correct: ch.indexOf(good), steps };
+    }
+    return { tag: "Zmiana skali", q, inputs: [CM_MM("W skali " + S1(b) + ":", ans)], steps };
+  },
+  // --- z mapy do terenu ---
+  teren() {
+    const n = pick(MAP_N); let d;
+    do { d = Math.random() < .35 ? 10 * R(2, 15) : R(15, 159); } while (d % 10 === 0 && Math.random() < .3);
+    const real = d * n, out = realOut(real), dt = mapLen(d);
+    const [A, B] = shuffle(PLACES);
+    const q = pick([
+      `Na mapie w skali <b>${S1(n)}</b> odległość w linii prostej między miejscowościami ${A} i ${B} wynosi <b>${dt}</b>. Jaka jest rzeczywista odległość między nimi?`,
+      `Szlak turystyczny na mapie w skali <b>${S1(n)}</b> ma długość <b>${dt}</b>. Jaką długość ma ten szlak w rzeczywistości?`,
+      `Jezioro narysowane na mapie w skali <b>${S1(n)}</b> ma długość <b>${dt}</b>. Jaka jest rzeczywista długość jeziora?`
+    ]);
+    const c = Math.floor(d / 10), m = d % 10;
+    const steps = [`Skala ${S1(n)} oznacza, że odległość w terenie jest ${pl(n)} razy większa niż na mapie.`, toCmStep(dt, d),
+      `${cmd(d)} · ${pl(n)} = ${pl(real / 10)}${NB}cm.`,
+      (c && m && dt !== cmd(d)) ? `Można też osobno: ${c}${NB}cm · ${pl(n)} + ${m}${NB}mm · ${pl(n)} = ${pl(c * n)}${NB}cm + ${pl(m * n)}${NB}mm = ${pl(c * n)}${NB}cm + ${pl(m * n / 10)}${NB}cm = ${pl(real / 10)}${NB}cm.` : "",
+      `${out.conv}.`];
+    return { tag: "Z mapy do terenu", q, pic: q.includes("miejscowo") ? mapPic(A, B, dt, n) : "", inputs: [IN("W rzeczywistości:", out.unit, out.val)], steps };
+  },
+  obiekt() {
+    const OBJ = [["pociąg towarowy", 150, 700], ["statek", 40, 300], ["most", 60, 900], ["płetwal błękitny", 20, 30], ["samolot", 20, 75], ["autobus przegubowy", 15, 19], ["dinozaur", 8, 35], ["boisko", 60, 110], ["basen", 25, 50]];
+    let o, n, x, cm;
+    for (let t = 0; t < 500; t++) { o = pick(OBJ); n = R(101, 999); x = 10 * R(3, 15); if (n % 10 === 0) continue; cm = x / 10 * n; if (cm / 100 >= o[1] && cm / 100 <= o[2]) break; }
+    return { tag: "Z rysunku do rzeczywistości", q: `Na rysunku w skali <b>${S1(n)}</b> ${o[0]} ma <b>${pl(x)}${NB}mm</b> długości. Ustal rzeczywistą długość w metrach i centymetrach.`,
+      inputs: [M_CM("W rzeczywistości:", cm)],
+      steps: [`${pl(x)}${NB}mm = ${pl(x / 10)}${NB}cm.`, `Skala ${S1(n)}: mnożymy przez ${pl(n)}: ${pl(x / 10)} · ${pl(n)} = ${pl(cm)}${NB}cm.`, `${pl(cm)}${NB}cm = ${mcm(cm)} (1${NB}m = 100${NB}cm).`] };
+  },
+  // --- z terenu na mapę i plan ---
+  mapa() {
+    let n, d, real, out;
+    do { n = pick(MAP_N); d = Math.random() < .5 ? 10 * R(2, 18) : R(15, 180); real = d * n; out = realOut(real); } while (out.unit === "m" && n > 100000);
+    const [A, B] = shuffle(PLACES);
+    const q = pick([
+      `Odległość w linii prostej między miejscowościami ${A} i ${B} wynosi <b>${out.txt}</b>. Jaką długość będzie miał odcinek łączący te miejscowości na mapie w skali <b>${S1(n)}</b>?`,
+      `Trasa rajdu rowerowego ma w rzeczywistości <b>${out.txt}</b>. Jaką długość będzie miała na mapie w skali <b>${S1(n)}</b>?`,
+      `Prosta droga między dwiema wsiami ma <b>${out.txt}</b> długości. Ile będzie miała na mapie w skali <b>${S1(n)}</b>?`
+    ]);
+    const realCm = real / 10;
+    return { tag: "Z terenu na mapę", q: q + (d % 10 ? " Wynik podaj w centymetrach i milimetrach." : ""), pic: q.includes("miejscowo") ? mapPic(A, B, "? cm", n) : "",
+      inputs: [d % 10 ? CM_MM("Na mapie:", d) : IN("Na mapie:", "cm", d / 10)],
+      steps: [`Skala ${S1(n)} oznacza, że na mapie odległość jest ${pl(n)} razy mniejsza.`, `Zamieniamy na centymetry: ${out.txt} = ${pl(realCm)}${NB}cm${out.unit === "km" ? " (1 km = 100 000 cm)" : " (1 m = 100 cm)"}.`,
+        `${pl(realCm)}${NB}cm : ${pl(n)} = ${cmd(d)}${d % 10 ? ` = ${cmmm(d)}` : ""}.`, `Wskazówka: przy dzieleniu możesz skreślić tyle samo zer w obu liczbach.`] };
+  },
+  plan() {
+    const ITEMS = [["dywan", 80, 400], ["stół", 70, 240], ["łóżko", 90, 220], ["biurko", 60, 180], ["pokój", 250, 600], ["balkon", 100, 450], ["ogródek", 400, 1500]];
+    const [it, lo, hi] = pick(ITEMS);
+    const k = it === "ogródek" ? pick([50, 100, 200]) : it === "pokój" || it === "balkon" ? pick([20, 25, 50, 100]) : pick([10, 20, 25, 50]);
+    const okL = L => (L * 10) % k === 0 && L % 5 === 0;
+    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 3);
+    const show = L => { const o = [u(L, "cm")]; if (L % 10 === 0) o.push(u(L / 10, "dm")); if (L % 10 === 0 && L >= 100) o.push(u(L / 100, "m")); if (L > 100 && L % 100) o.push(mcm(L)); return pick(o); };
+    let ta, tb; do { ta = show(a); tb = show(b); } while (ta.split(NB).pop() === tb.split(NB).pop() && Math.random() < .7);
+    const conv = (t, L) => t === u(L, "cm") ? "" : `${t} = ${pl(L)}${NB}cm`;
+    return { tag: "Plan", q: `${cap(it)} ma wymiary <b>${ta}</b> × <b>${tb}</b>. Jakie wymiary będzie mieć na planie w skali <b>${S1(k)}</b>?`,
+      inputs: [IN("Dłuższy bok:", "cm", a / k), IN("Krótszy bok:", "cm", b / k)],
+      steps: [[conv(ta, a), conv(tb, b)].filter(Boolean).length ? `Zamieniamy na centymetry: ${[conv(ta, a), conv(tb, b)].filter(Boolean).join(", ")}.` : "Oba wymiary są już w centymetrach.",
+        `Skala ${S1(k)}: dzielimy przez ${k}.`, `${pl(a)} : ${k} = ${pl(a / k)}${NB}cm, ${pl(b)} : ${k} = ${pl(b / k)}${NB}cm.`] };
+  },
+  planOdwrot() {
+    const ROOMS = [["kuchnia", "kuchni"], ["pokój", "pokoju"], ["łazienka", "łazienki"], ["sala gimnastyczna", "sali gimnastycznej"], ["klasa", "klasy"], ["przedpokój", "przedpokoju"]];
+    const [nm, gen] = pick(ROOMS); const big = nm === "sala gimnastyczna";
+    const k = big ? pick([100, 200, 250]) : pick([20, 25, 50, 100]);
+    const okL = L => (L * 10) % k === 0 && L % 5 === 0 && L % 100 !== 0;
+    const [lo, hi] = big ? [1200, 3000] : [150, 650];
+    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 2.5);
+    return { tag: "Plan", q: `Na planie w skali <b>${S1(k)}</b> ${nm} ma wymiary <b>${cmd(a * 10 / k)}</b> × <b>${cmd(b * 10 / k)}</b>. Jakie są rzeczywiste wymiary ${gen}? Podaj je w metrach i centymetrach.`,
+      pic: polyPic([[0, b], [a, b], [a, 0], [0, 0]], [cmd(a * 10 / k), cmd(b * 10 / k), "", ""], null),
+      inputs: [M_CM("Dłuższy bok:", a), M_CM("Krótszy bok:", b)],
+      steps: [`Skala ${S1(k)}: każdy 1${NB}cm na planie to ${pl(k)}${NB}cm naprawdę, więc mnożymy przez ${pl(k)}.`,
+        `${pl(a / k)} · ${pl(k)} = ${pl(a)}${NB}cm = ${mcm(a)}.`, `${pl(b / k)} · ${pl(k)} = ${pl(b)}${NB}cm = ${mcm(b)}.`] };
+  },
+  // --- jaka to skala ---
+  skala() {
+    let n, d, k;
+    for (;;) {
+      n = Math.random() < .5 ? R(1, 9) * pick([10000, 100000, 1000000]) : R(11, 99) * pick([10000, 100000]);
+      d = Math.random() < .55 ? 10 * R(2, 12) : R(15, 99);
+      k = r6(d * n / 1e6); if (k >= 1 && k <= 900 && dec(k) <= 2) break;
+    }
+    const [A, B] = shuffle(PLACES); const dt = mapLen(d);
+    const steps = [`Zamieniamy na centymetry: ${u(k, "km")} = ${pl(d * n / 10)}${NB}cm${dt !== cmd(d) ? `, a ${dt} = ${cmd(d)}` : ""}.`,
+      `Dzielimy odległość w terenie przez odległość na mapie: ${pl(d * n / 10)} : ${pl(d / 10)} = ${pl(n)}.`];
+    if (d % 10 === 0) steps.push(`(Inaczej: ${pl(d / 10)}${NB}cm → ${u(k, "km")}, więc 1${NB}cm → ${u(k, "km")} : ${d / 10} = ${u(n / 1e5, "km")} = ${pl(n)}${NB}cm.)`);
+    steps.push(`Skala: ${S1(n)}.`);
+    return { tag: "Jaka to skala?", q: `Na mapie odległość między miejscowościami ${A} i ${B} wynosi <b>${dt}</b>, a w rzeczywistości <b>${u(k, "km")}</b>. W jakiej skali wykonano tę mapę?`,
+      pic: mapPic(A, B, dt, 0), inputs: [SCALE("Skala:", n)], steps };
+  },
+  skalaWybor() {
+    let n, d, real;
+    do { n = pick([12500, 25000, 40000, 50000, 75000, 125000, 150000, 250000, 400000]); d = R(2, 12); real = d * n / 1e5; } while (dec(real) > 2 || real < 1);
+    const what = pick(["Szlak rowerowy", "Ścieżka przyrodnicza", "Trasa spaceru", "Szlak górski"]);
+    const opts = [...new Set([n, n / 10, n * 10, n / 100, n * 100].filter(x => x >= 10 && Number.isInteger(x)))];
+    const good = S1(n), ch = shuffle([good, ...shuffle(opts.filter(x => x !== n)).slice(0, 3).map(S1)]);
+    return { tag: "Jaka to skala?", q: `${what} ma w rzeczywistości <b>${u(real, "km")}</b> długości. Na mapie ma <b>${d}${NB}cm</b>. W jakiej skali sporządzono tę mapę?`, choices: ch, correct: ch.indexOf(good),
+      steps: [`${u(real, "km")} = ${pl(d * n)}${NB}cm.`, `${pl(d * n)}${NB}cm : ${d}${NB}cm = ${pl(n)}, więc skala ${good}.`, `Sprawdź zera! Najczęstszy błąd to pomyłka o jedno zero.`] };
+  },
+  jedenCm() {
+    const n = pick([20000, 25000, 50000, 100000, 200000, 250000, 300000, 500000, 1000000, 2000000, 2500000, 4000000, 5000000]);
+    const a = n >= 100000 ? IN("a) 1 cm →", "km", n / 1e5) : IN("a) 1 cm →", "m", n / 100);
+    const b = n >= 1000000 ? IN("b) 1 mm →", "km", n / 1e6) : IN("b) 1 mm →", "m", n / 1000);
+    return { tag: "Co oznacza skala?", q: `Mapa ma skalę <b>${S1(n)}</b>.<ol type="a"><li>Jakiej odległości w terenie odpowiada <b>1${NB}cm</b> na tej mapie?</li><li>Jakiej odległości w terenie odpowiada <b>1${NB}mm</b> na tej mapie?</li></ol>`,
+      inputs: [a, b],
+      steps: [`a) 1${NB}cm na mapie to ${pl(n)}${NB}cm w terenie = ${a.unit === "km" ? `${pl(n / 100)}${NB}m = ${u(n / 1e5, "km")}` : u(n / 100, "m")}.`,
+        `b) 1${NB}mm na mapie to ${pl(n)}${NB}mm w terenie = ${pl(n / 10)}${NB}cm = ${u(n / 1000, "m")}${b.unit === "km" ? ` = ${u(n / 1e6, "km")}` : ""}.`, `Albo krócej: 1${NB}mm to 10 razy mniej niż 1${NB}cm.`] };
+  },
+  // --- zadania z gwiazdką ---
+  mapka() {
+    const n = pick([1000000, 2000000, 2500000, 3000000, 4000000, 5000000]);
+    const names = shuffle(PLACES).slice(0, 4);
+    let lens; do { lens = [R(10, 45), R(10, 45), R(10, 45)]; } while (new Set(lens).size < 3);
+    const labels = lens.map(mapLen);
+    const j = R(0, 2); let x, y; do { x = R(0, 2); y = R(0, 2); } while (x === y || lens[x] <= lens[y]);
+    const kmv = L => r6(L * n / 1e6);
+    const seg = i => `${names[i]}–${names[i + 1]}`;
+    return { tag: "Mapka ⭐", star: true, pic: chainPic(names, lens, labels, n),
+      q: `Na mapce w skali <b>${S1(n)}</b> zaznaczono odległości w linii prostej między miejscowościami (długości odcinków na mapie odczytaj z podpisów).<ol type="a"><li>Jakiej odległości w terenie odpowiada 1${NB}cm na tej mapie?</li><li>Jakiej odległości w terenie odpowiada 1${NB}mm?</li><li>Jaka jest rzeczywista odległość ${seg(j)}?</li><li>O ile kilometrów odległość ${seg(x)} jest większa od odległości ${seg(y)}?</li></ol>`,
+      inputs: [IN("a)", "km", n / 1e5), IN("b)", "km", n / 1e6), IN("c)", "km", kmv(lens[j])), IN("d)", "km", r6(kmv(lens[x]) - kmv(lens[y])))],
+      steps: [`a) 1${NB}cm → ${pl(n)}${NB}cm = ${u(n / 1e5, "km")}.`, `b) 1${NB}mm → ${pl(n)}${NB}mm = ${u(n / 1e6, "km")} (10 razy mniej niż 1${NB}cm).`,
+        `c) ${labels[j]} = ${pl(lens[j])}${NB}mm; ${pl(lens[j])} · ${u(n / 1e6, "km")} = ${u(kmv(lens[j]), "km")}.`,
+        `d) ${seg(x)}: ${pl(lens[x])} · ${pl(n / 1e6)} = ${u(kmv(lens[x]), "km")}; ${seg(y)}: ${pl(lens[y])} · ${pl(n / 1e6)} = ${u(kmv(lens[y]), "km")}; różnica ${pl(kmv(lens[x]))} − ${pl(kmv(lens[y]))} = ${u(kmv(lens[x]) - kmv(lens[y]), "km")}.`] };
+  },
+  dwaKroki() {
+    let n, d1, k1, d2, d3;
+    do { n = pick([100000, 200000, 250000, 300000, 400000, 500000, 600000]); d1 = R(40, 200); k1 = r6(d1 * n / 1e6); } while (d1 % 10 === 0 && Math.random() < .6);
+    do { d2 = R(15, 150); } while (d2 === d1 || d2 % 5);
+    do { d3 = R(20, 200); } while (d3 === d1 || d3 === d2 || d3 % 5);
+    const k2 = r6(d2 * n / 1e6), k3 = r6(d3 * n / 1e6);
+    const [A, B] = shuffle(PLACES);
+    return { tag: "Zadanie z gwiazdką ⭐", star: true,
+      q: `Odległość w linii prostej między miejscowościami ${A} i ${B} wynosi <b>${u(k1, "km")}</b>. Na mapie odpowiada jej odcinek o długości <b>${cmd(d1)}</b>.<ol type="a"><li>W jakiej skali wykonano tę mapę?</li><li>Jakiej rzeczywistej odległości odpowiada na tej mapie odcinek o długości <b>${cmd(d2)}</b>?</li><li>Jakiej długości odcinek na tej mapie odpowiada rzeczywistej odległości <b>${u(k3, "km")}</b>?</li></ol>`,
+      inputs: [SCALE("a)", n), IN("b)", "km", k2), IN("c)", "cm", d3 / 10)],
+      steps: [`a) ${u(k1, "km")} = ${pl(d1 * n / 10)}${NB}cm; ${pl(d1 * n / 10)} : ${pl(d1 / 10)} = ${pl(n)}, więc skala ${S1(n)}.`,
+        `b) ${pl(d2 / 10)} · ${pl(n)} = ${pl(d2 * n / 10)}${NB}cm = ${u(k2, "km")}.`, `c) ${u(k3, "km")} = ${pl(d3 * n / 10)}${NB}cm; ${pl(d3 * n / 10)} : ${pl(n)} = ${cmd(d3)}.`] };
+  },
+  trapez() {
+    const TRI = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]];
+    let a, b, h, d, s, t, ok = false;
+    for (let tries = 0; tries < 400 && !ok; tries++) {
+      a = pick([2, 3, 4]); b = pick([2, 3, 4, 5]);
+      const [p, q, r] = pick(TRI), m = b * R(1, 4);
+      h = p * m; d = q * m; s = r * m; t = b * R(2, 12);
+      ok = h >= 10 && h <= 50 && d >= 6 && t + d <= 90 && (t + d) * a <= 300 && t >= (t + d) * .35;
+    }
+    const bottom = t + d, real = h + t + s + bottom, drawn = real * a;
+    const L = { h: cmmm(h * a), top: cmmm(t * a), bottom: cmmm(bottom * a), slant: cmmm(s * a) };
+    return { tag: "Czworokąt ⭐", star: true, pic: trapezPic(t * a, h * a, bottom * a, L),
+      q: `Czworokąt ABCD narysowano w skali <b>${sc(a, 1)}</b>. Jego wymiary na rysunku podano obok.<ol type="a"><li>Jaki obwód ma ten czworokąt w rzeczywistości?</li><li>Jaki obwód będzie miał ten czworokąt narysowany w skali <b>${S1(b)}</b>?</li></ol>`,
+      inputs: [CM_MM("a)", real), CM_MM("b)", real / b)],
+      steps: [`Obwód na rysunku: ${L.h} + ${L.top} + ${L.slant} + ${L.bottom} = ${pl(drawn)}${NB}mm.`,
+        `a) Skala ${sc(a, 1)} – rysunek jest ${a} razy większy, więc ${pl(drawn)} : ${a} = ${pl(real)}${NB}mm = ${cmmm(real)}.`,
+        `b) Skala ${S1(b)} – rysunek ${b} razy mniejszy od rzeczywistości: ${pl(real)} : ${b} = ${pl(real / b)}${NB}mm = ${cmmm(real / b)}.`] };
   }
 };
+// zapamiętaj nazwę generatora w każdym zadaniu
+Object.keys(GEN).forEach(k => { const f = GEN[k]; GEN[k] = () => Object.assign(f(), { gen: k }); });
+
 const CATS = {
-  mapa: { name: "Odległości na mapie", gens: ["teren", "mapa", "dwaKroki"] },
-  zapis: { name: "Zapis skali", gens: ["jednostka", "jakaSkala", "mianowana"] },
-  plan: { name: "Plan mieszkania", gens: ["plan", "mebel"] },
-  powiekszenie: { name: "Powiększenia (np. 3 : 1)", gens: ["powiekszenie"] },
-  wybor: { name: "Pytania z wyborem", gens: ["wybor"] }
+  rysunek: { name: "Powiększanie i pomniejszanie (odcinki, okręgi)", gens: ["odcinek", "odcinek", "wybor", "okrag"] },
+  figury: { name: "Obwody figur w skali, zmiana skali", gens: ["obwod", "zmianaSkali"] },
+  teren: { name: "Z mapy i rysunku do rzeczywistości", gens: ["teren", "teren", "obiekt"] },
+  mapa: { name: "Z rzeczywistości na mapę i plan", gens: ["mapa", "plan", "planOdwrot"] },
+  skala: { name: "Jaka to skala? Co oznacza skala?", gens: ["skala", "skalaWybor", "jedenCm"] },
+  gwiazdka: { name: "⭐ Zadania z gwiazdką (trudniejsze, kilka pytań)", gens: ["mapka", "dwaKroki", "trapez"] }
 };
-const LEVELS = { 1: "łatwy", 2: "średni", 3: "trudny" };
-const NOT_EASY = ["dwaKroki"];
+const TEST = ["wybor", "odcinek", "zmianaSkali", "teren", "mapa", "skalaWybor", "skala", "plan", "obwod", "obiekt"];
 
 // ===================== STAN =====================
-let cfg = store.get("skala_cfg", { lv: 1, count: 10, cats: Object.keys(CATS) });
+let cfg = store.get("skala6_cfg", null);
+if (!cfg || !Array.isArray(cfg.cats)) cfg = { cats: Object.keys(CATS), count: 10 };
+cfg.cats = cfg.cats.filter(c => CATS[c]);
 let ST = null, cur = null;
 
-function build() {
-  let gens = cfg.cats.flatMap(c => CATS[c].gens);
-  if (cfg.lv === 1) gens = gens.filter(g => !NOT_EASY.includes(g));
-  const qs = []; let bag = [];
-  const seen = new Set();
-  while (qs.length < cfg.count) {
+function build(gens, count) {
+  const qs = [], seen = new Set(); let bag = [];
+  while (qs.length < count) {
     if (!bag.length) bag = shuffle(gens);
-    const g = bag.pop(); const q = GEN[g](cfg.lv);
-    const key = q.q; if (seen.has(key)) continue; seen.add(key);
-    qs.push(q);
+    const q = GEN[bag.pop()]();
+    if (seen.has(q.q)) continue; seen.add(q.q); qs.push(q);
   }
   return qs;
 }
 
-// ===================== EKRANY =====================
-function start() {
-  cur = null;
-  const hist = store.get("skala_hist", []);
+// ===================== LEKCJA =====================
+const TRI_SCALES = [[1, 3], [1, 2], [1, 1], [2, 1], [3, 1]];
+function lesson() {
   $("#app").innerHTML = `
+  <div class="card"><h2>Co to jest skala?</h2>
+    <p>Skala mówi, <b>ile razy</b> rysunek (mapa, plan) jest <b>mniejszy albo większy</b> od prawdziwego przedmiotu. Pierwsza liczba dotyczy rysunku, druga – rzeczywistości.</p>
+    <div class="two">
+      <div class="box"><span class="bt">pomniejszająca</span><br>rysunek jest mniejszy<div class="sc"><span class="r">1:2</span><span class="r">1:3</span><span class="r">1:100</span></div><span class="small">1 : 3 – rysunek 3 razy mniejszy</span></div>
+      <div class="box"><span class="bt" style="background:var(--mathbg);color:var(--mathink)">powiększająca</span><br>rysunek jest większy<div class="sc"><span class="g">2:1</span><span class="g">3:1</span><span class="g">10:1</span></div><span class="small">3 : 1 – rysunek 3 razy większy</span></div>
+    </div>
+    <p><b>1 : 1</b> – rysunek ma rzeczywiste wymiary.</p>
+  </div>
+
+  <div class="card"><h2>Zobacz, jak zmienia się trójkąt</h2>
+    <p class="small">Trójkąt ma naprawdę boki 3 cm, 2 cm 4 mm i 1 cm 8 mm. Wybierz skalę:</p>
+    <div class="row" id="triS">${TRI_SCALES.map(([a, b], i) => `<button class="pill ${i === 2 ? "on" : ""}" data-i="${i}" type="button">${a} : ${b}</button>`).join("")}</div>
+    <div id="triBox"></div>
+  </div>
+
+  <div class="card"><h2>Skala na mapie</h2>
+    <p>Skala <b>1 : 200 000</b> oznacza, że <b>1 cm</b> na mapie to <b>200 000 cm</b> w terenie, czyli <b>2 km</b>. Każda odległość w terenie jest 200 000 razy większa niż na mapie.</p>
+    <div class="remember" style="margin:10px 0 0"><b class="h">Jednostki</b><br>
+      1 cm = 10 mm · 1 dm = 10 cm · 1 m = 100 cm<br>1 km = 1000 m = <b>100 000 cm</b><br>
+      Z cm na km: dzielimy przez 100 000 (skreślamy 5 zer).<br>
+      2 km 300 m = 2,3 km · 4 cm 5 mm = 4,5 cm · 3 m 25 cm = 3,25 m</div>
+  </div>
+
+  <div class="card"><h2>Przykład 1 · z mapy do terenu</h2>
+    <p>Na mapie w skali <b>1 : 300 000</b> odległość między dwiema wsiami wynosi <b>2 cm 5 mm</b>. Jaka jest odległość w rzeczywistości?</p>
+    <p class="small">Odległość w terenie jest 300 000 razy <b>większa</b> – mnożymy.</p>
+    <div class="two">
+      <div class="box"><span class="bt">Sposób 1</span><div class="calc">2 cm 5 mm = 2,5 cm<br>2,5 cm · 300 000 =<br>= 750 000 cm =<br>= 7500 m = 7,5 km</div></div>
+      <div class="box"><span class="bt">Sposób 2</span><div class="calc">2 cm · 300 000 + 5 mm · 300 000 =<br>= 600 000 cm + 1 500 000 mm =<br>= 600 000 cm + 150 000 cm =<br>= 750 000 cm = 7,5 km</div></div>
+    </div>
+    <p>Odpowiedź: wsie dzieli <b>7,5 km</b>.</p>
+  </div>
+
+  <div class="card"><h2>Przykład 2 · z terenu na mapę</h2>
+    <p>Dwa miasta leżą <b>64 km</b> od siebie. Jaką długość ma odcinek łączący je na mapie w skali <b>1 : 800 000</b>?</p>
+    <p class="small">Odległość na mapie jest 800 000 razy <b>mniejsza</b> – dzielimy.</p>
+    <div class="calc">64 km = 6 400 000 cm<br>6 400 000 cm : 800 000 = 64 : 8 = 8 cm</div>
+    <p class="small">Przy dzieleniu skreśliliśmy tyle samo zer w obu liczbach (po 5).</p>
+    <p>Odpowiedź: odcinek ma na mapie <b>8 cm</b>.</p>
+  </div>
+
+  <div class="card"><h2>Przykład 3 · jaka to skala?</h2>
+    <p>Na mapie odcinek o długości <b>4 cm</b> oznacza w terenie <b>36 km</b>. W jakiej skali jest mapa?</p>
+    <div class="two">
+      <div class="box"><span class="bt">Sposób 1</span><div class="calc">4 cm → 36 km<br>1 cm → 9 km &nbsp;(:4)<br>1 cm → 900 000 cm<br>skala 1 : 900 000</div></div>
+      <div class="box"><span class="bt">Sposób 2</span><div class="calc">36 km : 4 cm =<br>= 3 600 000 cm : 4 cm =<br>= 900 000<br>skala 1 : 900 000</div></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Przykład 4 · plan</h2>
+    <p>Pokój ma wymiary <b>4 m 20 cm × 35 dm</b>. Jakie wymiary ma na planie w skali <b>1 : 50</b>?</p>
+    <div class="calc">4 m 20 cm = 420 cm → 420 : 50 = 8,4 cm<br>35 dm = 350 cm → 350 : 50 = 7 cm</div>
+    <p>Odpowiedź: na planie pokój ma <b>8,4 cm × 7 cm</b>.</p>
+  </div>
+
+  <div class="card"><h2>Przykład 5 · zmiana skali</h2>
+    <p>Odcinek narysowany w skali <b>4 : 1</b> ma <b>12 cm</b>. Ile będzie miał w skali <b>1 : 2</b>?</p>
+    <div class="calc">najpierw rzeczywistość: 12 cm : 4 = 3 cm<br>potem skala 1 : 2: &nbsp;3 cm : 2 = 1,5 cm = 1 cm 5 mm</div>
+  </div>
+
   <div class="remember"><b class="h">Pamiętaj!</b><br>
-    <b>Skala 1 : 50 000</b> – 1 cm na mapie to 50 000 cm w terenie (czyli 500 m).<br>
-    <b>Skala 3 : 1</b> – powiększenie: rysunek 3 razy większy niż przedmiot.<br>
-    1 km = 1000 m = 100 000 cm · 1 m = 100 cm · 1 cm = 10 mm<br>
-    Z mapy na teren – <b>mnożymy</b>. Z terenu na mapę – <b>dzielimy</b>.
-  </div>
-  <div class="card"><h2>1. Poziom</h2>
-    <div class="row" id="lv">${Object.entries(LEVELS).map(([k, v]) => `<button class="pill ${cfg.lv == k ? "on" : ""}" data-v="${k}" type="button">${v}</button>`).join("")}</div>
-    <p class="small" style="margin:8px 0 0">${cfg.lv == 1 ? "Proste skale i liczby całkowite." : cfg.lv == 2 ? "Mapy w skalach do 1 : 100 000, więcej przeliczania jednostek." : "Ułamki (np. 3,5 cm), milimetry, duże skale i zadania dwuetapowe."}</p>
-  </div>
-  <div class="card"><h2>2. Rodzaje zadań</h2>
+    Z mapy (rysunku) do rzeczywistości – <b>mnożymy</b> przez liczbę ze skali.<br>
+    Z rzeczywistości na mapę – <b>dzielimy</b>.<br>
+    Przy skali powiększającej, np. 3 : 1, jest odwrotnie: rysunek = rzeczywistość · 3.<br>
+    Zanim zaczniesz liczyć, zamień długości na <b>te same jednostki</b>.</div>
+  <div class="actions center"><button class="btn" id="toCw" type="button">Przejdź do ćwiczeń ✏️</button></div>`;
+  const tri = i => {
+    const [a, b] = TRI_SCALES[i], f = a / b, sides = [30, 24, 18].map(x => x * f), P = sides.reduce((s, x) => s + x, 0);
+    const px = 2.4, W = 24 * f * px, H = 18 * f * px, x0 = 70, y0 = 20 + 18 * 3 * px - H;
+    const pic = `<div class="pic" style="max-width:320px"><svg viewBox="0 0 320 ${20 + 18 * 3 * px + 26}" role="img" aria-label="Trójkąt w skali ${a} do ${b}">
+      <polygon points="${x0},${r1(y0 + H)} ${r1(x0 + W)},${r1(y0 + H)} ${r1(x0 + W)},${r1(y0)}" class="fig"/>
+      ${T(x0 + W / 2, y0 + H + 18, cmmm(sides[1]), "g b")}${T(x0 + W + 6, y0 + H / 2 + 5, cmmm(sides[2]), "g b", "start")}${T(x0 + W / 2 - 8, y0 + H / 2 - 6, cmmm(sides[0]), "g b", "end")}</svg></div>`;
+    const word = f === 1 ? "Rzeczywiste wymiary." : f < 1 ? `Rysunek jest ${b} razy mniejszy: każdy bok i obwód są ${b} razy krótsze.` : `Rysunek jest ${a} razy większy: każdy bok i obwód są ${a} razy dłuższe.`;
+    $("#triBox").innerHTML = pic + `<table class="tri"><tr><td>Boki na rysunku</td><td>${sides.map(cmmm).join(", ")}</td></tr><tr><td>Obwód na rysunku</td><td>${cmmm(P)}</td></tr><tr><td>Obwód naprawdę</td><td>7 cm 2 mm</td></tr></table><p class="small" style="margin-top:8px">${word} <br>(Na ekranie centymetry nie są prawdziwe – liczą się podpisy.)</p>`;
+  };
+  $$("#triS .pill").forEach(b => b.onclick = () => { $$("#triS .pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); tri(+b.dataset.i); });
+  tri(2);
+  $("#toCw").onclick = () => setTab("cwicz");
+}
+
+// ===================== MENU ĆWICZEŃ / TESTU =====================
+const histTxt = key => { const h = store.get(key, []); return h.length ? `<div class="card hist"><b>Ostatnie wyniki</b><br>${h.map(x => `${x.d} – ${x.p}% (${x.g})`).join("<br>")}</div>` : ""; };
+function practiceMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Ćwicz!</h2><p class="small" style="margin-top:0">Wybierz rodzaje zadań. Liczby losują się za każdym razem, a po każdej odpowiedzi zobaczysz rozwiązanie krok po kroku.</p>
     ${Object.entries(CATS).map(([k, c]) => `<label class="opt"><input type="checkbox" class="ct" value="${k}" ${cfg.cats.includes(k) ? "checked" : ""}><span>${c.name}</span></label>`).join("")}
   </div>
-  <div class="card"><h2>3. Ile zadań?</h2>
+  <div class="card"><h2>Ile zadań?</h2>
     <div class="row" id="cnt">${[5, 10, 15, 20].map(n => `<button class="pill ${cfg.count === n ? "on" : ""}" data-n="${n}" type="button">${n}</button>`).join("")}</div>
   </div>
   <div id="warn"></div>
-  <div class="actions" style="justify-content:center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Zaczynamy! ▶</button></div>
-  ${hist.length ? `<div class="card hist"><b>Ostatnie wyniki</b><br>${hist.map(h => `${h.d} – ${h.p}% (${h.g}), poziom ${h.l}`).join("<br>")}</div>` : ""}`;
-  const saveCats = () => { cfg.cats = [...document.querySelectorAll(".ct")].filter(c => c.checked).map(c => c.value); };
-  document.querySelectorAll("#lv .pill").forEach(b => b.onclick = () => { saveCats(); cfg.lv = +b.dataset.v; store.set("skala_cfg", cfg); start(); });
-  document.querySelectorAll("#cnt .pill").forEach(b => b.onclick = () => { saveCats(); cfg.count = +b.dataset.n; store.set("skala_cfg", cfg); start(); });
+  <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Zaczynamy! ▶</button></div>
+  ${histTxt("skala6_hist_cw")}`;
+  const saveCats = () => { cfg.cats = $$(".ct").filter(c => c.checked).map(c => c.value); store.set("skala6_cfg", cfg); };
+  $$(".ct").forEach(c => c.onchange = saveCats);
+  $$("#cnt .pill").forEach(b => b.onclick = () => { cfg.count = +b.dataset.n; store.set("skala6_cfg", cfg); $$("#cnt .pill").forEach(x => x.classList.toggle("on", x === b)); });
   $("#go").onclick = () => {
     saveCats();
     if (!cfg.cats.length) { $("#warn").innerHTML = `<div class="fb mid">Zaznacz przynajmniej jeden rodzaj zadań.</div>`; return; }
-    store.set("skala_cfg", cfg); begin(build());
+    begin(build(cfg.cats.flatMap(c => CATS[c].gens), cfg.count), "cw");
   };
 }
-function begin(qs) { ST = { qs, i: 0, got: 0, log: [] }; show(); }
+function testMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Sprawdź, co umiesz!</h2>
+    <p>Sprawdzian z całego działu: <b>${TEST.length} zadań</b> – od łatwiejszych do trudniejszych. Rozwiązania zobaczysz po każdym zadaniu, a na końcu dostaniesz ocenę.</p>
+    <p class="small">Przygotuj kartkę i ołówek – licz tak, jak w zeszycie. Każdy sprawdzian ma inne liczby.</p>
+    <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Rozpocznij sprawdzian ▶</button></div>
+  </div>
+  ${histTxt("skala6_hist_test")}`;
+  $("#go").onclick = () => begin(TEST.map(g => GEN[g]()), "test");
+}
 
+// ===================== ROZWIĄZYWANIE =====================
+function begin(qs, mode) { ST = { qs, i: 0, got: 0, log: [], mode }; show(); }
+function inputHtml(inp, i) {
+  if (inp.comp) return `<div class="inrow"><span class="lbl">${inp.label}</span>${inp.comp.map((c, j) => `<span class="cf"><input type="text" inputmode="decimal" autocomplete="off" class="short" data-i="${i}" data-j="${j}" aria-label="${inp.label} ${c[0]}"> ${c[0]}</span>`).join("")}</div>`;
+  return `<div class="inrow"><span class="lbl">${inp.label}</span><span class="cf"><input type="text" inputmode="decimal" autocomplete="off" class="${inp.cls || ""}" data-i="${i}" data-j="0" aria-label="${inp.label}"> ${inp.unit}</span></div>`;
+}
 function show() {
   const q = ST.qs[ST.i]; cur = { q, done: false, sel: null };
   let body;
   if (q.choices) body = `<div class="choices">${q.choices.map((c, i) => `<button class="choice" data-i="${i}" type="button">${String.fromCharCode(65 + i)}. ${c}</button>`).join("")}</div>`;
-  else body = `<div class="ans">${q.inputs.map((inp, i) => `<label>${inp.label} <input type="text" inputmode="decimal" id="in${i}" autocomplete="off"> ${inp.unit}</label>`).join("")}</div>
-    <div class="small">Liczby dziesiętne pisz z przecinkiem, np. 2,5.</div>`;
+  else body = q.inputs.map(inputHtml).join("") + `<div class="small">Liczby dziesiętne pisz z przecinkiem, np. 2,5.${q.inputs.some(x => x.comp) ? " Jeśli nie ma milimetrów (centymetrów), wpisz 0 albo zostaw puste." : ""}</div>`;
   $("#app").innerHTML = `
-  <div class="top"><span>Zadanie ${ST.i + 1} z ${ST.qs.length} · poziom ${LEVELS[cfg.lv]}</span><span>Punkty: <b>${fmt(ST.got)}</b></span></div>
+  <div class="top"><span>${ST.mode === "test" ? "Sprawdzian · " : ""}Zadanie ${ST.i + 1} z ${ST.qs.length}</span><span>Punkty: <b>${fmt(ST.got)}</b></span></div>
   <div class="bar"><div style="width:${Math.round(ST.i / ST.qs.length * 100)}%"></div></div>
   <div class="card">
     <span class="tag">${q.tag}</span>
@@ -373,13 +652,23 @@ function show() {
     <div id="fb"></div>
     <div class="actions"><button class="btn sec" id="quit" type="button">Zakończ</button><button class="btn" id="chk" type="button">Sprawdź</button></div>
   </div>`;
-  if (q.choices) document.querySelectorAll(".choice").forEach(b => b.onclick = () => { if (cur.done) return; document.querySelectorAll(".choice").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); cur.sel = +b.dataset.i; });
-  const first = $("#in0"); if (first) first.focus();
-  document.querySelectorAll(".ans input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#chk").click(); } }));
+  if (q.choices) $$(".choice").forEach(b => b.onclick = () => { if (cur.done) return; $$(".choice").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); cur.sel = +b.dataset.i; });
+  const inputs = $$(".inrow input");
+  if (inputs[0] && matchMedia("(pointer:fine)").matches) inputs[0].focus();
+  inputs.forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#chk").click(); } }));
   $("#chk").onclick = check;
-  $("#quit").onclick = () => ST.log.length ? results() : start();
+  $("#quit").onclick = () => ST.log.length ? results() : (ST.mode === "test" ? testMenu() : practiceMenu());
+  window.scrollTo(0, 0);
 }
 const fmt = x => Number.isInteger(x) ? x : x.toFixed(1).replace(".", ",");
+function parseNum(s, unit) {
+  s = String(s).trim().replace(/[\s ]/g, "").replace(",", ".");
+  s = s.replace(/^1:/, "");                          // ktoś wpisał całą skalę „1:50000”
+  if (unit) s = s.replace(new RegExp(unit + "\\.?$", "i"), "");
+  if (!/^\d+(\.\d+)?$|^\.\d+$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const same = (a, b) => Math.abs(a - b) < 1e-6;
 const PRAISE = ["Brawo!", "Świetnie!", "Dokładnie tak!", "Super!", "Doskonale!", "Tak jest!"];
 function check() {
   if (cur.done) { ST.i++; return ST.i >= ST.qs.length ? results() : show(); }
@@ -387,18 +676,22 @@ function check() {
   if (q.choices) {
     if (cur.sel === null) return hint("Wybierz odpowiedź.");
     score = cur.sel === q.correct ? 1 : 0;
-    document.querySelectorAll(".choice").forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.correct) b.classList.add("ok"); else if (i === cur.sel) b.classList.add("bad"); });
+    $$(".choice").forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.correct) b.classList.add("ok"); else if (i === cur.sel) b.classList.add("bad"); });
     yours = q.choices[cur.sel]; correct = q.choices[q.correct];
   } else {
-    const vals = q.inputs.map((_, i) => $("#in" + i).value);
-    if (vals.some(v => !v.trim())) return hint("Wpisz odpowiedź" + (q.inputs.length > 1 ? " we wszystkie pola." : "."));
-    const nums = vals.map(parseNum);
-    if (nums.some(isNaN)) return hint("Wpisz samą liczbę, bez jednostki (np. 2,5).");
+    const vals = q.inputs.map((inp, i) => $$(`.inrow input[data-i="${i}"]`).map(el => el.value));
+    if (vals.some(v => v.every(x => !x.trim()))) return hint("Wpisz odpowiedź" + (q.inputs.length > 1 ? " we wszystkie pola." : "."));
+    const nums = q.inputs.map((inp, i) => vals[i].map((x, j) => x.trim() ? parseNum(x, inp.comp ? inp.comp[j][0] : inp.unit) : 0));
+    if (nums.some(v => v.some(isNaN))) return hint("Wpisz same liczby, bez jednostek (np. 2,5).");
     let good = 0;
-    q.inputs.forEach((inp, i) => { const ok = same(nums[i], inp.ans); if (ok) good++; const el = $("#in" + i); el.classList.add(ok ? "ok" : "bad"); el.disabled = true; });
+    q.inputs.forEach((inp, i) => {
+      const val = inp.comp ? nums[i].reduce((s, x, j) => s + x * inp.comp[j][1], 0) : nums[i][0];
+      const ok = same(val, inp.ans); if (ok) good++;
+      $$(`.inrow input[data-i="${i}"]`).forEach(el => { el.classList.add(ok ? "ok" : "bad"); el.disabled = true; });
+    });
     score = good / q.inputs.length;
-    yours = q.inputs.map((inp, i) => `${inp.label} ${vals[i]} ${inp.unit}`).join("; ");
-    correct = q.inputs.map(inp => `${inp.label} ${pl(inp.ans)} ${inp.unit}`).join("; ");
+    yours = q.inputs.map((inp, i) => `${inp.label} ${inp.comp ? vals[i].map((x, j) => x.trim() ? `${x.trim()} ${inp.comp[j][0]}` : "").filter(Boolean).join(" ") : `${vals[i][0]} ${inp.unit}`}`).join("; ");
+    correct = q.inputs.map(inp => `${inp.scale ? inp.pre : inp.label + " "}${ansTxt(inp)}`).join("; ");
   }
   ST.got += score; ST.log.push({ q, score, yours, correct });
   const cls = score === 1 ? "ok" : score > 0 ? "mid" : "bad";
@@ -412,31 +705,36 @@ const GRADES = [[96, "celujący", "🏆"], [86, "bardzo dobry", "🌟"], [71, "d
 function results() {
   cur = null;
   const n = ST.log.length, p = Math.round(ST.got / n * 100), g = GRADES.find(x => p >= x[0]);
-  const d = new Date(); const h = store.get("skala_hist", []);
-  h.unshift({ d: d.toLocaleDateString("pl-PL") + " " + d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }), p, g: g[1], l: LEVELS[cfg.lv] }); store.set("skala_hist", h.slice(0, 8));
-  const wrong = ST.log.filter(l => l.score < 1);
+  const key = ST.mode === "test" ? "skala6_hist_test" : "skala6_hist_cw";
+  const d = new Date(), h = store.get(key, []);
+  h.unshift({ d: d.toLocaleDateString("pl-PL") + " " + d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }), p, g: g[1] }); store.set(key, h.slice(0, 8));
+  const wrong = ST.log.filter(l => l.score < 1), mode = ST.mode;
   $("#app").innerHTML = `
-  <div class="card" style="text-align:center"><h2>Koniec!</h2><div style="font-size:42px">${g[2]}</div><div class="big">${p}%</div>
-    <div style="font-size:20px;font-weight:800">Ocena: ${g[1]}</div><div class="small">${fmt(ST.got)} / ${n} pkt · poziom ${LEVELS[cfg.lv]}</div></div>
-  <div class="actions" style="justify-content:center">
-    ${wrong.length ? `<button class="btn" id="again" type="button" style="background:#a86e00">Podobne zadania jeszcze raz (${wrong.length})</button>` : ""}
-    <button class="btn" id="newq" type="button">Nowe zadania</button><button class="btn sec" id="menu" type="button">Ustawienia</button>
+  <div class="card" style="text-align:center"><h2>${mode === "test" ? "Koniec sprawdzianu!" : "Koniec!"}</h2><div style="font-size:42px">${g[2]}</div><div class="big">${p}%</div>
+    <div style="font-size:20px;font-weight:800">Ocena: ${g[1]}</div><div class="small">${fmt(ST.got)} / ${n} pkt</div></div>
+  <div class="actions center">
+    ${wrong.length ? `<button class="btn warm" id="again" type="button">Podobne zadania jeszcze raz (${wrong.length})</button>` : ""}
+    <button class="btn" id="newq" type="button">${mode === "test" ? "Nowy sprawdzian" : "Nowe zadania"}</button><button class="btn sec" id="menu" type="button">Menu</button>
   </div>
   ${wrong.length ? `<div class="card"><h2>Do poprawki</h2>${wrong.map(l => `<div class="rev"><div>${l.q.q}</div><div class="y">Twoja odpowiedź: ${l.yours}</div><div class="c">Poprawnie: ${l.correct}</div></div>`).join("")}</div>` : `<div class="card" style="text-align:center">Wszystko bezbłędnie – gratulacje! 🎉</div>`}`;
-  // "podobne" = te same rodzaje zadań, ale z nowymi liczbami
-  if (wrong.length) $("#again").onclick = () => begin(wrong.map(l => regen(l.q)));
-  $("#newq").onclick = () => begin(build());
-  $("#menu").onclick = start;
+  // „podobne” = te same rodzaje zadań, ale z nowymi liczbami
+  if (wrong.length) $("#again").onclick = () => begin(wrong.map(l => GEN[l.q.gen]()), "cw");
+  $("#newq").onclick = () => mode === "test" ? begin(TEST.map(g => GEN[g]()), "test") : begin(build(cfg.cats.flatMap(c => CATS[c].gens), cfg.count), "cw");
+  $("#menu").onclick = () => mode === "test" ? testMenu() : practiceMenu();
   window.scrollTo(0, 0);
 }
-// wygeneruj nowe zadanie tego samego rodzaju (inne liczby)
-function regen(q) {
-  for (let t = 0; t < 40; t++) { const g = q.gen; const nq = GEN[g](cfg.lv); if (nq.tag === q.tag && nq.q !== q.q) return nq; }
-  return GEN[q.gen](cfg.lv);
+
+// ===================== ZAKŁADKI =====================
+function setTab(t) {
+  if (ST && ST.log.length && ST.i < ST.qs.length && !confirm("Przerwać rozwiązywanie? Wynik nie zostanie zapisany.")) return;
+  store.set("skala6_tab", t);
+  $$(".tab").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  ST = null; cur = null;
+  if (t === "cwicz") practiceMenu(); else if (t === "test") testMenu(); else lesson();
+  window.scrollTo(0, 0);
 }
-// zapamiętaj nazwę generatora w każdym zadaniu
-Object.keys(GEN).forEach(k => { const f = GEN[k]; GEN[k] = lv => Object.assign(f(lv), { gen: k }); });
-start();
+$$(".tab").forEach(b => b.onclick = () => setTab(b.dataset.t));
+setTab(store.get("skala6_tab", "lekcja"));
 </script>
 </body>
 </html>

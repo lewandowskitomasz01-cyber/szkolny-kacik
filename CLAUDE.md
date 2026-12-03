@@ -10,7 +10,7 @@ Wszystkie treści po polsku, na poziomie 5 klasy (nie wyżej).
 - Każdy materiał to osobny, samodzielny plik HTML (własne style i skrypt, bez zewnętrznych bibliotek), otwierany w ramce na stronie głównej.
   - `grecja.html` – historia: quiz „Starożytna Grecja” (478 pytań, 6 tematów).
   - `przymiotniki.html` – angielski: stopniowanie przymiotników, 3 ćwiczenia jak na kartce (baza zdań, losowe zestawy).
-  - `skala.html` – matematyka: skala i plan, generator zadań z losowymi liczbami, 3 poziomy, rozwiązania krok po kroku.
+  - `skala.html` – matematyka: cały dział „Skala” (lekcja z przykładami, ćwiczenia w 6 rodzajach + zadania z gwiazdką, sprawdzian 10 zadań), liczby losowe, rozwiązania krok po kroku.
 - `sw.js` – działanie offline. Przy KAŻDEJ zmianie: dopisz nowe pliki do `FILES` i podbij wersję `CACHE` (szkolny-kacik-vN).
 - `manifest.webmanifest`, `icons/` – instalacja jako aplikacja na telefonie.
 
