@@ -134,14 +134,16 @@ function mcm(cm) { cm = r6(cm); const m = Math.floor(cm / 100), c = r6(cm - m * 
 const cmd = mm => `${pl(mm / 10)}${NB}cm`;            // mm -> „3,5 cm”
 const u = (x, unit) => `${pl(x)}${NB}${unit}`;
 // zapis odległości na mapie: „4 cm 2 mm” albo „4,2 cm”
-const mapLen = mm => (mm % 10 && Math.random() < .4) ? cmd(mm) : cmmm(mm);
+// DEC = true: to zadanie może mieć liczby po przecinku (rzadko, jak w podręczniku); false: same liczby całkowite
+let DEC = false;
+const mapLen = mm => (DEC && mm % 10 && Math.random() < .6) ? cmd(mm) : cmmm(mm);
 // zamiana zapisu „x cm y mm” -> „x,y cm” (krok rozwiązania)
 const toCmStep = (txt, mm) => txt === cmd(mm) ? "" : `Zamieniamy: ${txt} = ${cmd(mm)}.`;
 // cm -> km krok po kroku
 function cmToKm(cm) { const m = cm / 100, k = m / 1000; return `${pl(cm)}${NB}cm = ${pl(m)}${NB}m = ${pl(k)}${NB}km`; }
 function realOut(mm) { // odległość w terenie: km (jeśli ładnie) albo m
   const k = r6(mm / 1e6);
-  if (k >= 1 && dec(k) <= 2) return { unit: "km", val: k, txt: u(k, "km"), conv: `${cmToKm(mm / 10)}` };
+  if (k >= 1 && dec(k) <= (DEC ? 2 : 0)) return { unit: "km", val: k, txt: u(k, "km"), conv: `${cmToKm(mm / 10)}` };
   return { unit: "m", val: r6(mm / 1000), txt: u(mm / 1000, "m"), conv: `${pl(mm / 10)}${NB}cm = ${pl(mm / 1000)}${NB}m` };
 }
 const store = {
@@ -291,17 +293,17 @@ const GEN = {
     let r; do { r = R(12, 45); } while (r % 10 === 0 || (!enl && r % 2));
     if (enl) {
       const d1 = 2 * r, d2 = 2 * r * k;
-      return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${sc(k, 1)}</b>.<ol type="a"><li>Jaką średnicę ma większy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
-        inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d2 - d1) / 10), IN("c)", "razy", k, "short")],
+      return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${sc(k, 1)}</b>.<ol type="a"><li>Jaką średnicę ma większy okrąg?</li><li>O ile różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+        inputs: [CM_MM("a)", d2), CM_MM("b)", d2 - d1), IN("c)", "razy", k, "short")],
         steps: [`Średnica to 2 promienie. W skali 1 : 1: ${cmmm(r)} = ${pl(r)}${NB}mm, średnica 2 · ${pl(r)} = ${pl(d1)}${NB}mm.`,
-          `W skali ${sc(k, 1)} promień jest ${k} razy dłuższy: ${pl(r)} · ${k} = ${pl(r * k)}${NB}mm, średnica ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
-          `b) ${pl(d2)} − ${pl(d1)} = ${pl(d2 - d1)}${NB}mm = ${cmd(d2 - d1)}.`, `c) Skala ${sc(k, 1)}, więc promień jest ${k} razy większy.`] };
+          `W skali ${sc(k, 1)} promień jest ${k} razy dłuższy: ${pl(r)} · ${k} = ${pl(r * k)}${NB}mm, średnica ${pl(d2)}${NB}mm = ${cmmm(d2)}.`,
+          `b) ${pl(d2)} − ${pl(d1)} = ${pl(d2 - d1)}${NB}mm = ${cmmm(d2 - d1)}.`, `c) Skala ${sc(k, 1)}, więc promień jest ${k} razy większy.`] };
     }
     const d1 = 2 * r, d2 = r;
-    return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${S1(2)}</b>.<ol type="a"><li>Jaką średnicę ma mniejszy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
-      inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d1 - d2) / 10), IN("c)", "razy", 2, "short")],
-      steps: [`W skali 1 : 1 średnica to 2 · ${pl(r)}${NB}mm = ${pl(d1)}${NB}mm.`, `W skali 1 : 2 promień jest 2 razy krótszy: ${pl(r)} : 2 = ${pl(r / 2)}${NB}mm, więc średnica ma ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
-        `b) ${pl(d1)} − ${pl(d2)} = ${pl(d1 - d2)}${NB}mm = ${cmd(d1 - d2)}.`, `c) Promień w skali 1 : 1 jest 2 razy większy niż w skali 1 : 2.`] };
+    return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${S1(2)}</b>.<ol type="a"><li>Jaką średnicę ma mniejszy okrąg?</li><li>O ile różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+      inputs: [CM_MM("a)", d2), CM_MM("b)", d1 - d2), IN("c)", "razy", 2, "short")],
+      steps: [`W skali 1 : 1 średnica to 2 · ${pl(r)}${NB}mm = ${pl(d1)}${NB}mm.`, `W skali 1 : 2 promień jest 2 razy krótszy: ${pl(r)} : 2 = ${pl(r / 2)}${NB}mm, więc średnica ma ${pl(d2)}${NB}mm = ${cmmm(d2)}.`,
+        `b) ${pl(d1)} − ${pl(d2)} = ${pl(d1 - d2)}${NB}mm = ${cmmm(d1 - d2)}.`, `c) Promień w skali 1 : 1 jest 2 razy większy niż w skali 1 : 2.`] };
   },
   // --- figury ---
   obwod() {
@@ -346,8 +348,9 @@ const GEN = {
   },
   // --- z mapy do terenu ---
   teren() {
-    const n = pick(MAP_N); let d;
-    do { d = Math.random() < .35 ? 10 * R(2, 15) : R(15, 159); } while (d % 10 === 0 && Math.random() < .3);
+    let n, d;
+    if (DEC) { n = pick(MAP_N); do { d = R(15, 159); } while (d % 10 === 0); }
+    else do { n = pick(MAP_N); d = 10 * R(2, 15); } while (n > 100000 && (d * n / 1e6) % 1);
     const real = d * n, out = realOut(real), dt = mapLen(d);
     const [A, B] = shuffle(PLACES);
     const q = pick([
@@ -373,7 +376,7 @@ const GEN = {
   // --- z terenu na mapę i plan ---
   mapa() {
     let n, d, real, out;
-    do { n = pick(MAP_N); d = Math.random() < .5 ? 10 * R(2, 18) : R(15, 180); real = d * n; out = realOut(real); } while (out.unit === "m" && n > 100000);
+    do { n = pick(MAP_N); d = DEC ? R(15, 180) : 10 * R(2, 18); real = d * n; out = realOut(real); } while ((out.unit === "m" && n > 100000) || (DEC && d % 10 === 0 && Number.isInteger(out.val)));
     const [A, B] = shuffle(PLACES);
     const q = pick([
       `Odległość w linii prostej między miejscowościami ${A} i ${B} wynosi <b>${out.txt}</b>. Jaką długość będzie miał odcinek łączący te miejscowości na mapie w skali <b>${S1(n)}</b>?`,
@@ -390,9 +393,9 @@ const GEN = {
     const ITEMS = [["dywan", 80, 400], ["stół", 70, 240], ["łóżko", 90, 220], ["biurko", 60, 180], ["pokój", 250, 600], ["balkon", 100, 450], ["ogródek", 400, 1500]];
     const [it, lo, hi] = pick(ITEMS);
     const k = it === "ogródek" ? pick([50, 100, 200]) : it === "pokój" || it === "balkon" ? pick([20, 25, 50, 100]) : pick([10, 20, 25, 50]);
-    const okL = L => (L * 10) % k === 0 && L % 5 === 0;
-    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 3);
-    const show = L => { const o = [u(L, "cm")]; if (L % 10 === 0) o.push(u(L / 10, "dm")); if (L % 10 === 0 && L >= 100) o.push(u(L / 100, "m")); if (L > 100 && L % 100) o.push(mcm(L)); return pick(o); };
+    const okL = L => (DEC ? (L * 10) % k === 0 : L % k === 0) && L % 5 === 0;
+    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 3 || (DEC && !(a % k || b % k)));
+    const show = L => { const o = [u(L, "cm")]; if (L % 10 === 0) o.push(u(L / 10, "dm")); if (L % (DEC ? 10 : 100) === 0 && L >= 100) o.push(u(L / 100, "m")); if (L > 100 && L % 100) o.push(mcm(L)); return pick(o); };
     let ta, tb; do { ta = show(a); tb = show(b); } while (ta.split(NB).pop() === tb.split(NB).pop() && Math.random() < .7);
     const conv = (t, L) => t === u(L, "cm") ? "" : `${t} = ${pl(L)}${NB}cm`;
     return { tag: "Plan", q: `${cap(it)} ma wymiary <b>${ta}</b> × <b>${tb}</b>. Jakie wymiary będzie mieć na planie w skali <b>${S1(k)}</b>?`,
@@ -404,9 +407,9 @@ const GEN = {
     const ROOMS = [["kuchnia", "kuchni"], ["pokój", "pokoju"], ["łazienka", "łazienki"], ["sala gimnastyczna", "sali gimnastycznej"], ["klasa", "klasy"], ["przedpokój", "przedpokoju"]];
     const [nm, gen] = pick(ROOMS); const big = nm === "sala gimnastyczna";
     const k = big ? pick([100, 200, 250]) : pick([20, 25, 50, 100]);
-    const okL = L => (L * 10) % k === 0 && L % 5 === 0 && L % 100 !== 0;
+    const okL = L => DEC ? (L * 10) % k === 0 && L % 5 === 0 && L % 100 !== 0 : L % k === 0;
     const [lo, hi] = big ? [1200, 3000] : [150, 650];
-    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 2.5);
+    let a, b; do { a = R(lo, hi); b = R(lo, hi); } while (!okL(a) || !okL(b) || a <= b || a / b > 2.5 || (DEC && !(a % k || b % k)) || (!DEC && k < 100 && a % 100 === 0 && b % 100 === 0));
     return { tag: "Plan", q: `Na planie w skali <b>${S1(k)}</b> ${nm} ma wymiary <b>${cmd(a * 10 / k)}</b> × <b>${cmd(b * 10 / k)}</b>. Jakie są rzeczywiste wymiary ${gen}? Podaj je w metrach i centymetrach.`,
       pic: polyPic([[0, b], [a, b], [a, 0], [0, 0]], [cmd(a * 10 / k), cmd(b * 10 / k), "", ""], null),
       inputs: [M_CM("Dłuższy bok:", a), M_CM("Krótszy bok:", b)],
@@ -417,9 +420,9 @@ const GEN = {
   skala() {
     let n, d, k;
     for (;;) {
-      n = Math.random() < .5 ? R(1, 9) * pick([10000, 100000, 1000000]) : R(11, 99) * pick([10000, 100000]);
-      d = Math.random() < .55 ? 10 * R(2, 12) : R(15, 99);
-      k = r6(d * n / 1e6); if (k >= 1 && k <= 900 && dec(k) <= 2) break;
+      if (DEC) { n = Math.random() < .5 ? R(1, 9) * pick([10000, 100000, 1000000]) : R(11, 99) * pick([10000, 100000]); d = R(15, 99); }
+      else { n = Math.random() < .5 ? R(1, 9) * pick([100000, 1000000]) : R(11, 99) * 100000; d = 10 * R(2, 12); }
+      k = r6(d * n / 1e6); if (k >= 1 && k <= 900 && dec(k) <= (DEC ? 2 : 0) && (!DEC || d % 10 || dec(k))) break;
     }
     const [A, B] = shuffle(PLACES); const dt = mapLen(d);
     const steps = [`Zamieniamy na centymetry: ${u(k, "km")} = ${pl(d * n / 10)}${NB}cm${dt !== cmd(d) ? `, a ${dt} = ${cmd(d)}` : ""}.`,
@@ -431,7 +434,7 @@ const GEN = {
   },
   skalaWybor() {
     let n, d, real;
-    do { n = pick([12500, 25000, 40000, 50000, 75000, 125000, 150000, 250000, 400000]); d = R(2, 12); real = d * n / 1e5; } while (dec(real) > 2 || real < 1);
+    do { n = pick([12500, 25000, 40000, 50000, 75000, 125000, 150000, 250000, 400000]); d = R(2, 12); real = d * n / 1e5; } while (dec(real) > (DEC ? 2 : 0) || real < 1 || (DEC && !dec(real)));
     const what = pick(["Szlak rowerowy", "Ścieżka przyrodnicza", "Trasa spaceru", "Szlak górski"]);
     const opts = [...new Set([n, n / 10, n * 10, n / 100, n * 100].filter(x => x >= 10 && Number.isInteger(x)))];
     const good = S1(n), ch = shuffle([good, ...shuffle(opts.filter(x => x !== n)).slice(0, 3).map(S1)]);
@@ -439,7 +442,7 @@ const GEN = {
       steps: [`${u(real, "km")} = ${pl(d * n)}${NB}cm.`, `${pl(d * n)}${NB}cm : ${d}${NB}cm = ${pl(n)}, więc skala ${good}.`, `Sprawdź zera! Najczęstszy błąd to pomyłka o jedno zero.`] };
   },
   jedenCm() {
-    const n = pick([20000, 25000, 50000, 100000, 200000, 250000, 300000, 500000, 1000000, 2000000, 2500000, 4000000, 5000000]);
+    const n = DEC ? pick([150000, 250000, 750000, 2500000]) : pick([20000, 25000, 50000, 100000, 200000, 300000, 500000, 1000000, 2000000, 4000000, 5000000]);
     const a = n >= 100000 ? IN("a) 1 cm →", "km", n / 1e5) : IN("a) 1 cm →", "m", n / 100);
     const b = n >= 1000000 ? IN("b) 1 mm →", "km", n / 1e6) : IN("b) 1 mm →", "m", n / 1000);
     return { tag: "Co oznacza skala?", q: `Mapa ma skalę <b>${S1(n)}</b>.<ol type="a"><li>Jakiej odległości w terenie odpowiada <b>1${NB}cm</b> na tej mapie?</li><li>Jakiej odległości w terenie odpowiada <b>1${NB}mm</b> na tej mapie?</li></ol>`,
@@ -449,7 +452,7 @@ const GEN = {
   },
   // --- zadania z gwiazdką ---
   mapka() {
-    const n = pick([1000000, 2000000, 2500000, 3000000, 4000000, 5000000]);
+    const n = DEC ? 2500000 : pick([1000000, 2000000, 3000000, 4000000, 5000000]);
     const names = shuffle(PLACES).slice(0, 4);
     let lens; do { lens = [R(10, 45), R(10, 45), R(10, 45)]; } while (new Set(lens).size < 3);
     const labels = lens.map(mapLen);
@@ -465,9 +468,10 @@ const GEN = {
   },
   dwaKroki() {
     let n, d1, k1, d2, d3;
-    do { n = pick([100000, 200000, 250000, 300000, 400000, 500000, 600000]); d1 = R(40, 200); k1 = r6(d1 * n / 1e6); } while (d1 % 10 === 0 && Math.random() < .6);
-    do { d2 = R(15, 150); } while (d2 === d1 || d2 % 5);
-    do { d3 = R(20, 200); } while (d3 === d1 || d3 === d2 || d3 % 5);
+    const st = DEC ? 5 : 10;   // bez przecinków: same pełne centymetry
+    do { n = pick(DEC ? [100000, 200000, 250000, 300000, 400000, 500000, 600000] : [100000, 200000, 300000, 400000, 500000, 600000]); d1 = DEC ? R(40, 200) : 10 * R(4, 20); k1 = r6(d1 * n / 1e6); } while (DEC && d1 % 10 === 0);
+    do { d2 = R(15, 150); } while (d2 === d1 || d2 % st);
+    do { d3 = R(20, 200); } while (d3 === d1 || d3 === d2 || d3 % st);
     const k2 = r6(d2 * n / 1e6), k3 = r6(d3 * n / 1e6);
     const [A, B] = shuffle(PLACES);
     return { tag: "Zadanie z gwiazdką ⭐", star: true,
@@ -496,7 +500,7 @@ const GEN = {
   }
 };
 // zapamiętaj nazwę generatora w każdym zadaniu
-Object.keys(GEN).forEach(k => { const f = GEN[k]; GEN[k] = () => Object.assign(f(), { gen: k }); });
+Object.keys(GEN).forEach(k => { const f = GEN[k]; GEN[k] = (d = false) => { DEC = !!d && DEC_OK.includes(k); const q = Object.assign(f(), { gen: k, dec: DEC }); DEC = false; return q; }; });
 
 const CATS = {
   rysunek: { name: "Powiększanie i pomniejszanie (odcinki, okręgi)", gens: ["odcinek", "odcinek", "wybor", "okrag"] },
@@ -506,6 +510,9 @@ const CATS = {
   skala: { name: "Jaka to skala? Co oznacza skala?", gens: ["skala", "skalaWybor", "jedenCm"] },
   gwiazdka: { name: "⭐ Zadania z gwiazdką (trudniejsze, kilka pytań)", gens: ["mapka", "dwaKroki", "trapez"] }
 };
+// zadania, które mogą mieć wersję z liczbami po przecinku
+const DEC_OK = ["teren", "mapa", "plan", "planOdwrot", "skala", "skalaWybor", "jedenCm", "mapka", "dwaKroki"];
+const DEC_P = 0.17;  // w ćwiczeniach ok. 1 zadanie na 10 (część rodzajów zadań nigdy nie ma przecinków)
 const TEST = ["wybor", "odcinek", "zmianaSkali", "teren", "mapa", "skalaWybor", "skala", "plan", "obwod", "obiekt"];
 
 // ===================== STAN =====================
@@ -518,7 +525,7 @@ function build(gens, count) {
   const qs = [], seen = new Set(); let bag = [];
   while (qs.length < count) {
     if (!bag.length) bag = shuffle(gens);
-    const q = GEN[bag.pop()]();
+    const g = bag.pop(), q = GEN[g](Math.random() < DEC_P);
     if (seen.has(q.q)) continue; seen.add(q.q); qs.push(q);
   }
   return qs;
@@ -578,9 +585,9 @@ function lesson() {
   </div>
 
   <div class="card"><h2>Przykład 4 · plan</h2>
-    <p>Pokój ma wymiary <b>4 m 20 cm × 35 dm</b>. Jakie wymiary ma na planie w skali <b>1 : 50</b>?</p>
-    <div class="calc">4 m 20 cm = 420 cm → 420 : 50 = 8,4 cm<br>35 dm = 350 cm → 350 : 50 = 7 cm</div>
-    <p>Odpowiedź: na planie pokój ma <b>8,4 cm × 7 cm</b>.</p>
+    <p>Pokój ma wymiary <b>4 m × 35 dm</b>. Jakie wymiary ma na planie w skali <b>1 : 50</b>?</p>
+    <div class="calc">4 m = 400 cm → 400 : 50 = 8 cm<br>35 dm = 350 cm → 350 : 50 = 7 cm</div>
+    <p>Odpowiedź: na planie pokój ma <b>8 cm × 7 cm</b>.</p>
   </div>
 
   <div class="card"><h2>Przykład 5 · zmiana skali</h2>
@@ -639,6 +646,7 @@ function practiceMenu() {
     begin(build(cfg.cats.flatMap(c => CATS[c].gens), cfg.count), "cw");
   };
 }
+function buildTest() { const dIdx = pick(TEST.map((g, i) => DEC_OK.includes(g) ? i : -1).filter(i => i >= 0)); return TEST.map((g, i) => GEN[g](i === dIdx)); }
 function testMenu() {
   ST = null; cur = null;
   $("#app").innerHTML = `
@@ -648,7 +656,7 @@ function testMenu() {
     <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Rozpocznij sprawdzian ▶</button></div>
   </div>
   ${histTxt("skala6_hist_test")}`;
-  $("#go").onclick = () => begin(TEST.map(g => GEN[g]()), "test");
+  $("#go").onclick = () => begin(buildTest(), "test");
 }
 
 // ===================== ROZWIĄZYWANIE =====================
@@ -661,7 +669,7 @@ function show() {
   const q = ST.qs[ST.i]; cur = { q, done: false, sel: null };
   let body;
   if (q.choices) body = `<div class="choices">${q.choices.map((c, i) => `<button class="choice" data-i="${i}" type="button">${String.fromCharCode(65 + i)}. ${c}</button>`).join("")}</div>`;
-  else body = q.inputs.map(inputHtml).join("") + `<div class="small">Liczby dziesiętne pisz z przecinkiem, np. 2,5.${q.inputs.some(x => x.comp) ? " Jeśli nie ma milimetrów (centymetrów), wpisz 0 albo zostaw puste." : ""}</div>`;
+  else body = q.inputs.map(inputHtml).join("") + `<div class="small">${q.dec ? "Liczby dziesiętne pisz z przecinkiem, np. 2,5. " : ""}${q.inputs.some(x => x.comp) ? " Jeśli nie ma milimetrów (centymetrów), wpisz 0 albo zostaw puste." : ""}</div>`;
   $("#app").innerHTML = `
   <div class="top"><span>${ST.mode === "test" ? "Sprawdzian · " : ""}Zadanie ${ST.i + 1} z ${ST.qs.length}</span><span>Punkty: <b>${fmt(ST.got)}</b></span></div>
   <div class="bar"><div style="width:${Math.round(ST.i / ST.qs.length * 100)}%"></div></div>
@@ -739,8 +747,8 @@ function results() {
   </div>
   ${wrong.length ? `<div class="card"><h2>Do poprawki</h2>${wrong.map(l => `<div class="rev"><div>${l.q.q}</div><div class="y">Twoja odpowiedź: ${l.yours}</div><div class="c">Poprawnie: ${l.correct}</div></div>`).join("")}</div>` : `<div class="card" style="text-align:center">Wszystko bezbłędnie – gratulacje! 🎉</div>`}`;
   // „podobne” = te same rodzaje zadań, ale z nowymi liczbami
-  if (wrong.length) $("#again").onclick = () => begin(wrong.map(l => GEN[l.q.gen]()), "cw");
-  $("#newq").onclick = () => mode === "test" ? begin(TEST.map(g => GEN[g]()), "test") : begin(build(cfg.cats.flatMap(c => CATS[c].gens), cfg.count), "cw");
+  if (wrong.length) $("#again").onclick = () => begin(wrong.map(l => GEN[l.q.gen](l.q.dec)), "cw");
+  $("#newq").onclick = () => mode === "test" ? begin(buildTest(), "test") : begin(build(cfg.cats.flatMap(c => CATS[c].gens), cfg.count), "cw");
   $("#menu").onclick = () => mode === "test" ? testMenu() : practiceMenu();
   window.scrollTo(0, 0);
 }
