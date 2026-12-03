@@ -93,6 +93,8 @@ svg .dot{fill:var(--ink)}
 svg .lab{fill:var(--card);opacity:.92}
 svg .fig{fill:var(--fig);stroke:var(--math);stroke-width:2.5;stroke-linejoin:round}
 svg .ang{fill:none;stroke:var(--mute);stroke-width:1.5}
+svg .rad{stroke:var(--math);stroke-width:3.5;stroke-linecap:round}
+svg .dia{stroke:var(--red);stroke-width:3;stroke-dasharray:9 5}
 @media (max-width:420px){.two{grid-template-columns:1fr}.inrow input{width:96px}.inrow input.short{width:66px}}
 </style>
 </head>
@@ -207,6 +209,17 @@ function trianglePic(a, b, c, labels) { // a=BC, b=CA, c=AB
 function trapezPic(t, h, bottom, labels) { // prostokątny: A dół-lewy, B dół-prawy, C góra-prawy, D góra-lewy
   return polyPic([[0, h], [bottom, h], [t, 0], [0, 0]], [labels.bottom, labels.slant, labels.top, labels.h], ["A", "B", "C", "D"]);
 }
+// okrąg z promieniem (zielony) i średnicą (czerwona, przerywana)
+function circlePic(rTxt, dTxt) {
+  const cx = 160, cy = 102, r = 70, ex = r1(cx + r * Math.cos(-0.9)), ey = r1(cy + r * Math.sin(-0.9));
+  return `<div class="pic"><svg viewBox="0 0 320 196" role="img" aria-label="Okrąg: promień ${rTxt}, średnica ${dTxt}">
+  <circle cx="${cx}" cy="${cy}" r="${r}" class="fig"/>
+  <line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" class="dia"/>
+  <line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" class="rad"/>
+  <circle cx="${cx}" cy="${cy}" r="4.5" class="dot"/>${T(cx - 4, cy + 18, "S", "b", "end")}
+  ${T(cx + 13, cy - 33, "r", "g b")}${T(cx + 72, 20, rTxt, "g b")}
+  ${T(cx, cy + r + 20, dTxt, "red b")}</svg></div>`;
+}
 // mapka z kilkoma miejscowościami połączonymi odcinkami
 function chainPic(names, lens, labels, n) {
   // zygzak: w dół, w górę, w dół (rysunek poglądowy – liczą się podpisy)
@@ -278,14 +291,14 @@ const GEN = {
     let r; do { r = R(12, 45); } while (r % 10 === 0 || (!enl && r % 2));
     if (enl) {
       const d1 = 2 * r, d2 = 2 * r * k;
-      return { tag: "Okrąg w skali", q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${sc(k, 1)}</b>.<ol type="a"><li>Jaką średnicę ma większy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+      return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${sc(k, 1)}</b>.<ol type="a"><li>Jaką średnicę ma większy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
         inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d2 - d1) / 10), IN("c)", "razy", k, "short")],
         steps: [`Średnica to 2 promienie. W skali 1 : 1: ${cmmm(r)} = ${pl(r)}${NB}mm, średnica 2 · ${pl(r)} = ${pl(d1)}${NB}mm.`,
           `W skali ${sc(k, 1)} promień jest ${k} razy dłuższy: ${pl(r)} · ${k} = ${pl(r * k)}${NB}mm, średnica ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
           `b) ${pl(d2)} − ${pl(d1)} = ${pl(d2 - d1)}${NB}mm = ${cmd(d2 - d1)}.`, `c) Skala ${sc(k, 1)}, więc promień jest ${k} razy większy.`] };
     }
     const d1 = 2 * r, d2 = r;
-    return { tag: "Okrąg w skali", q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${S1(2)}</b>.<ol type="a"><li>Jaką średnicę ma mniejszy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
+    return { tag: "Okrąg w skali", pic: circlePic("promień " + cmmm(r), "średnica = 2 · promień"), q: `Okrąg o promieniu <b>${cmmm(r)}</b> narysowano w skali <b>${S1(1)}</b> oraz w skali <b>${S1(2)}</b>.<ol type="a"><li>Jaką średnicę ma mniejszy okrąg?</li><li>O ile centymetrów różnią się średnice tych okręgów?</li><li>Ile razy promień większego okręgu jest większy od promienia mniejszego?</li></ol>`,
       inputs: [IN("a)", "cm", d2 / 10), IN("b)", "cm", (d1 - d2) / 10), IN("c)", "razy", 2, "short")],
       steps: [`W skali 1 : 1 średnica to 2 · ${pl(r)}${NB}mm = ${pl(d1)}${NB}mm.`, `W skali 1 : 2 promień jest 2 razy krótszy: ${pl(r)} : 2 = ${pl(r / 2)}${NB}mm, więc średnica ma ${pl(d2)}${NB}mm = ${cmd(d2)}.`,
         `b) ${pl(d1)} − ${pl(d2)} = ${pl(d1 - d2)}${NB}mm = ${cmd(d1 - d2)}.`, `c) Promień w skali 1 : 1 jest 2 razy większy niż w skali 1 : 2.`] };
@@ -573,6 +586,14 @@ function lesson() {
   <div class="card"><h2>Przykład 5 · zmiana skali</h2>
     <p>Odcinek narysowany w skali <b>4 : 1</b> ma <b>12 cm</b>. Ile będzie miał w skali <b>1 : 2</b>?</p>
     <div class="calc">najpierw rzeczywistość: 12 cm : 4 = 3 cm<br>potem skala 1 : 2: &nbsp;3 cm : 2 = 1,5 cm = 1 cm 5 mm</div>
+  </div>
+
+  <div class="card"><h2>Okrąg: promień i średnica</h2>
+    ${circlePic("promień", "średnica")}
+    <p><b style="color:var(--math)">Promień (r)</b> – odcinek od środka okręgu <b>S</b> do dowolnego punktu na okręgu.</p>
+    <p><b style="color:var(--red)">Średnica (d)</b> – odcinek, który łączy dwa punkty okręgu i przechodzi przez jego środek. Jest najdłuższym odcinkiem w okręgu.</p>
+    <div class="calc">średnica = 2 · promień &nbsp;&nbsp; promień = średnica : 2<br>r = 2 cm 4 mm → d = 4 cm 8 mm</div>
+    <p class="small">W skali 3 : 1 promień i średnica są 3 razy dłuższe, a w skali 1 : 2 – 2 razy krótsze.</p>
   </div>
 
   <div class="remember"><b class="h">Pamiętaj!</b><br>
