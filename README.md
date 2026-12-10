@@ -6,3 +6,4 @@ Quizy i ćwiczenia do nauki w domu (klasa 5). Działa w przeglądarce i można g
 - `grecja.html` – quiz: Starożytna Grecja
 - `przymiotniki.html` – angielski: stopniowanie przymiotników
 - `skala.html` – matematyka: dział „Skala” (lekcja, ćwiczenia, sprawdzian)
+- `present-simple.html` – angielski: Present Simple (nauka, ćwiczenia, test) i słówka z Unit 4

@@ -95,6 +95,8 @@ header p{margin:.4rem 0 0;color:var(--mute);font-size:1.05rem;max-width:60ch}
 <script>
 // Lista materiałów – nowe pozycje dopisujemy na górze.
 const MATERIALS = [
+  { id: "present-simple", file: "present-simple.html", subject: "Angielski · klasa 5", title: "Present Simple i słówka (Unit 4)",
+    meta: "Nauka, ćwiczenia, przepytanka ze słówek (obowiązki domowe, jedzenie) i test · zdania losują się za każdym razem", icon: "house", tone: "eng" },
   { id: "skala", file: "skala.html", subject: "Matematyka · klasa 5", title: "Skala",
     meta: "Cały dział: lekcja z przykładami, ćwiczenia i sprawdzian · liczby losują się za każdym razem", icon: "ruler", tone: "math" },
   { id: "przymiotniki", file: "przymiotniki.html", subject: "Angielski · klasa 5", title: "Stopniowanie przymiotników",
@@ -103,6 +105,7 @@ const MATERIALS = [
     meta: "Quiz · 478 pytań · 6 tematów, od Aten po Aleksandra Wielkiego", icon: "column", tone: "hist" }
 ];
 const ICONS = {
+  house: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
   ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',
   abc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l3-5 3 5v10M3 13h6"/><path d="M13 17l3-4 3 2 3-6"/><path d="M19 9h3v3"/></svg>',
   column: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M5 7h14M12 3 4 7h16z"/><path d="M7 7v11M12 7v11M17 7v11"/></svg>'
