@@ -18,18 +18,18 @@
 :root{
   --paper:#f7f9fc; --grid:#dbe5f1; --ink:#1d2b4a; --mute:#5a6886;
   --accent:#2457c5; --margin:#e0525a; --card:#ffffff; --line:#cfd9e8;
-  --hist:#b5782a; --histbg:#fbf1e2; --eng:#c2406a; --engbg:#fde7ee; --math:#2f7d4f; --mathbg:#e3f3e8;
+  --hist:#b5782a; --histbg:#fbf1e2; --eng:#c2406a; --engbg:#fde7ee; --math:#2f7d4f; --mathbg:#e3f3e8; --bio:#1f7f86; --biobg:#e0f2f3;
   --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
   --body:"Nunito","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#141a26; --grid:#1f2a3d; --ink:#e7ecf6; --mute:#9aa7c0;
   --accent:#7ea6ff; --margin:#ff7a80; --card:#1b2333; --line:#2d3a52;
-  --hist:#e3a95a; --histbg:#2b2416; --eng:#ff8fb2; --engbg:#3a1d29; --math:#7fd3a0; --mathbg:#1d3326; color-scheme:dark}}
+  --hist:#e3a95a; --histbg:#2b2416; --eng:#ff8fb2; --engbg:#3a1d29; --math:#7fd3a0; --mathbg:#1d3326; --bio:#6fd0d6; --biobg:#163236; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#141a26; --grid:#1f2a3d; --ink:#e7ecf6; --mute:#9aa7c0;
   --accent:#7ea6ff; --margin:#ff7a80; --card:#1b2333; --line:#2d3a52;
-  --hist:#e3a95a; --histbg:#2b2416; --eng:#ff8fb2; --engbg:#3a1d29; --math:#7fd3a0; --mathbg:#1d3326; color-scheme:dark}
+  --hist:#e3a95a; --histbg:#2b2416; --eng:#ff8fb2; --engbg:#3a1d29; --math:#7fd3a0; --mathbg:#1d3326; --bio:#6fd0d6; --biobg:#163236; color-scheme:dark}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -52,6 +52,8 @@ header p{margin:.4rem 0 0;color:var(--mute);font-size:1.05rem;max-width:60ch}
 .tile .subj{font-size:.8rem;font-weight:700;color:var(--hist);letter-spacing:.04em;text-transform:uppercase}
 .badge.eng{background:var(--engbg);color:var(--eng)}
 .tile .subj.eng{color:var(--eng)}
+.badge.bio{background:var(--biobg);color:var(--bio)}
+.tile .subj.bio{color:var(--bio)}
 .badge.math{background:var(--mathbg);color:var(--math)}
 .tile .subj.math{color:var(--math)}
 .tile h2{font-family:var(--display);font-weight:800;font-size:1.4rem;margin:.1rem 0 .15rem;line-height:1.15}
@@ -95,6 +97,8 @@ header p{margin:.4rem 0 0;color:var(--mute);font-size:1.05rem;max-width:60ch}
 <script>
 // Lista materiałów – nowe pozycje dopisujemy na górze.
 const MATERIALS = [
+  { id: "odzywianie", file: "biologia-odzywianie.html", subject: "Biologia · klasa 5", title: "Sposoby odżywiania – sprawdzian",
+    meta: "Samożywność, fotosynteza, cudzożywność · powtórka, ćwiczenia i sprawdzian 20 pytań", icon: "leaf", tone: "bio" },
   { id: "present-simple", file: "present-simple.html", subject: "Angielski · klasa 5", title: "Present Simple i słówka (Unit 4)",
     meta: "Nauka, ćwiczenia, przepytanka ze słówek (obowiązki domowe, jedzenie) i test · zdania losują się za każdym razem", icon: "house", tone: "eng" },
   { id: "skala", file: "skala.html", subject: "Matematyka · klasa 5", title: "Skala",
@@ -105,6 +109,7 @@ const MATERIALS = [
     meta: "Quiz · 478 pytań · 6 tematów, od Aten po Aleksandra Wielkiego", icon: "column", tone: "hist" }
 ];
 const ICONS = {
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 14 10"/></svg>',
   house: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
   ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',
   abc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V9l3-5 3 5v10M3 13h6"/><path d="M13 17l3-4 3 2 3-6"/><path d="M19 9h3v3"/></svg>',

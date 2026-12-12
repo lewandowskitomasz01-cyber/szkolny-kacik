@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sposoby odżywiania – sprawdzian</title>
+<style>
+:root{--paper:#fbfefe;--rule:#dcecee;--margin:#e0525a;--ink:#1f2a2c;--mute:#5a6a6c;--card:#fff;--line:#cfe3e4;
+  --acc:#1f7f86;--accbg:#e0f2f3;--accink:#0f4f54;--onacc:#fff;--focus:#2457c5;
+  --leaf:#2e8b57;--leafbg:#e4f4ea;--sun:#fdf0c4;--sunink:#6b4a00;--blue:#2457c5;--bluebg:#e6eefc;
+  --ok:#2e8b57;--okbg:#e4f4ea;--okink:#1d5a37;--bad:#c0392b;--badbg:#fbe9e7;--badink:#8a2a1f;--mid:#a86e00;--midbg:#fff4d6;--midink:#6a4500}
+@media (prefers-color-scheme: dark){:root{--paper:#121b1c;--rule:#1d2b2d;--margin:#ff7a80;--ink:#e6f1f1;--mute:#a3b5b6;--card:#182426;--line:#2c4144;
+  --acc:#6fd0d6;--accbg:#163236;--accink:#a8eef2;--onacc:#0b2224;--focus:#7ea6ff;
+  --leaf:#6fd39a;--leafbg:#17321f;--sun:#3a3220;--sunink:#ffd98a;--blue:#9dbbff;--bluebg:#1e2a44;
+  --ok:#6fd39a;--okbg:#17321f;--okink:#a6ecc0;--bad:#ff8a80;--badbg:#3a1c1c;--badink:#ffc0b8;--mid:#f0b54a;--midbg:#352a12;--midink:#ffd98a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"DejaVu Sans",sans-serif;font-size:17px;background-color:var(--paper);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px}
+header{background:var(--acc);color:var(--onacc);padding:16px 16px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(21px,5vw,28px)}
+header p{margin:4px 0 0;opacity:.92;font-size:14px}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 8px;background:var(--card);border-bottom:2px solid var(--line)}
+.tab{font:inherit;font-size:15px;font-weight:800;border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tab.on{background:var(--acc);color:var(--onacc)}
+main{max-width:720px;margin:0 auto;padding:14px 16px 48px;position:relative}
+main::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:var(--margin);opacity:.45}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:20px;color:var(--accink)}
+h3{margin:14px 0 6px;font-size:17px;color:var(--accink)}
+p{line-height:1.55;margin:6px 0}
+ul.l{margin:6px 0;padding-left:22px;line-height:1.55}ul.l li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:inherit;font-size:15px;border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700}
+.pill.on{background:var(--acc);color:var(--onacc)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;line-height:1.4}
+.opt input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc);flex:none}
+.small{color:var(--mute);font-size:14px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 24px;cursor:pointer;background:var(--acc);color:var(--onacc);font-size:17px}
+.btn.sec{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+.btn.warm{background:var(--mid);color:var(--card)}
+.btn:focus-visible,.pill:focus-visible,.tab:focus-visible,.choice:focus-visible,.tfb:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.center{justify-content:center}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--acc)}
+.tag{display:inline-block;background:var(--accbg);color:var(--accink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.q{font-size:18px;line-height:1.55;margin-bottom:10px;font-weight:600}
+.q .hint{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.choices{display:grid;gap:8px}
+.choice{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink);line-height:1.4}
+.choice.sel{border-color:var(--acc);background:var(--accbg)}
+.choice.multi::before{content:"☐ ";font-weight:900;color:var(--acc)}
+.choice.multi.sel::before{content:"☑ "}
+.choice.ok{border-color:var(--ok);background:var(--okbg)} .choice.bad{border-color:var(--bad);background:var(--badbg)}
+.choice.miss{border-color:var(--ok);border-style:dashed}
+.choice .why{display:block;font-size:13.5px;margin-top:3px;font-weight:700}
+.choice.ok .why{color:var(--okink)} .choice.bad .why{color:var(--badink)} .choice.miss .why{color:var(--ok)}
+.tfrow{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.tfrow:first-child{border-top:0}
+.tfrow .st{line-height:1.45}
+.tfbtns{display:flex;gap:6px}
+.tfb{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;min-width:44px}
+.tfb.sel{border-color:var(--acc);background:var(--accbg);color:var(--accink)}
+.tfb.ok{border-color:var(--ok);background:var(--okbg);color:var(--okink)} .tfb.bad{border-color:var(--bad);background:var(--badbg);color:var(--badink)}
+.tfrow .fix{grid-column:1/-1;font-size:14.5px;line-height:1.45;border-radius:8px;padding:6px 10px;background:var(--okbg);color:var(--okink)}
+.mrow{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:1fr minmax(150px,46%);gap:6px 12px;align-items:center}
+.mrow:first-child{border-top:0}
+.mrow .lb{line-height:1.4;font-weight:600}
+select{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+select.ok{border-color:var(--ok);background:var(--okbg)} select.bad{border-color:var(--bad);background:var(--badbg)}
+.mrow .fix{grid-column:1/-1;font-size:14.5px;color:var(--okink);background:var(--okbg);border-radius:8px;padding:5px 10px}
+.scheme{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;font-weight:700}
+.scheme .side{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.scheme .it{background:var(--accbg);color:var(--accink);border-radius:10px;padding:8px 10px;text-align:center}
+.scheme .it select{width:auto;min-width:150px}
+.scheme .arr{text-align:center;font-size:13px;color:var(--mute);line-height:1.2}
+.scheme .arr b{display:block;font-size:22px;color:var(--ink)}
+.scheme .arr b::before{content:"→"}
+.fb{border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.55;font-size:16px}
+.fb.ok{background:var(--okbg);color:var(--okink)} .fb.bad{background:var(--badbg);color:var(--badink)} .fb.mid{background:var(--midbg);color:var(--midink)}
+.remember{background:var(--sun);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.65;margin-bottom:14px}
+.remember b.h{color:var(--sunink);font-size:17px}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}
+table.t th{text-align:left;background:var(--accbg);color:var(--accink);padding:6px 8px;font-size:14px}
+table.t td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.box{background:var(--leafbg);border-radius:10px;padding:9px 12px;margin:8px 0;line-height:1.55}
+.box b.h{color:var(--leaf)}
+.k{color:var(--acc);font-weight:800}
+.map{display:grid;gap:10px;margin-top:6px}
+.map .root{text-align:center;font-weight:900;font-size:18px;background:var(--acc);color:var(--onacc);border-radius:12px;padding:8px}
+.map .two{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.map .br{border:2px solid var(--acc);border-radius:12px;padding:10px;background:var(--card)}
+.map .br>b{display:block;color:var(--accink);font-size:17px;margin-bottom:4px}
+.map .ex{font-size:14px;color:var(--mute);line-height:1.4;margin-bottom:6px}
+.map .sub{border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:6px 0;line-height:1.45;font-size:15px}
+.map .sub b{color:var(--accink)}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.uses div{background:var(--accbg);border-radius:10px;padding:10px;font-size:15px;line-height:1.45}
+.uses div b.t{display:block;color:var(--accink);margin-bottom:3px}
+.uses .em{font-size:28px;display:block}
+.glasses{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.glasses div{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:15px;line-height:1.45}
+.glasses svg{display:block;margin:0 auto 6px}
+.big{font-size:46px;font-weight:900;color:var(--accink)}
+.rev{border-top:1px solid var(--line);padding:10px 0;line-height:1.5}
+.rev .c{color:var(--ok);font-weight:700}.rev .y{color:var(--bad)}
+.hist{font-size:14px;color:var(--mute);line-height:1.6}
+@media (max-width:620px){.scheme{flex-direction:column;gap:4px}.scheme .arr{display:flex;gap:8px;align-items:center}.scheme .arr b::before{content:"↓"}}
+@media (max-width:520px){.map .two{grid-template-columns:1fr}.uses{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}}
+@media (max-width:420px){.tab{font-size:14px;padding:6px 9px}.tfrow{grid-template-columns:1fr}.scheme .it select{min-width:130px}}
+</style>
+</head>
+<body>
+<header><h1>🌿 Sposoby odżywiania</h1><p>Biologia · klasa 5 · samożywność i cudzożywność</p></header>
+<nav class="tabs" role="tablist">
+  <button class="tab" type="button" role="tab" data-t="powt">📖 Powtórka</button>
+  <button class="tab" type="button" role="tab" data-t="cwicz">✏️ Ćwicz</button>
+  <button class="tab" type="button" role="tab" data-t="test">✅ Sprawdzian</button>
+</nav>
+<main id="app"></main>
+<script>
+// ===================== POMOCNICZE =====================
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// ===================== TEMATY =====================
+const TOPICS = {
+  sam:  { name: "Samożywność – kto sam wytwarza pokarm", tag: "Samożywność" },
+  fot:  { name: "Fotosynteza – przebieg i znaczenie", tag: "Fotosynteza" },
+  czy:  { name: "Czynniki fotosyntezy i doświadczenie z moczarką", tag: "Czynniki i doświadczenie" },
+  cudz: { name: "Cudzożywność – podział organizmów", tag: "Cudzożywność" },
+  zjad: { name: "Roślinożercy, mięsożercy, wszystkożercy", tag: "Zjadające inne organizmy" },
+  pas:  { name: "Pasożyty i półpasożyty", tag: "Pasożyty" },
+  szcz: { name: "Organizmy odżywiające się szczątkami", tag: "Odżywiające się szczątkami" }
+};
+
+// ===================== BANK PYTAŃ =====================
+// Każdy wpis to „szablon” – make() za każdym razem tasuje odpowiedzi / losuje zdania.
+const BANK = [];
+const add = (topic, kind, make) => { const t = { topic, kind, make: () => Object.assign(make(), { topic, kind, tpl: t, tag: TOPICS[topic].tag }) }; BANK.push(t); };
+// jednokrotny wybór
+function O(topic, q, ok, bad, ex) {
+  add(topic, "one", () => { const ch = shuffle([ok, ...shuffle(bad).slice(0, 3)]); return { q, choices: ch, correct: [ch.indexOf(ok)], ex }; });
+}
+// wielokrotny wybór („zaznacz wszystkie”)
+function M(topic, q, ok, bad, ex, nOk = ok.length, nBad = 2) {
+  add(topic, "multi", () => { const o = shuffle(ok).slice(0, nOk), ch = shuffle([...o, ...shuffle(bad).slice(0, nBad)]); return { q, choices: ch, correct: o.map(x => ch.indexOf(x)), ex }; });
+}
+// prawda / fałsz – losuje n zdań z puli (zawsze co najmniej jedno P i jedno F)
+function TF(topic, pool, n = 4) {
+  add(topic, "tf", () => {
+    let s; do { s = shuffle(pool).slice(0, n); } while (!s.some(x => x[1]) || !s.some(x => !x[1]));
+    return { q: "Prawda czy fałsz? Oceń każde zdanie.", rows: s.map(([t, v, fix]) => ({ t, v, fix })), ex: "" };
+  });
+}
+// dopasowanie – każdy element ma listę do wyboru
+function MATCH(topic, q, opts, items, n, ex) {
+  add(topic, "match", () => {
+    let s; const need = Math.min(opts.length, n);
+    do { s = shuffle(items).slice(0, n); } while (new Set(s.map(x => x[1])).size < need);
+    return { q, opts, rows: s.map(([t, a, why]) => ({ t, a, why })), ex };
+  });
+}
+
+// ---------- SAMOŻYWNOŚĆ ----------
+O("sam", "Jak nazywamy organizmy, które potrafią same wytwarzać pokarm?", "samożywne", ["cudzożywne", "wszystkożerne", "pasożyty", "padlinożerne"],
+  "„Samo-żywne” – same wytwarzają sobie pokarm.");
+O("sam", "Po co wszystkim organizmom pożywienie?", "żeby budować swoje ciało i mieć energię", ["tylko po to, żeby rosnąć wyżej", "tylko po to, żeby mieć zielony kolor", "tylko po to, żeby wydzielać tlen"],
+  "Pokarm to związki, z których organizm buduje ciało i dzięki którym ma energię.");
+O("sam", "Których organizmów jest najwięcej wśród organizmów samożywnych?", "roślin", ["bakterii", "protistów", "grzybów"],
+  "Samożywne są rośliny, niektóre protisty i nieliczne bakterie – ale większość organizmów samożywnych to rośliny.");
+M("sam", "Wśród jakich organizmów są organizmy samożywne? Zaznacz wszystkie.", ["rośliny", "niektóre protisty", "nieliczne bakterie"], ["zwierzęta", "grzyby"],
+  "Samożywne są: rośliny, niektóre protisty i nieliczne bakterie. Zwierzęta i grzyby są cudzożywne.");
+O("sam", "Sinice to…", "samożywne bakterie", ["samożywne protisty", "cudzożywne grzyby", "rośliny pasożytnicze"],
+  "Sinice to bakterie, które same wytwarzają pokarm – są samożywne.");
+O("sam", "Brunatnice to…", "samożywne protisty", ["samożywne bakterie", "cudzożywne zwierzęta", "grzyby odżywiające się szczątkami"],
+  "Brunatnice to protisty, które same wytwarzają pokarm – są samożywne.");
+O("sam", "Glukoza to…", "cukier, który jest głównym źródłem energii dla organizmu", ["gaz, który roślina wydziela do powietrza", "zielony barwnik w liściach", "sól mineralna pobierana z gleby"],
+  "Glukoza powstaje w fotosyntezie. To cukier – źródło energii i materiał do budowy ciała oraz do tworzenia zapasów.");
+O("sam", "Do czego organizmowi służy glukoza?", "daje energię i jest materiałem do budowy ciała oraz zapasów", ["tylko barwi liście na zielono", "chroni roślinę przed zwierzętami", "służy tylko do pobierania wody z gleby"],
+  "Glukoza to cukier: podstawowe źródło energii oraz materiał do produkcji związków budujących ciało i związków zapasowych.");
+O("sam", "Rosiczka jest samożywna, a mimo to łapie drobne zwierzęta. Co z nich pobiera?", "azot", ["tlen", "dwutlenek węgla", "chlorofil"],
+  "Rosiczka sama wytwarza pokarm jak inne rośliny, ale z ciał złapanych zwierząt pobiera azot.");
+O("sam", "Czym rosiczka łapie drobne zwierzęta?", "liśćmi zmienionymi w pułapki", ["korzeniami", "ssawkami wbitymi w zwierzę", "kwiatami"],
+  "Liście rosiczki są przekształcone w pułapki – chwytają i trawią małe zwierzęta.");
+O("sam", "Niektóre bakterie wytwarzają pokarm bez światła. Z jakiej energii korzystają?", "z energii chemicznej", ["z energii światła słonecznego", "z energii wiatru", "z energii zjedzonych roślin"],
+  "Te bakterie korzystają z energii chemicznej. Taki proces nazywamy chemosyntezą.");
+O("sam", "Jak nazywa się wytwarzanie pokarmu przez bakterie dzięki energii chemicznej (bez światła)?", "chemosynteza", ["fotosynteza", "pasożytnictwo", "trawienie"],
+  "Foto- = światło (fotosynteza), chemo- = energia chemiczna (chemosynteza).");
+O("sam", "Gdzie żyją między innymi bakterie przeprowadzające chemosyntezę?", "na dnie oceanu, blisko miejsc, z których wypływa gorąca woda z gazami wulkanicznymi", ["na liściach roślin, w pełnym słońcu", "w jelicie człowieka", "na gałęziach drzew"],
+  "Na dnie oceanu nie ma światła, więc te bakterie korzystają z energii chemicznej.");
+TF("sam", [
+  ["Organizmy samożywne potrafią same wytwarzać pokarm.", true],
+  ["Rośliny są samożywne.", true],
+  ["Sinice to samożywne bakterie.", true],
+  ["Glukoza to cukier.", true],
+  ["Wszystkie bakterie są samożywne.", false, "Samożywne są tylko nieliczne bakterie (np. sinice). Większość bakterii jest cudzożywna."],
+  ["Brunatnice to samożywne rośliny.", false, "Brunatnice to samożywne protisty."],
+  ["Rosiczka nie jest samożywna, bo łapie owady.", false, "Rosiczka jest samożywna jak inne rośliny. Ze złapanych zwierząt pobiera azot."],
+  ["Chemosynteza zachodzi dzięki energii światła.", false, "W chemosyntezie bakterie korzystają z energii chemicznej, a nie ze światła."],
+  ["Grzyby są samożywne.", false, "Grzyby są cudzożywne."]
+]);
+
+// ---------- FOTOSYNTEZA ----------
+O("fot", "Fotosynteza to proces, w którym…", "z dwutlenku węgla i wody, dzięki energii światła, powstają substancje pokarmowe i tlen",
+  ["z tlenu i substancji pokarmowych powstaje dwutlenek węgla i woda", "roślina łapie drobne zwierzęta i pobiera z nich azot", "roślina pobiera pokarm z korzeni innej rośliny"],
+  "dwutlenek węgla + woda → (światło, chlorofil) → substancje pokarmowe + tlen");
+M("fot", "Z czego roślina wytwarza substancje pokarmowe w czasie fotosyntezy? Zaznacz wszystkie.", ["dwutlenek węgla", "woda"], ["tlen", "glukoza", "azot"],
+  "Do fotosyntezy potrzebne są dwutlenek węgla i woda (oraz światło). Tlen i glukoza dopiero POWSTAJĄ.");
+M("fot", "Co powstaje w czasie fotosyntezy? Zaznacz wszystkie.", ["substancje pokarmowe (np. glukoza)", "tlen"], ["dwutlenek węgla", "woda", "chlorofil"],
+  "Wynik fotosyntezy: substancje pokarmowe i tlen.");
+O("fot", "Co jest źródłem energii potrzebnej do fotosyntezy?", "światło", ["woda", "tlen", "gleba"],
+  "Foto- znaczy „światło”. Bez światła fotosynteza nie zachodzi.");
+O("fot", "Jak nazywa się zielony barwnik, który pochłania światło?", "chlorofil", ["chloroplast", "glukoza", "skrobia"],
+  "Chlorofil to zielony barwnik. Chloroplasty to części komórki, w których ten barwnik się znajduje.");
+O("fot", "Gdzie znajduje się chlorofil?", "w chloroplastach w komórkach liści", ["w korzeniach", "w glebie", "w bulwach ziemniaka"],
+  "W komórkach liści są chloroplasty, a w nich zielony barwnik – chlorofil.");
+O("fot", "W której części rośliny fotosynteza zachodzi głównie?", "w liściach", ["w korzeniach", "w bulwach", "w nasionach"],
+  "Fotosynteza zachodzi głównie w liściach – tam są chloroplasty z chlorofilem.");
+O("fot", "Skąd roślina bierze dwutlenek węgla do fotosyntezy?", "z powietrza – wnika on do wnętrza liści", ["z gleby przez korzenie", "z kwiatów", "wytwarza go w chloroplastach"],
+  "Dwutlenek węgla jest w powietrzu i wnika do wnętrza liści.");
+O("fot", "Skąd roślina bierze wodę do fotosyntezy?", "pobiera ją korzeniami z gleby", ["pobiera ją tylko liśćmi z powietrza", "wytwarza ją w chloroplastach", "dostaje ją od zwierząt"],
+  "Wodę rośliny pobierają korzeniami z gleby.");
+O("fot", "Co się dzieje z tlenem, który powstał w czasie fotosyntezy?", "jest uwalniany do powietrza (atmosfery)", ["zostaje w korzeniach", "roślina zamienia go w chlorofil", "roślina zamienia go w wodę"],
+  "Tlen powstały w fotosyntezie roślina oddaje do atmosfery.");
+O("fot", "Co się dzieje z substancjami pokarmowymi wytworzonymi w liściach?", "są przenoszone do wszystkich komórek rośliny", ["zostają tylko w liściach", "są wydalane do gleby", "ulatują do powietrza"],
+  "Substancje pokarmowe są transportowane do wszystkich komórek rośliny.");
+O("fot", "Dlaczego rośliny mogą przeprowadzać fotosyntezę?", "bo w komórkach liści mają chloroplasty z chlorofilem", ["bo mają korzenie", "bo mają kwiaty", "bo łapią owady"],
+  "Chlorofil w chloroplastach pochłania światło potrzebne do fotosyntezy.");
+add("fot", "scheme", () => {
+  const all = ["dwutlenek węgla", "woda", "substancje pokarmowe", "tlen"];
+  const hide = [pick([0, 1]), pick([2, 3])]; // jedna rzecz z lewej i jedna z prawej strony – bez wątpliwości co do kolejności
+  return { q: "Uzupełnij schemat fotosyntezy.", slots: all, hide, opts: ["dwutlenek węgla", "woda", "substancje pokarmowe", "tlen", "azot", "chlorofil"],
+    ex: "dwutlenek węgla + woda → (światło, chlorofil) → substancje pokarmowe + tlen" };
+});
+MATCH("fot", "Jak roślina wykorzystuje substancje pokarmowe? Dopasuj.", ["źródło energii", "budowa ciała", "materiał zapasowy"], [
+  ["Kwiaty słonecznika obracają się w stronę słońca.", 0, "Na ruch potrzebna jest energia z glukozy."],
+  ["Roślina wykonuje ruchy.", 0, "Na ruch potrzebna jest energia."],
+  ["Truskawka rośnie i wytwarza nowe liście, kwiaty i owoce.", 1, "Z substancji pokarmowych powstają związki budujące ciało rośliny."],
+  ["Roślina powiększa się w czasie wzrostu.", 1, "Do wzrostu potrzebne są związki budujące ciało."],
+  ["Ziemniak gromadzi skrobię w bulwach.", 2, "Skrobia w bulwach to zapas na później."],
+  ["Roślina przetrwa trudne warunki, a wiosną wyrośnie z niej nowa.", 2, "Pomagają w tym materiały zapasowe."]
+], 3, "Substancje pokarmowe to: źródło energii, materiał do budowy ciała i materiał zapasowy.");
+O("fot", "Co ziemniak gromadzi w bulwach jako materiał zapasowy?", "skrobię", ["chlorofil", "tlen", "azot"],
+  "Ziemniak gromadzi w bulwach skrobię – to materiał zapasowy.");
+O("fot", "Do czego roślinie służą materiały zapasowe?", "pomagają przetrwać trudne warunki i pozwalają wyrosnąć nowym roślinom wiosną", ["barwią liście na zielono", "pochłaniają światło", "pozwalają łapać owady"],
+  "Np. ziemniak gromadzi skrobię w bulwach – dzięki niej wiosną wyrastają nowe rośliny.");
+TF("fot", [
+  ["Fotosynteza zachodzi głównie w liściach.", true],
+  ["Do fotosyntezy potrzebne jest światło.", true],
+  ["Wodę roślina pobiera korzeniami z gleby.", true],
+  ["Chlorofil to zielony barwnik, który pochłania światło.", true],
+  ["Chloroplasty znajdują się w komórkach liści.", true],
+  ["Dwutlenek węgla wnika do liści z powietrza.", true],
+  ["W czasie fotosyntezy powstaje dwutlenek węgla.", false, "W fotosyntezie dwutlenek węgla jest ZUŻYWANY, a powstają substancje pokarmowe i tlen."],
+  ["Substancje pokarmowe zostają tylko w liściach.", false, "Są przenoszone do wszystkich komórek rośliny."],
+  ["Ziemniak gromadzi w bulwach chlorofil.", false, "Ziemniak gromadzi w bulwach skrobię – materiał zapasowy."],
+  ["Tlen z fotosyntezy zostaje w korzeniach rośliny.", false, "Tlen jest uwalniany do atmosfery."]
+]);
+
+// ---------- CZYNNIKI I DOŚWIADCZENIE ----------
+M("czy", "Które czynniki wpływają na to, jak intensywnie zachodzi fotosynteza? Zaznacz wszystkie.", ["światło", "dwutlenek węgla", "woda", "temperatura", "sole mineralne"],
+  ["kolor kwiatów", "zapach kwiatów", "liczba owoców na roślinie"],
+  "Najważniejsze czynniki: światło, dwutlenek węgla, woda, temperatura i sole mineralne.", 3, 2);
+O("czy", "Co się dzieje z fotosyntezą, gdy jakiegoś czynnika (np. wody) jest za dużo albo za mało?", "zachodzi słabiej", ["zachodzi zawsze szybciej", "nic się nie zmienia", "zamienia się w chemosyntezę"],
+  "Zarówno nadmiar, jak i niedobór każdego czynnika zmniejsza intensywność fotosyntezy.");
+O("czy", "Jak rosną rośliny w niekorzystnych warunkach?", "słabiej – są mniejsze", ["szybciej – są większe", "tak samo jak w dobrych warunkach", "przestają potrzebować wody"],
+  "Gdy warunki są złe, fotosynteza zachodzi słabiej, więc rośliny rosną słabiej i są mniejsze.");
+O("czy", "Po co w szklarniach zwiększa się ilość dwutlenku węgla w powietrzu?", "żeby fotosynteza zachodziła intensywniej", ["żeby rośliny wydzielały mniej tlenu", "żeby odstraszyć szkodniki", "żeby rośliny potrzebowały mniej wody"],
+  "Więcej dwutlenku węgla → fotosynteza intensywniejsza → rośliny lepiej rosną.");
+O("czy", "Doświadczenie z moczarką kanadyjską bada, czy…", "ilość dwutlenku węgla wpływa na intensywność fotosyntezy", ["światło wpływa na kolor liści", "moczarka potrzebuje gleby", "temperatura wpływa na kolor wody"],
+  "Problem badawczy: czy zwiększona ilość dwutlenku węgla wpływa na intensywność fotosyntezy?");
+O("czy", "Która hipoteza pasuje do doświadczenia z moczarką?", "Więcej dwutlenku węgla w wodzie sprawia, że fotosynteza zachodzi intensywniej.",
+  ["Moczarka rośnie szybciej w ciemności.", "Woda z kranu ma więcej dwutlenku węgla niż woda gazowana.", "Moczarka nie potrzebuje wody."],
+  "Hipoteza to przypuszczenie, które sprawdzamy w doświadczeniu.");
+O("czy", "Co jest PRÓBĄ BADAWCZĄ w doświadczeniu z moczarką?", "szklanka z wodą gazowaną i gałązką moczarki",
+  ["szklanka z wodą z kranu i gałązką moczarki", "szklanka z wodą gazowaną bez rośliny", "szklanka z wodą z kranu bez rośliny"],
+  "W próbie badawczej zmieniamy to, co badamy – tu jest woda gazowana (więcej dwutlenku węgla).");
+O("czy", "Co jest PRÓBĄ KONTROLNĄ w doświadczeniu z moczarką?", "szklanka z wodą z kranu i gałązką moczarki",
+  ["szklanka z wodą gazowaną i gałązką moczarki", "szklanka z wodą gazowaną bez rośliny", "pusta szklanka"],
+  "Próba kontrolna to zwykłe warunki (woda z kranu) – porównujemy z nią próbę badawczą.");
+O("czy", "Dlaczego w próbie badawczej jest woda gazowana?", "bo zawiera dwutlenek węgla", ["bo zawiera więcej tlenu", "bo jest cieplejsza", "bo zawiera chlorofil"],
+  "Woda gazowana zawiera dwutlenek węgla – a to właśnie jego wpływ badamy.");
+O("czy", "Co liczymy, żeby porównać obie próby?", "pęcherzyki gazu (tlenu) wydzielane przez moczarkę w ciągu 1 minuty",
+  ["liście na gałązkach moczarki", "ile wody ubyło ze szklanek przez tydzień", "ile razy moczarka urosła"],
+  "Im więcej pęcherzyków tlenu, tym intensywniej zachodzi fotosynteza.");
+O("czy", "Jaki gaz tworzy pęcherzyki wydzielane przez moczarkę?", "tlen", ["dwutlenek węgla", "azot", "para wodna"],
+  "W czasie fotosyntezy powstaje tlen – to on tworzy pęcherzyki.");
+M("czy", "Co musi być TAKIE SAMO w obu szklankach, żeby doświadczenie było uczciwe? Zaznacz wszystkie.",
+  ["wielkość gałązek moczarki", "miejsce – obie szklanki stoją na parapecie", "czas liczenia pęcherzyków (1 minuta)"], ["rodzaj wody", "ilość dwutlenku węgla w wodzie"],
+  "Różnić się może tylko to, co badamy: rodzaj wody (gazowana albo z kranu), czyli ilość dwutlenku węgla.");
+O("czy", "Jeśli hipoteza jest prawdziwa, w której szklance będzie więcej pęcherzyków tlenu?", "w szklance z wodą gazowaną", ["w szklance z wodą z kranu", "w obu tyle samo", "w żadnej nie będzie pęcherzyków"],
+  "Więcej dwutlenku węgla → intensywniejsza fotosynteza → więcej tlenu.");
+TF("czy", [
+  ["Na fotosyntezę wpływa temperatura.", true],
+  ["Sole mineralne wpływają na intensywność fotosyntezy.", true],
+  ["W doświadczeniu obie szklanki stawiamy na parapecie okna.", true],
+  ["Woda gazowana zawiera dwutlenek węgla.", true],
+  ["W doświadczeniu liczymy pęcherzyki tlenu przez jedną minutę.", true],
+  ["Im więcej światła, tym zawsze lepiej dla fotosyntezy.", false, "Za dużo światła też osłabia fotosyntezę – szkodzi zarówno nadmiar, jak i niedobór."],
+  ["W szklarniach zmniejsza się ilość dwutlenku węgla.", false, "W szklarniach ilość dwutlenku węgla się ZWIĘKSZA – wtedy fotosynteza jest intensywniejsza."],
+  ["W próbie kontrolnej jest woda gazowana.", false, "W próbie kontrolnej jest woda z kranu. Woda gazowana jest w próbie badawczej."],
+  ["Gałązki moczarki w obu szklankach mogą mieć różną wielkość.", false, "Gałązki muszą mieć taką samą wielkość – różnić się może tylko rodzaj wody."]
+]);
+
+// ---------- CUDZOŻYWNOŚĆ – PODZIAŁ ----------
+O("cudz", "Jak nazywamy organizmy, które nie wytwarzają same pokarmu, tylko pobierają go od innych organizmów?", "cudzożywne", ["samożywne", "półpasożyty", "fotosyntetyzujące"],
+  "„Cudzo-żywne” – żywią się tym, co wytworzył ktoś inny.");
+M("cudz", "Które organizmy są cudzożywne? Zaznacz wszystkie.", ["zwierzęta", "grzyby", "większość bakterii", "niektóre protisty"], ["rośliny zielone", "sinice"],
+  "Cudzożywne: zwierzęta, grzyby, większość bakterii i niektóre protisty. Rośliny zielone i sinice są samożywne.", 3, 2);
+O("cudz", "Do której grupy organizmów cudzożywnych należy człowiek?", "do wszystkożerców", ["do roślinożerców", "do mięsożerców", "do pasożytów"],
+  "Człowiek je i pokarm roślinny (warzywa, owoce), i zwierzęcy (mięso, ryby) – jest wszystkożercą.");
+O("cudz", "Które organizmy cudzożywne zjadają inne organizmy?", "roślinożercy, mięsożercy i wszystkożercy", ["pasożyty i półpasożyty", "tylko drapieżniki", "rośliny i niektóre protisty"],
+  "Zjadający inne organizmy to: roślinożercy, mięsożercy i wszystkożercy. Pasożyty żyją kosztem żywiciela.");
+MATCH("cudz", "Do której grupy organizmów cudzożywnych należy? Dopasuj.", ["zjada inne organizmy", "pasożyt", "odżywia się szczątkami"], [
+  ["wilk", 0, "Wilk to drapieżnik – mięsożerca."], ["zebra stepowa", 0, "Zebra to roślinożerca."], ["dzik", 0, "Dzik to wszystkożerca."], ["wiewiórka pospolita", 0, "Wiewiórka to roślinożerca."],
+  ["kleszcz", 1, "Kleszcz to pasożyt zewnętrzny – pije krew żywiciela."], ["tasiemiec uzbrojony", 1, "Tasiemiec to pasożyt wewnętrzny – żyje w jelicie człowieka."], ["kanianka pospolita", 1, "Kanianka to roślina pasożytnicza."],
+  ["dżdżownica", 2, "Dżdżownica połyka glebę ze szczątkami i trawi je."], ["pleśniak biały", 2, "Pleśniak biały to grzyb, który żywi się szczątkami."]
+], 4, "Cudzożywne dzielimy na: zjadające inne organizmy, pasożyty i odżywiające się szczątkami.");
+TF("cudz", [
+  ["Grzyby są cudzożywne.", true],
+  ["Zwierzęta są cudzożywne.", true],
+  ["Pasożyty należą do organizmów cudzożywnych.", true],
+  ["Człowiek jest wszystkożercą.", true],
+  ["Wszystkie bakterie są cudzożywne.", false, "Większość bakterii jest cudzożywna, ale np. sinice są samożywne."],
+  ["Człowiek jest roślinożercą.", false, "Człowiek jest wszystkożercą."],
+  ["Wszystkie protisty są cudzożywne.", false, "Tylko niektóre protisty są cudzożywne – inne, np. brunatnice, są samożywne."]
+]);
+
+// ---------- ROŚLINOŻERCY, MIĘSOŻERCY, WSZYSTKOŻERCY ----------
+const ANIMALS = [
+  ["zebra stepowa", 0, "Je liście i łodygi traw."], ["łoś", 0, "Zjada około 50 kg roślin na dobę."], ["wiewiórka pospolita", 0, "Je owoce i nasiona."], ["żubr", 0, "Je trawy."],
+  ["rusałka pokrzywnik (motyl)", 0, "Pije nektar kwiatów."], ["koliber", 0, "Pije nektar kwiatów."], ["gil", 0, "Je owoce i nasiona."], ["orzesznica", 0, "Orzesznica to roślinożerca."],
+  ["orzeł przedni", 1, "Drapieżnik – poluje np. na lisy i zające."], ["wilk", 1, "Drapieżnik."], ["hiena cętkowana", 1, "Padlinożerca – je resztki mięsa."], ["sęp", 1, "Padlinożerca."],
+  ["ryś", 1, "Ryś to mięsożerca."], ["pająk", 1, "Drapieżnik."], ["żaba", 1, "Drapieżnik."], ["wąż", 1, "Drapieżnik."],
+  ["niedźwiedź brunatny", 2, "Je ryby, jelenie, ale też rośliny, grzyby, ptasie jaja."], ["dzik", 2, "Dzik to wszystkożerca."], ["lis", 2, "Lis to wszystkożerca."], ["wróbel", 2, "Zimą nasiona, latem też owady."], ["człowiek", 2, "Je rośliny i zwierzęta."]
+];
+MATCH("zjad", "Roślinożerca, mięsożerca czy wszystkożerca? Dopasuj.", ["roślinożerca", "mięsożerca", "wszystkożerca"], ANIMALS, 4,
+  "Roślinożerca – tylko rośliny; mięsożerca – inne zwierzęta; wszystkożerca – i rośliny, i zwierzęta. Zapamiętaj: orzesznica – roślinożerca, ryś – mięsożerca, dzik – wszystkożerca.");
+MATCH("zjad", "Drapieżnik czy padlinożerca? Dopasuj.", ["drapieżnik", "padlinożerca"], [
+  ["orzeł przedni", 0, "Poluje np. na lisy i zające."], ["wilk", 0, "Poluje na ofiary."], ["pająk", 0, "Łapie ofiary."], ["żaba", 0, "Łapie ofiary."], ["wąż", 0, "Poluje na ofiary."],
+  ["hiena cętkowana", 1, "Je resztki mięsa zostawione przez drapieżniki."], ["sęp", 1, "Je ciała martwych zwierząt."]
+], 4, "Drapieżnik poluje i zabija ofiary. Padlinożerca je ciała martwych zwierząt.");
+MATCH("zjad", "Czym się żywi ten roślinożerca? Dopasuj.", ["liśćmi i łodygami traw", "owocami i nasionami", "nektarem kwiatów"], [
+  ["zebra stepowa", 0, ""], ["antylopa", 0, ""], ["bawół", 0, ""], ["żubr", 0, ""],
+  ["wiewiórka pospolita", 1, ""], ["gil", 1, ""], ["zięba", 1, ""],
+  ["rusałka pokrzywnik (motyl)", 2, ""], ["koliber", 2, ""], ["nektarnik (ptak)", 2, ""]
+], 4, "Trawy: zebry, antylopy, bawoły, żubry. Owoce i nasiona: wiewiórka, gil, zięba, niektóre nietoperze. Nektar: rusałka pokrzywnik, kolibry, nektarniki.");
+O("zjad", "Roślinożercy to zwierzęta, które…", "żywią się wyłącznie pokarmem roślinnym", ["jedzą i rośliny, i zwierzęta", "jedzą tylko martwe zwierzęta", "pobierają pokarm od żywiciela"],
+  "Roślinożercy jedzą tylko rośliny (np. liście, łodygi, owoce, nasiona, nektar).");
+O("zjad", "Dlaczego roślinożercy mają dłuższy przewód pokarmowy niż mięsożercy?", "bo pokarm roślinny trudno strawić – zawiera celulozę", ["bo jedzą bardzo mało", "bo polują na duże zwierzęta", "bo jedzą tylko nektar"],
+  "Celuloza sprawia, że rośliny trudno strawić – dlatego przewód pokarmowy roślinożerców jest dłuższy.");
+O("zjad", "Ile mniej więcej roślin zjada dorosły łoś w ciągu doby?", "około 50 kg", ["około 5 kg", "około pół kilograma", "około 500 kg"],
+  "Pokarm roślinny łatwo znaleźć, ale trzeba go zjeść bardzo dużo – łoś zjada ok. 50 kg na dobę.");
+O("zjad", "Co pomaga żubrom, zebrom i jeleniom trawić celulozę?", "bakterie i protisty żyjące w ich przewodzie pokarmowym", ["ostre zęby", "chlorofil z liści", "silne pazury"],
+  "W przewodzie pokarmowym tych zwierząt żyją bakterie i protisty, które wytwarzają enzymy trawiące celulozę.");
+O("zjad", "Dlaczego roślinożercy zwykle nie zabijają roślin, którymi się żywią?", "bo zjadają tylko niektóre części rośliny (np. liście, łodygi, owoce)", ["bo jedzą tylko martwe rośliny", "bo wysysają z roślin tylko wodę", "bo jedzą tylko korzenie"],
+  "Roślinożercy zjadają zwykle soczyste łodygi, liście i owoce – reszta rośliny żyje dalej.");
+O("zjad", "Czym różni się drapieżnik od padlinożercy?", "drapieżnik poluje i zabija ofiary, a padlinożerca je ciała martwych zwierząt",
+  ["drapieżnik je ciała martwych zwierząt, a padlinożerca poluje", "drapieżnik je rośliny, a padlinożerca zwierzęta", "niczym się nie różnią"],
+  "Obaj są mięsożercami, ale tylko drapieżnik poluje.");
+M("zjad", "Co pomaga mięsożercom zdobywać pokarm? Zaznacz wszystkie.", ["ostre zęby lub dzioby", "silne pazury", "doskonały refleks", "duża sprawność fizyczna"],
+  ["bardzo długi przewód pokarmowy", "bakterie trawiące celulozę", "liście zmienione w pułapki"],
+  "Zdobycie pokarmu jest dla mięsożerców trudne, dlatego mają ostre zęby lub dzioby, silne pazury, refleks i są bardzo sprawni.", 3, 2);
+O("zjad", "Dlaczego mięsożercy są tak dobrze przystosowani do zdobywania pokarmu?", "bo zdobycie pożywienia jest dla nich dużo trudniejsze niż dla roślinożerców",
+  ["bo ich pokarm zawiera celulozę", "bo muszą zjadać 50 kg na dobę", "bo żywią się tylko nektarem"],
+  "Ofiara ucieka i się broni – dlatego mięsożercy muszą mieć ostre zęby, pazury i refleks.");
+O("zjad", "Na jakie zwierzęta poluje orzeł przedni?", "np. na lisy i zające", ["na żadne – pije nektar", "na żadne – je tylko nasiona", "na żadne – je resztki po innych drapieżnikach"],
+  "Orzeł przedni to ptak drapieżny.");
+O("zjad", "Hiena cętkowana jest…", "padlinożercą – je resztki mięsa zostawione przez drapieżniki", ["roślinożercą", "pasożytem zewnętrznym", "organizmem samożywnym"],
+  "Do padlinożerców należą m.in. hieny cętkowane i sępy.");
+O("zjad", "Wszystkożercy to zwierzęta, które…", "jedzą zarówno pokarm roślinny, jak i zwierzęcy", ["jedzą tylko rośliny", "jedzą tylko martwe zwierzęta", "pobierają pokarm z ciała żywiciela"],
+  "Np. niedźwiedź brunatny, dzik, lis, wróbel i człowiek.");
+O("zjad", "Wróble zimą jedzą głównie nasiona. Co jedzą dodatkowo latem?", "owady", ["ryby", "padlinę", "liście drzew"],
+  "Wróble zmieniają jadłospis – jedzą to, co jest dostępne. Latem polują też na owady.");
+O("zjad", "Czym wróble karmią swoje pisklęta?", "larwami owadów, np. gąsienicami motyli", ["nektarem kwiatów", "rybami", "liśćmi drzew"],
+  "Wróble karmią pisklęta larwami owadów, np. gąsienicami motyli.");
+O("zjad", "Dlaczego niedźwiedź brunatny jest wszystkożercą?", "bo poluje (np. na ryby i jelenie), ale je też rośliny, grzyby i ptasie jaja",
+  ["bo je tylko ryby", "bo je tylko rośliny i grzyby", "bo żywi się tylko padliną"],
+  "Niedźwiedź je ryby, jelenie, rośliny, grzyby, ptasie jaja, a nawet dżdżownice i ślimaki.");
+O("zjad", "Dlaczego niektórzy wszystkożercy zmieniają jadłospis w ciągu roku?", "bo jedzą ten pokarm, który jest akurat dostępny", ["bo zimą w ogóle nie jedzą", "bo latem stają się roślinożercami", "bo tak każe im żywiciel"],
+  "Np. wróble: zimą nasiona, latem także owady.");
+TF("zjad", [
+  ["Roślinożercy żywią się wyłącznie pokarmem roślinnym.", true],
+  ["Pokarm roślinny trudno strawić, bo zawiera celulozę.", true],
+  ["Sępy są padlinożercami.", true],
+  ["Pająki, żaby i węże to drapieżniki.", true],
+  ["Rusałka pokrzywnik pije nektar kwiatów.", true],
+  ["Dzik i lis są wszystkożercami.", true],
+  ["Orzesznica jest roślinożercą.", true],
+  ["Mięsożercy mają dłuższy przewód pokarmowy niż roślinożercy.", false, "To roślinożercy mają dłuższy przewód pokarmowy, bo pokarm roślinny trudno strawić."],
+  ["Wiewiórka pospolita jest mięsożercą.", false, "Wiewiórka je głównie owoce i nasiona – jest roślinożercą."],
+  ["Ryś jest roślinożercą.", false, "Ryś jest mięsożercą."],
+  ["Dla mięsożerców zdobycie pokarmu jest łatwiejsze niż dla roślinożerców.", false, "Jest trudniejsze – dlatego mają ostre zęby, pazury i refleks."],
+  ["Roślinożercy zwykle zabijają rośliny, które jedzą.", false, "Zwykle nie – zjadają tylko niektóre części rośliny."]
+]);
+
+// ---------- PASOŻYTY ----------
+O("pas", "Pasożyt to organizm, który…", "pobiera pokarm z żywego organizmu – żywiciela", ["zjada martwe szczątki roślin i zwierząt", "sam wytwarza pokarm w fotosyntezie", "poluje i zabija swoje ofiary"],
+  "Pasożyt żyje kosztem żywiciela – bierze od niego substancje pokarmowe.");
+O("pas", "Jak nazywamy organizm, od którego pasożyt pobiera pokarm?", "żywiciel", ["drapieżnik", "padlinożerca", "półpasożyt"],
+  "Żywiciel „żywi” pasożyta – ten pobiera od niego pokarm.");
+O("pas", "Wśród jakich organizmów są pasożyty?", "we wszystkich królestwach – wśród bakterii, protistów, grzybów, roślin i zwierząt", ["tylko wśród zwierząt", "tylko wśród roślin", "tylko wśród bakterii"],
+  "Pasożyty występują we wszystkich królestwach organizmów – nawet wśród roślin.");
+MATCH("pas", "Pasożyt zewnętrzny czy wewnętrzny? Dopasuj.", ["pasożyt zewnętrzny", "pasożyt wewnętrzny"], [
+  ["kleszcz", 0, "Żyje na skórze żywiciela."], ["wesz", 0, "Żyje na powierzchni ciała."], ["pchła", 0, "Żyje na powierzchni ciała."],
+  ["tasiemiec uzbrojony", 1, "Żyje w jelicie człowieka."], ["owsik ludzki", 1, "Żyje wewnątrz ciała."], ["glista ludzka", 1, "Żyje wewnątrz ciała."]
+], 4, "Zewnętrzne żyją na powierzchni ciała żywiciela, wewnętrzne – w jego wnętrzu.");
+O("pas", "Czym odżywia się kleszcz?", "krwią żywiciela – przebija jego skórę", ["nektarem kwiatów", "szczątkami w ściółce leśnej", "sokami z korzeni roślin"],
+  "Kleszcz to pasożyt zewnętrzny zwierząt – przebija skórę i pije krew.");
+O("pas", "Gdzie żyje tasiemiec uzbrojony?", "w jelicie człowieka", ["na skórze psa", "w glebie", "na gałęziach drzew"],
+  "Tasiemiec uzbrojony to pasożyt wewnętrzny człowieka.");
+O("pas", "Czym tasiemiec uzbrojony przyczepia się do jelita?", "przyssawkami i haczykami", ["ssawkami", "ostrymi zębami", "pazurami"],
+  "Ma przyssawki i haczyki. (Ssawki mają rośliny pasożytnicze!)");
+O("pas", "Dlaczego pasożyt zwykle nie zabija swojego żywiciela?", "bo żywy żywiciel jest dla niego źródłem pokarmu – opłaca mu się, żeby żył",
+  ["bo jest za mały, żeby zaszkodzić", "bo pasożyty są samożywne", "bo żywiciel zawsze go wcześniej zjada"],
+  "Martwy żywiciel nie da już pasożytowi pokarmu – dlatego pozostawienie go przy życiu jest dla pasożyta korzystne.");
+O("pas", "Dlaczego rośliny pasożytnicze nie przeprowadzają fotosyntezy?", "bo nie mają chlorofilu", ["bo rosną tylko w nocy", "bo mają za dużo liści", "bo żyją w wodzie"],
+  "Bez chlorofilu nie da się pochłaniać światła – więc nie ma fotosyntezy.");
+O("pas", "Czym roślina pasożytnicza pobiera substancje od żywiciela?", "ssawkami – z korzeni lub łodyg żywiciela", ["przyssawkami i haczykami", "liśćmi zmienionymi w pułapki", "korzeniami z gleby"],
+  "Rośliny pasożytnicze pobierają ssawkami substancje pokarmowe, wodę i sole mineralne.");
+M("pas", "Co roślina pasożytnicza (np. kanianka) pobiera od żywiciela? Zaznacz wszystkie.", ["substancje pokarmowe", "wodę", "sole mineralne"], ["krew", "chlorofil"],
+  "Roślina pasożytnicza bierze od żywiciela WSZYSTKO, czego potrzebuje: substancje pokarmowe, wodę i sole mineralne.");
+O("pas", "Czym różni się półpasożyt od rośliny pasożytniczej?", "półpasożyt sam wytwarza substancje pokarmowe, a od żywiciela bierze tylko wodę i sole mineralne",
+  ["półpasożyt bierze od żywiciela wszystko, także pokarm", "półpasożyt żyje tylko w ziemi", "półpasożyt to zwierzę, a pasożyt to roślina"],
+  "Półpasożyt ma chlorofil i przeprowadza fotosyntezę – od żywiciela bierze tylko wodę i sole mineralne.");
+MATCH("pas", "Roślina pasożytnicza czy półpasożyt? Dopasuj.", ["roślina pasożytnicza", "półpasożyt"], [
+  ["kanianka pospolita", 0, "Nie ma chlorofilu – bierze od żywiciela wszystko."], ["zaraza żółta", 0, "Nie ma chlorofilu – bierze od żywiciela wszystko."],
+  ["jemioła pospolita", 1, "Sama wytwarza pokarm, od drzewa bierze wodę i sole mineralne."]
+], 3, "Rośliny pasożytnicze w Polsce: kanianka pospolita i zaraza żółta. Półpasożyt: jemioła pospolita.");
+O("pas", "Gdzie rośnie jemioła pospolita?", "na gałęziach drzew, np. topoli", ["w glebie pod drzewami", "w jelicie zwierząt", "na dnie oceanu"],
+  "Jemioła to półpasożyt – rośnie na gałęziach różnych drzew.");
+O("pas", "Co jemioła pobiera od drzewa, na którym rośnie?", "wodę i sole mineralne", ["substancje pokarmowe, wodę i sole mineralne", "tylko światło", "krew"],
+  "Jemioła sama wytwarza pokarm (fotosynteza), więc bierze od drzewa tylko wodę i sole mineralne.");
+O("pas", "Żywicielem zarazy żółtej może być np.…", "podbiał", ["topola", "człowiek", "kleszcz"],
+  "Zaraza żółta pasożytuje na niektórych roślinach zielnych, np. na podbiale.");
+TF("pas", [
+  ["Kleszcze są pasożytami zewnętrznymi.", true],
+  ["Owsik ludzki i glista ludzka to pasożyty wewnętrzne.", true],
+  ["Rośliny pasożytnicze nie mają chlorofilu.", true],
+  ["Jemioła pospolita jest półpasożytem.", true],
+  ["Półpasożyt sam wytwarza substancje pokarmowe.", true],
+  ["Pasożyty występują tylko wśród zwierząt.", false, "Pasożyty są we wszystkich królestwach – także wśród bakterii, protistów, grzybów i roślin."],
+  ["Wszy i pchły to pasożyty wewnętrzne.", false, "Wszy i pchły żyją na powierzchni ciała – to pasożyty zewnętrzne."],
+  ["Kanianka pospolita jest półpasożytem.", false, "Kanianka to roślina pasożytnicza – nie ma chlorofilu i bierze od żywiciela wszystko."],
+  ["Pasożyty na ogół zabijają swoich żywicieli.", false, "Na ogół nie zabijają – żywy żywiciel jest dla nich korzystny."]
+]);
+
+// ---------- SZCZĄTKI ----------
+O("szcz", "Kto należy do organizmów odżywiających się szczątkami roślin i zwierząt?", "drobne zwierzęta (np. dżdżownice), bakterie i grzyby", ["tylko duże drapieżniki", "rośliny pasożytnicze", "tylko ptaki"],
+  "To liczna grupa: drobne zwierzęta, bakterie i grzyby.");
+M("szcz", "Gdzie żyją organizmy odżywiające się szczątkami? Zaznacz wszystkie.", ["w ściółce leśnej", "w glebie", "w mule na dnie zbiorników wodnych"], ["w chloroplastach liści", "we krwi żywiciela"],
+  "Żyją tam, gdzie jest dużo szczątków: w ściółce, w glebie, w mule na dnie zbiorników wodnych.");
+O("szcz", "Jak dżdżownica trawi szczątki?", "połyka glebę ze szczątkami i trawi je w przewodzie pokarmowym enzymami", ["wydziela enzymy na zewnątrz ciała, do gleby", "przeprowadza fotosyntezę", "wysysa je ssawkami z korzeni"],
+  "Dżdżownica trawi szczątki WEWNĄTRZ ciała – w przewodzie pokarmowym, za pomocą enzymów trawiennych.");
+O("szcz", "Jak bakterie i grzyby trawią szczątki?", "wydzielają enzymy trawienne do otoczenia, a potem wchłaniają proste związki", ["połykają szczątki i trawią je w przewodzie pokarmowym", "łapią je liśćmi-pułapkami", "zamieniają je w tlen w czasie fotosyntezy"],
+  "Bakterie i grzyby trawią szczątki NA ZEWNĄTRZ ciała – rozkładają złożone związki na proste i je wchłaniają.");
+MATCH("szcz", "Gdzie ten organizm trawi szczątki? Dopasuj.", ["we wnętrzu ciała", "na zewnątrz ciała"], [
+  ["dżdżownica", 0, "Trawi szczątki w przewodzie pokarmowym."], ["bakterie", 1, "Wydzielają enzymy do otoczenia."], ["grzyby (np. pleśniak biały)", 1, "Wydzielają enzymy do otoczenia."]
+], 3, "Dżdżownica – we wnętrzu ciała. Bakterie i grzyby – na zewnątrz ciała.");
+O("szcz", "Jakie znaczenie w przyrodzie mają organizmy odżywiające się szczątkami?", "nie pozwalają, żeby szczątki roślin i zwierząt nadmiernie się gromadziły", ["wytwarzają tlen w fotosyntezie", "zapylają kwiaty", "polują na szkodniki"],
+  "Gdyby ich nie było, szczątków ciągle by przybywało.");
+O("szcz", "Pleśniak biały to…", "grzyb, który żyje w glebie i odżywia się szczątkami – rośnie też na jedzeniu", ["roślina pasożytnicza", "samożywna bakteria", "pasożyt zewnętrzny zwierząt"],
+  "Pleśniak biały może się rozwijać także na produktach spożywczych.");
+TF("szcz", [
+  ["Dżdżownice odżywiają się szczątkami organizmów.", true],
+  ["Bakterie i grzyby wydzielają enzymy trawienne prosto do otoczenia.", true],
+  ["Organizmy odżywiające się szczątkami żyją m.in. w ściółce leśnej i w glebie.", true],
+  ["Pleśniak biały może rozwijać się na jedzeniu.", true],
+  ["Dżdżownica trawi szczątki na zewnątrz swojego ciała.", false, "Dżdżownica połyka glebę i trawi szczątki w swoim przewodzie pokarmowym."],
+  ["Organizmy odżywiające się szczątkami nie mają znaczenia w przyrodzie.", false, "Mają duże znaczenie – nie pozwalają, żeby szczątki się nadmiernie gromadziły."],
+  ["Pleśniak biały to roślina.", false, "Pleśniak biały to grzyb."]
+]);
+
+// ===================== POWTÓRKA =====================
+const glass = (fizzy) => `<svg width="70" height="86" viewBox="0 0 70 86" aria-hidden="true">
+  <path d="M8 4 L14 82 H56 L62 4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M10 20 L15 80 H55 L60 20 Z" fill="#7cc4e8" opacity=".45"/>
+  <path d="M35 78 C33 64 38 56 34 44 C31 36 36 30 35 24" stroke="#2e8b57" stroke-width="3" fill="none"/>
+  ${[[28, 70], [42, 62], [27, 52], [42, 44], [30, 36], [40, 30]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#2e8b57"/>`).join("")}
+  ${(fizzy ? [[47, 36], [24, 28], [44, 24], [50, 50], [20, 44]] : [[46, 30], [24, 34]]).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>`).join("")}
+</svg>`;
+function review() {
+  $("#app").innerHTML = `
+  <div class="card"><h2>Sposoby odżywiania – mapa</h2>
+    <div class="map">
+      <div class="root">Sposoby odżywiania</div>
+      <div class="two">
+        <div class="br"><b>🌱 Samożywność</b><div class="ex">rośliny, niektóre protisty, nieliczne bakterie</div>
+          <div class="sub">Same wytwarzają pokarm – najczęściej w <b>fotosyntezie</b>.</div></div>
+        <div class="br"><b>🦊 Cudzożywność</b><div class="ex">zwierzęta, grzyby, większość bakterii, niektóre protisty</div>
+          <div class="sub"><b>Zjadające inne organizmy:</b> roślinożercy, mięsożercy (drapieżniki i padlinożercy), wszystkożercy</div>
+          <div class="sub"><b>Pasożyty</b> – żyją kosztem żywiciela (zewnętrzne i wewnętrzne)</div>
+          <div class="sub"><b>Odżywiające się szczątkami</b> – np. dżdżownice, bakterie, grzyby</div></div>
+      </div>
+    </div></div>
+
+  <div class="card"><h2>1. Samożywność</h2>
+    <p>Każdy organizm potrzebuje pożywienia – z niego <b>buduje ciało</b> i dzięki niemu ma <b>energię</b>.</p>
+    <p><span class="k">Organizmy samożywne</span> potrafią same wytworzyć sobie pokarm. Są to:</p>
+    <ul class="l"><li><b>rośliny</b> – to ich jest najwięcej,</li><li><b>niektóre protisty</b> – np. brunatnice,</li><li><b>nieliczne bakterie</b> – np. sinice.</li></ul>
+    <p>W fotosyntezie powstaje m.in. <b>glukoza</b> – cukier, który daje energię i jest materiałem do budowy ciała oraz do robienia zapasów.</p>
+    <div class="box"><b class="h">Rosiczka</b> – jest samożywna jak inne rośliny, ale ma liście zmienione w <b>pułapki</b>. Łapie nimi i trawi drobne zwierzęta, a z ich ciał pobiera <b>azot</b>.</div>
+    <div class="box"><b class="h">Chemosynteza</b> – niektóre bakterie robią pokarm <b>bez światła</b>, dzięki energii <b>chemicznej</b>. Żyją np. na dnie oceanu, tam gdzie wypływa gorąca woda z gazami wulkanicznymi.</div>
+  </div>
+
+  <div class="card"><h2>2. Fotosynteza</h2>
+    <p>Roślina wytwarza pokarm z <b>dwutlenku węgla</b> i <b>wody</b>, a energię bierze ze <b>światła</b>. Przy okazji powstaje <b>tlen</b>.</p>
+    <div class="scheme"><span class="side"><span class="it">dwutlenek węgla</span><b>+</b><span class="it">woda</span></span>
+      <span class="arr">☀️ światło<b></b>🌿 chlorofil</span>
+      <span class="side"><span class="it">substancje pokarmowe</span><b>+</b><span class="it">tlen</span></span></div>
+    <table class="t"><tr><th>co?</th><th>skąd / dokąd?</th></tr>
+      <tr><td>dwutlenek węgla</td><td>z <b>powietrza</b> – wnika do wnętrza liści</td></tr>
+      <tr><td>woda</td><td>z <b>gleby</b> – roślina pobiera ją korzeniami</td></tr>
+      <tr><td>światło</td><td>pochłania je zielony barwnik – <b>chlorofil</b></td></tr>
+      <tr><td>tlen</td><td>jest uwalniany do <b>atmosfery</b></td></tr>
+      <tr><td>substancje pokarmowe</td><td>płyną do <b>wszystkich komórek</b> rośliny</td></tr></table>
+    <p>Fotosynteza zachodzi głównie w <b>liściach</b>. W komórkach liści są <b>chloroplasty</b>, a w nich <b>chlorofil</b> – dzięki niemu roślina pochłania światło.</p>
+    <h3>Do czego roślinie substancje pokarmowe?</h3>
+    <div class="uses">
+      <div><span class="em">🌻</span><b class="t">Źródło energii</b>Np. kwiaty słonecznika obracają się w stronę słońca.</div>
+      <div><span class="em">🍓</span><b class="t">Budowa ciała</b>Np. truskawka rośnie, ma nowe liście, kwiaty i owoce.</div>
+      <div><span class="em">🥔</span><b class="t">Materiał zapasowy</b>Np. ziemniak gromadzi w bulwach <b>skrobię</b> – pomaga przetrwać trudny czas, a wiosną wyrastają nowe rośliny.</div>
+    </div>
+  </div>
+
+  <div class="card"><h2>3. Od czego zależy fotosynteza?</h2>
+    <p>Najważniejsze czynniki: <b>światło, dwutlenek węgla, woda, temperatura, sole mineralne</b>.</p>
+    <p>Gdy któregoś jest <b>za dużo</b> albo <b>za mało</b> – fotosynteza zachodzi <b>słabiej</b>, a roślina rośnie słabiej i jest mniejsza.</p>
+    <div class="box"><b class="h">Szklarnie</b> – zwiększa się w nich ilość dwutlenku węgla w powietrzu, dzięki czemu fotosynteza jest intensywniejsza.</div>
+  </div>
+
+  <div class="card"><h2>4. Doświadczenie z moczarką kanadyjską</h2>
+    <p><b>Problem:</b> Czy więcej dwutlenku węgla przyspiesza fotosyntezę?<br><b>Hipoteza:</b> Więcej dwutlenku węgla → fotosynteza intensywniejsza.</p>
+    <div class="glasses">
+      <div>${glass(true)}<b>Próba badawcza</b><br>woda <b>gazowana</b> (ma dwutlenek węgla) + gałązka moczarki</div>
+      <div>${glass(false)}<b>Próba kontrolna</b><br>woda <b>z kranu</b> + gałązka moczarki</div>
+    </div>
+    <ul class="l"><li>Gałązki – <b>takiej samej wielkości</b>, obie szklanki na <b>parapecie</b>.</li>
+      <li>Liczymy <b>pęcherzyki tlenu</b> w obu szklankach przez <b>1 minutę</b> i porównujemy.</li>
+      <li>Jeśli hipoteza jest prawdziwa – więcej pęcherzyków będzie w wodzie gazowanej.</li></ul>
+  </div>
+
+  <div class="card"><h2>5. Zjadające inne organizmy</h2>
+    <h3>🦓 Roślinożercy</h3>
+    <p>Jedzą <b>tylko rośliny</b>. Pokarm łatwo znaleźć, ale trzeba go zjeść bardzo dużo (łoś – ok. <b>50 kg</b> na dobę). Rośliny trudno strawić, bo mają <b>celulozę</b> – dlatego roślinożercy mają <b>dłuższy przewód pokarmowy</b>. U żubrów, zebr i jeleni celulozę pomagają trawić <b>bakterie i protisty</b> żyjące w ich przewodzie pokarmowym. Zwykle nie zabijają rośliny – zjadają tylko jej części.</p>
+    <table class="t"><tr><th>co jedzą?</th><th>kto?</th></tr>
+      <tr><td>liście i łodygi traw</td><td>zebra stepowa, antylopy, bawoły, żubry</td></tr>
+      <tr><td>owoce i nasiona</td><td>wiewiórka pospolita, niektóre nietoperze, gil, zięba</td></tr>
+      <tr><td>nektar kwiatów</td><td>rusałka pokrzywnik, kolibry, nektarniki</td></tr></table>
+    <h3>🦅 Mięsożercy</h3>
+    <p>Jedzą <b>inne zwierzęta</b>. <span class="k">Drapieżniki</span> polują i zabijają ofiary (orzeł przedni, pająki, żaby, węże, wilki). <span class="k">Padlinożercy</span> jedzą ciała martwych zwierząt (hiena cętkowana, sępy).</p>
+    <p>Zdobyć pokarm jest im trudniej, więc mają: <b>ostre zęby lub dzioby, silne pazury, doskonały refleks</b> i są bardzo <b>sprawni</b>.</p>
+    <h3>🐗 Wszystkożercy</h3>
+    <p>Jedzą <b>i rośliny, i zwierzęta</b> – często to, co akurat jest dostępne. <b>Wróble</b> zimą jedzą nasiona, latem też owady, a pisklęta karmią gąsienicami motyli. <b>Niedźwiedź brunatny</b> je ryby, jelenie, rośliny, grzyby, ptasie jaja, dżdżownice i ślimaki. Wszystkożercami są też <b>dziki, lisy</b> i <b>człowiek</b>.</p>
+  </div>
+
+  <div class="card"><h2>6. Pasożyty</h2>
+    <p><span class="k">Pasożyt</span> pobiera pokarm z żywego organizmu – <b>żywiciela</b>. Pasożyty są we <b>wszystkich królestwach</b> (bakterie, protisty, grzyby, rośliny, zwierzęta). Zwykle <b>nie zabijają</b> żywiciela – opłaca im się, żeby żył.</p>
+    <table class="t"><tr><th>zewnętrzne (na ciele)</th><th>wewnętrzne (w ciele)</th></tr>
+      <tr><td><b>kleszcze</b> – przebijają skórę i piją krew; wszy, pchły</td><td><b>tasiemiec uzbrojony</b> – w jelicie człowieka, trzyma się przyssawkami i haczykami; owsik ludzki, glista ludzka</td></tr></table>
+    <h3>Rośliny pasożytnicze i półpasożyty</h3>
+    <p><b>Rośliny pasożytnicze</b> (kanianka pospolita, zaraza żółta) <b>nie mają chlorofilu</b>, więc nie robią fotosyntezy. <b>Ssawkami</b> biorą z korzeni lub łodyg żywiciela wszystko: substancje pokarmowe, wodę i sole mineralne. Żywicielem zarazy żółtej bywa np. podbiał.</p>
+    <p><b>Półpasożyt</b> (jemioła pospolita – rośnie na gałęziach drzew, np. topoli) sam wytwarza pokarm, a od żywiciela bierze tylko <b>wodę i sole mineralne</b>.</p>
+  </div>
+
+  <div class="card"><h2>7. Odżywiające się szczątkami</h2>
+    <p>To <b>drobne zwierzęta, bakterie i grzyby</b>. Żyją w <b>ściółce leśnej, glebie</b> i w <b>mule</b> na dnie zbiorników wodnych.</p>
+    <ul class="l"><li><b>Dżdżownice</b> połykają glebę ze szczątkami i trawią je <b>w przewodzie pokarmowym</b> (enzymami).</li>
+      <li><b>Bakterie i grzyby</b> wydzielają enzymy <b>na zewnątrz</b> – do otoczenia – i wchłaniają powstałe proste związki.</li>
+      <li><b>Pleśniak biały</b> – grzyb z gleby; rośnie też na jedzeniu.</li></ul>
+    <p><b>Znaczenie:</b> nie pozwalają, by szczątki roślin i zwierząt się nadmiernie gromadziły.</p>
+  </div>
+
+  <div class="remember"><b class="h">To najważniejsze</b><br>
+    Samożywne: rośliny, niektóre protisty, nieliczne bakterie → fotosynteza.<br>
+    Cudzożywne: zwierzęta, grzyby, większość bakterii, niektóre protisty.<br>
+    Orzesznica – <b>roślinożerca</b> · ryś – <b>mięsożerca</b> · dzik – <b>wszystkożerca</b>.<br>
+    Pasożyty: na ciele (kleszcze) albo w ciele (tasiemce) żywiciela.<br>
+    Dżdżownice, część bakterii i grzybów żywią się szczątkami.</div>
+  <div class="actions center"><button class="btn" id="toCw" type="button">Przejdź do ćwiczeń ✏️</button></div>`;
+  $("#toCw").onclick = () => setTab("cwicz");
+}
+
+// ===================== BUDOWANIE ZESTAWÓW =====================
+const TEST_PLAN = { sam: 2, fot: 4, czy: 3, cudz: 2, zjad: 4, pas: 3, szcz: 2 }; // = 20
+function buildTest() {
+  for (let tries = 0; tries < 200; tries++) {
+    const tpls = Object.entries(TEST_PLAN).flatMap(([t, n]) => shuffle(BANK.filter(b => b.topic === t)).slice(0, n));
+    const cnt = k => tpls.filter(b => b.kind === k).length;
+    // różnorodność: nie za dużo „prawda/fałsz” i dopasowań w jednym sprawdzianie
+    if (cnt("tf") <= 3 && cnt("match") + cnt("scheme") <= 4 && cnt("match") >= 1 && cnt("tf") >= 1) return tpls.map(b => b.make());
+  }
+  return Object.entries(TEST_PLAN).flatMap(([t, n]) => shuffle(BANK.filter(b => b.topic === t)).slice(0, n)).map(b => b.make());
+}
+function buildPractice(topics, count) {
+  const per = topics.map(t => shuffle(BANK.filter(b => b.topic === t)));
+  const all = per.reduce((a, l) => a + l.length, 0);
+  const n = count === "all" ? all : Math.min(count, all);
+  const out = [];
+  for (let i = 0; out.length < n; i++) per.forEach(l => { if (out.length < n && l[i]) out.push(l[i]); }); // po kolei z każdego tematu
+  return shuffle(out).map(b => b.make());
+}
+
+// ===================== MENU =====================
+let cfg = store.get("bio5_cfg", { topics: Object.keys(TOPICS), count: 10 });
+if (!Array.isArray(cfg.topics)) cfg = { topics: Object.keys(TOPICS), count: 10 };
+cfg.topics = cfg.topics.filter(t => TOPICS[t]);
+let ST = null, cur = null;
+const histTxt = key => { const h = store.get(key, []); return h.length ? `<div class="card hist"><b>Ostatnie wyniki</b><br>${h.map(x => `${x.d} – ${x.p}% (${x.g})`).join("<br>")}</div>` : ""; };
+function practiceMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Ćwicz</h2><p class="small" style="margin-top:0">Wybierz tematy. Pytania i odpowiedzi tasują się za każdym razem, a po każdej odpowiedzi zobaczysz wyjaśnienie.</p>
+    ${Object.entries(TOPICS).map(([k, c]) => `<label class="opt"><input type="checkbox" class="ct" value="${k}" ${cfg.topics.includes(k) ? "checked" : ""}><span>${c.name} <span class="small">(${BANK.filter(b => b.topic === k).length})</span></span></label>`).join("")}</div>
+  <div class="card"><h2>Ile pytań?</h2><div class="row" id="cnt">${[10, 20, "all"].map(n => `<button class="pill ${cfg.count === n ? "on" : ""}" data-n="${n}" type="button">${n === "all" ? "wszystkie" : n}</button>`).join("")}</div></div>
+  <div id="warn"></div>
+  <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Zaczynamy! ▶</button></div>
+  ${histTxt("bio5_hist_cw")}`;
+  const save = () => { cfg.topics = $$(".ct").filter(c => c.checked).map(c => c.value); store.set("bio5_cfg", cfg); };
+  $$(".ct").forEach(c => c.onchange = save);
+  $$("#cnt .pill").forEach(b => b.onclick = () => { cfg.count = b.dataset.n === "all" ? "all" : +b.dataset.n; store.set("bio5_cfg", cfg); $$("#cnt .pill").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#go").onclick = () => { save(); if (!cfg.topics.length) { $("#warn").innerHTML = `<div class="fb mid">Zaznacz przynajmniej jeden temat.</div>`; return; } begin(buildPractice(cfg.topics, cfg.count), "cw"); };
+}
+function testMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Sprawdzian: Sposoby odżywiania</h2>
+    <p><b>20 pytań</b> ze wszystkich tematów: samożywność, fotosynteza, doświadczenie z moczarką, roślinożercy, mięsożercy, wszystkożercy, pasożyty i organizmy odżywiające się szczątkami.</p>
+    <p class="small">Są pytania z jedną odpowiedzią, z kilkoma odpowiedziami („zaznacz wszystkie”), prawda/fałsz i dopasowywanie. Za częściowo dobrą odpowiedź dostajesz część punktu. Na końcu – ocena.</p>
+    <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Rozpocznij sprawdzian ▶</button></div></div>
+  ${histTxt("bio5_hist_test")}`;
+  $("#go").onclick = () => begin(buildTest(), "test");
+}
+
+// ===================== ROZWIĄZYWANIE =====================
+const L = i => String.fromCharCode(65 + i);
+function begin(qs, mode) { ST = { qs, i: 0, got: 0, log: [], mode }; show(); }
+function selectHtml(opts, i) { return `<select data-i="${i}" aria-label="Wybierz odpowiedź"><option value="">wybierz…</option>${opts.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join("")}</select>`; }
+function show() {
+  const q = ST.qs[ST.i]; cur = { q, done: false, sel: new Set(), tf: [] };
+  let body = "", hintTxt = "";
+  if (q.kind === "one" || q.kind === "multi") {
+    if (q.kind === "multi") hintTxt = "Dobrych odpowiedzi jest kilka.";
+    body = `<div class="choices">${q.choices.map((c, i) => `<button class="choice${q.kind === "multi" ? " multi" : ""}" data-i="${i}" type="button" aria-pressed="false">${L(i)}. ${esc(c)}</button>`).join("")}</div>`;
+  } else if (q.kind === "tf") {
+    body = q.rows.map((r, i) => `<div class="tfrow" data-r="${i}"><div class="st">${i + 1}. ${esc(r.t)}</div>
+      <div class="tfbtns"><button class="tfb" type="button" data-r="${i}" data-v="1" aria-pressed="false">P</button><button class="tfb" type="button" data-r="${i}" data-v="0" aria-pressed="false">F</button></div></div>`).join("");
+    hintTxt = "P – prawda, F – fałsz.";
+  } else if (q.kind === "match") {
+    body = q.rows.map((r, i) => `<div class="mrow" data-r="${i}"><div class="lb">${esc(r.t)}</div>${selectHtml(q.opts, i)}</div>`).join("");
+  } else if (q.kind === "scheme") {
+    const slot = k => q.hide.includes(k) ? selectHtml(q.opts, q.hide.indexOf(k)) : esc(q.slots[k]);
+    body = `<div class="scheme"><span class="side"><span class="it">${slot(0)}</span><b>+</b><span class="it">${slot(1)}</span></span>
+      <span class="arr">☀️ światło<b></b>🌿 chlorofil</span><span class="side"><span class="it">${slot(2)}</span><b>+</b><span class="it">${slot(3)}</span></span></div>`;
+  }
+  $("#app").innerHTML = `
+  <div class="top"><span>${ST.mode === "test" ? "Sprawdzian · " : ""}Pytanie ${ST.i + 1} z ${ST.qs.length}</span><span>Punkty: <b>${fmt(ST.got)}</b></span></div>
+  <div class="bar"><div style="width:${Math.round(ST.i / ST.qs.length * 100)}%"></div></div>
+  <div class="card">
+    <span class="tag">${q.tag}</span>
+    <div class="q">${esc(q.q)}${hintTxt ? `<span class="hint">${hintTxt}</span>` : ""}</div>
+    ${body}
+    <div id="fb"></div>
+    <div class="actions"><button class="btn sec" id="quit" type="button">Zakończ</button><button class="btn" id="chk" type="button">Sprawdź</button></div>
+  </div>`;
+  $$(".choice").forEach(b => b.onclick = () => {
+    if (cur.done) return; const i = +b.dataset.i;
+    if (q.kind === "one") { cur.sel = new Set([i]); $$(".choice").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); }
+    else { cur.sel.has(i) ? cur.sel.delete(i) : cur.sel.add(i); b.classList.toggle("sel", cur.sel.has(i)); b.setAttribute("aria-pressed", cur.sel.has(i)); }
+  });
+  $$(".tfb").forEach(b => b.onclick = () => {
+    if (cur.done) return; const r = +b.dataset.r; cur.tf[r] = b.dataset.v === "1";
+    $$(`.tfb[data-r="${r}"]`).forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); });
+  });
+  $("#chk").onclick = check;
+  $("#quit").onclick = () => ST.log.length ? results() : setTab(store.get("bio5_tab", "powt"), true);
+  window.scrollTo(0, 0);
+}
+const fmt = x => { const r = Math.round(x * 100) / 100; return String(r).replace(".", ","); };
+const PRAISE = ["Brawo!", "Świetnie!", "Dokładnie tak!", "Super!", "Doskonale!", "Bezbłędnie!"];
+// zwraca { score 0..1, yours, correct } i koloruje odpowiedzi
+function grade(q) {
+  if (q.kind === "one" || q.kind === "multi") {
+    const sel = [...cur.sel].sort((a, b) => a - b), ok = new Set(q.correct);
+    const good = sel.filter(i => ok.has(i)).length, wrong = sel.length - good;
+    let score;
+    if (q.kind === "one") score = good === 1 ? 1 : 0;
+    else score = wrong === 0 && good === ok.size ? 1 : (wrong === 0 && good * 2 >= ok.size ? .5 : 0);
+    $$(".choice").forEach(b => {
+      b.disabled = true; const i = +b.dataset.i;
+      if (ok.has(i) && cur.sel.has(i)) b.classList.add("ok");
+      else if (cur.sel.has(i)) { b.classList.add("bad"); if (q.kind === "multi") b.insertAdjacentHTML("beforeend", `<span class="why">✘ to nie pasuje</span>`); }
+      else if (ok.has(i)) { b.classList.add(q.kind === "multi" ? "miss" : "ok"); if (q.kind === "multi") b.insertAdjacentHTML("beforeend", `<span class="why">← tego zabrakło</span>`); }
+    });
+    return { score, yours: sel.map(i => esc(q.choices[i])).join("; "), correct: q.correct.slice().sort((a, b) => a - b).map(i => esc(q.choices[i])).join("; ") };
+  }
+  if (q.kind === "tf") {
+    let good = 0; const yl = [], cl = [];
+    q.rows.forEach((r, i) => {
+      const a = cur.tf[i], right = a === r.v; if (right) good++;
+      $$(`.tfb[data-r="${i}"]`).forEach(b => { b.disabled = true; const v = b.dataset.v === "1"; if (v === a) b.classList.add(right ? "ok" : "bad"); else if (v === r.v) b.classList.add("ok"); });
+      const row = $(`.tfrow[data-r="${i}"]`);
+      if (!r.v) row.insertAdjacentHTML("beforeend", `<div class="fix">✏️ Fałsz. ${esc(r.fix)}</div>`);
+      if (!right) { yl.push(`${esc(r.t)} – ${a ? "P" : "F"}`); cl.push(`${esc(r.t)} – <b>${r.v ? "P" : "F"}</b>${r.v ? "" : ` (${esc(r.fix)})`}`); }
+    });
+    return { score: good / q.rows.length, yours: yl.join("<br>"), correct: cl.join("<br>") };
+  }
+  if (q.kind === "match") {
+    let good = 0; const yl = [], cl = [];
+    q.rows.forEach((r, i) => {
+      const s = $(`select[data-i="${i}"]`), v = +s.value, right = v === r.a; if (right) good++;
+      s.disabled = true; s.classList.add(right ? "ok" : "bad");
+      if (!right) {
+        $(`.mrow[data-r="${i}"]`).insertAdjacentHTML("beforeend", `<div class="fix">✔ ${esc(r.t)} → <b>${esc(q.opts[r.a])}</b>${r.why ? ` – ${esc(r.why)}` : ""}</div>`);
+        yl.push(`${esc(r.t)} → ${esc(q.opts[v])}`); cl.push(`${esc(r.t)} → <b>${esc(q.opts[r.a])}</b>`);
+      }
+    });
+    return { score: good / q.rows.length, yours: yl.join("<br>"), correct: cl.join("<br>") };
+  }
+  if (q.kind === "scheme") {
+    let good = 0; const yl = [], cl = [];
+    q.hide.forEach((k, i) => {
+      const s = $(`select[data-i="${i}"]`), v = q.opts[+s.value], right = v === q.slots[k]; if (right) good++;
+      s.disabled = true; s.classList.add(right ? "ok" : "bad");
+      if (!right) { yl.push(esc(v)); cl.push(`<b>${esc(q.slots[k])}</b>`); }
+    });
+    return { score: good / q.hide.length, yours: yl.join(", "), correct: cl.join(", ") };
+  }
+}
+function complete(q) {
+  if (q.kind === "one" || q.kind === "multi") return cur.sel.size > 0 || "Wybierz odpowiedź.";
+  if (q.kind === "tf") return q.rows.every((_, i) => typeof cur.tf[i] === "boolean") || "Oceń każde zdanie: P albo F.";
+  return $$("select").every(s => s.value !== "") || "Wybierz odpowiedź z każdej listy.";
+}
+function check() {
+  if (cur.done) { ST.i++; return ST.i >= ST.qs.length ? results() : show(); }
+  const q = cur.q, okToGo = complete(q);
+  if (okToGo !== true) return hint(okToGo);
+  const g = grade(q);
+  ST.got += g.score; ST.log.push({ q, score: g.score, yours: g.yours, correct: g.correct });
+  const cls = g.score === 1 ? "ok" : g.score > 0 ? "mid" : "bad";
+  const head = g.score === 1 ? pick(PRAISE) : g.score > 0 ? `Częściowo dobrze (${fmt(g.score)} pkt).` : "Niestety nie.";
+  const showCorrect = g.score < 1 && (q.kind === "one" || q.kind === "multi");
+  $("#fb").innerHTML = `<div class="fb ${cls}"><b>${head}</b>${showCorrect ? ` Poprawnie: <b>${g.correct}</b>.` : ""}${q.ex ? `<br>${esc(q.ex)}` : ""}</div>`;
+  cur.done = true; $("#chk").textContent = ST.i + 1 < ST.qs.length ? "Dalej ▶" : "Zobacz wynik 🏁"; $("#chk").focus();
+}
+function hint(m) { $("#fb").innerHTML = `<div class="fb mid">${m}</div>`; }
+const GRADES = [[96, "celujący", "🏆"], [86, "bardzo dobry", "🌟"], [71, "dobry", "👍"], [51, "dostateczny", "🙂"], [31, "dopuszczający", "📚"], [0, "niedostateczny", "💪"]];
+function results() {
+  cur = null;
+  const n = ST.log.length, p = Math.round(ST.got / n * 100), g = GRADES.find(x => p >= x[0]), mode = ST.mode;
+  const key = mode === "test" ? "bio5_hist_test" : "bio5_hist_cw";
+  const d = new Date(), h = store.get(key, []);
+  h.unshift({ d: d.toLocaleDateString("pl-PL") + " " + d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }), p, g: g[1] }); store.set(key, h.slice(0, 8));
+  const wrong = ST.log.filter(l => l.score < 1);
+  $("#app").innerHTML = `
+  <div class="card" style="text-align:center"><h2>${mode === "test" ? "Koniec sprawdzianu!" : "Koniec!"}</h2><div style="font-size:42px">${g[2]}</div><div class="big">${p}%</div>
+    <div style="font-size:20px;font-weight:800">Ocena: ${g[1]}</div><div class="small">${fmt(ST.got)} / ${n} pkt</div></div>
+  <div class="actions center">
+    ${wrong.length ? `<button class="btn warm" id="again" type="button">Popraw błędne pytania (${wrong.length})</button>` : ""}
+    <button class="btn" id="newq" type="button">${mode === "test" ? "Nowy sprawdzian" : "Jeszcze raz"}</button><button class="btn sec" id="menu" type="button">Menu</button>
+  </div>
+  ${wrong.length ? `<div class="card"><h2>Do poprawki</h2>${wrong.map(l => `<div class="rev"><div><b>${esc(l.q.q)}</b></div><div class="y">Twoja odpowiedź: ${l.yours}</div><div class="c">Poprawnie: ${l.correct}</div></div>`).join("")}</div>`
+                 : `<div class="card" style="text-align:center">Wszystko bezbłędnie – gratulacje! 🎉</div>`}`;
+  // to samo pytanie jeszcze raz (odpowiedzi w innej kolejności, przy P/F i dopasowaniu – nowe zdania)
+  if (wrong.length) $("#again").onclick = () => begin(shuffle(wrong.map(l => l.q.tpl.make())), "cw");
+  $("#newq").onclick = () => mode === "test" ? begin(buildTest(), "test") : begin(buildPractice(cfg.topics.length ? cfg.topics : Object.keys(TOPICS), cfg.count), "cw");
+  $("#menu").onclick = () => setTab(store.get("bio5_tab", "powt"), true);
+  window.scrollTo(0, 0);
+}
+
+// ===================== ZAKŁADKI =====================
+function setTab(t, force) {
+  if (!force && ST && ST.log.length && ST.i < ST.qs.length && !confirm("Przerwać? Wynik nie zostanie zapisany.")) return;
+  store.set("bio5_tab", t);
+  $$(".tab").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  ST = null; cur = null;
+  ({ powt: review, cwicz: practiceMenu, test: testMenu }[t] || review)();
+  window.scrollTo(0, 0);
+}
+$$(".tab").forEach(b => b.onclick = () => setTab(b.dataset.t));
+setTab(store.get("bio5_tab", "powt"), true);
+</script>
+</body>
+</html>
