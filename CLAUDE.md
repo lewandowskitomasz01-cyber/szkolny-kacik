@@ -13,6 +13,7 @@ Wszystkie treści po polsku, na poziomie 5 klasy (nie wyżej).
   - `skala.html` – matematyka: cały dział „Skala” (lekcja z przykładami, ćwiczenia w 6 rodzajach + zadania z gwiazdką, sprawdzian 10 zadań), liczby losowe, rozwiązania krok po kroku.
   - `present-simple.html` – angielski: Present Simple (nauka, ćwiczenia z losowymi zdaniami, krótkie odpowiedzi, przysłówki częstotliwości) + słówka z Unit 4 (lista z wymową, przepytanka EN→PL / PL→EN) + test 20 pytań.
   - `biologia-odzywianie.html` – biologia: „Sposoby odżywiania” (samożywność, fotosynteza, doświadczenie z moczarką, cudzożywność, pasożyty, szczątki) – powtórka, ćwiczenia z tematów, sprawdzian 20 pytań (jednokrotny/wielokrotny wybór, P/F, dopasowanie). Pytania tylko z podręcznika str. 39–42 i 45–48 + notatki.
+  - `sprawdzian-figury.html` – matematyka: sprawdzian „W świecie figur płaskich” – 12 zadań w kolejności jak na kartkówce córki (rodzaje kątów, kąty przyległe/wierzchołkowe, zegar, kąty wokół punktu, figury, prostopadłe/równoległe, skala), liczby i rysunki SVG losowane; tryb ćwiczenia jednego zadania + ściąga.
 - `sw.js` – działanie offline. Przy KAŻDEJ zmianie: dopisz nowe pliki do `FILES` i podbij wersję `CACHE` (szkolny-kacik-vN).
 - `manifest.webmanifest`, `icons/` – instalacja jako aplikacja na telefonie.
 

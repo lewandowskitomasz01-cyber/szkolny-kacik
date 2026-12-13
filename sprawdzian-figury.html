@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdzian: W świecie figur płaskich</title>
+<style>
+:root{--paper:#fbfdf8;--grid:#e1ecdc;--margin:#e0525a;--ink:#1f2a24;--mute:#5d6b63;--card:#fff;--line:#cfdcd2;
+  --acc:#2f7d4f;--accbg:#e3f3e8;--accink:#1d4d31;--onacc:#fff;--focus:#2457c5;--hi:#c2406a;
+  --yellow:#fdf0c4;--yellowink:#6b4a00;--land:#eef6e8;--road:#3b3b3b;--house:#8a8f98;
+  --ok:#2e8b57;--okbg:#e4f4ea;--okink:#1d5a37;--bad:#c0392b;--badbg:#fbe9e7;--badink:#8a2a1f;--mid:#a86e00;--midbg:#fff4d6;--midink:#6a4500}
+@media (prefers-color-scheme: dark){:root{--paper:#141a26;--grid:#1f2a3d;--margin:#ff7a80;--ink:#e7ecf6;--mute:#9aa7c0;--card:#1b2333;--line:#2d3a52;
+  --acc:#7fd3a0;--accbg:#1d3326;--accink:#a8e6c0;--onacc:#0f1d15;--focus:#7ea6ff;--hi:#ff8fb2;
+  --yellow:#3a3220;--yellowink:#ffd98a;--land:#1c2a22;--road:#d8dde6;--house:#6b7383;
+  --ok:#6fd39a;--okbg:#17321f;--okink:#a6ecc0;--bad:#ff8a80;--badbg:#3a1c1c;--badink:#ffc0b8;--mid:#f0b54a;--midbg:#352a12;--midink:#ffd98a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"DejaVu Sans",sans-serif;font-size:17px;
+  background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+header{background:var(--acc);color:var(--onacc);padding:16px 16px 12px;text-align:center}
+header h1{margin:0;font-size:clamp(20px,5vw,27px)}
+header p{margin:4px 0 0;opacity:.92;font-size:14px}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 8px;background:var(--card);border-bottom:2px solid var(--line)}
+.tab{font:inherit;font-size:15px;font-weight:800;border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tab.on{background:var(--acc);color:var(--onacc)}
+main{max-width:720px;margin:0 auto;padding:14px 16px 48px;position:relative}
+main::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:var(--margin);opacity:.45}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:20px;color:var(--accink)}
+h3{margin:14px 0 6px;font-size:17px;color:var(--accink)}
+p{line-height:1.55;margin:6px 0}
+.small{color:var(--mute);font-size:14px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 24px;cursor:pointer;background:var(--acc);color:var(--onacc);font-size:17px}
+.btn.sec{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+.btn.warm{background:var(--mid);color:var(--card)}
+.btn:focus-visible,.tab:focus-visible,.pill:focus-visible,.tfb:focus-visible,.task:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.center{justify-content:center}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--acc)}
+.tag{display:inline-block;background:var(--accbg);color:var(--accink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.q{font-size:18px;line-height:1.5;margin-bottom:8px;font-weight:700}
+.pics{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 10px}
+.pics figure{margin:0;text-align:center}
+.pics figcaption{font-weight:800;color:var(--accink)}
+svg.pic{width:100%;height:auto;display:block;margin:0 auto;color:var(--ink);overflow:visible}
+svg.pic text{fill:var(--ink);font:600 15px "Segoe UI",system-ui,sans-serif}
+svg.pic text.g{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+svg.pic text.L{font-size:20px}
+svg.pic text.ask{fill:var(--hi);font-weight:800}
+svg.pic .arc{fill:none;stroke:currentColor;stroke-width:1.4}
+svg.pic .arc.ask{stroke:var(--hi);stroke-width:2}
+.parts{display:grid;gap:10px}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;line-height:1.45}
+.part .lb{font-weight:600}
+.part input{font:inherit;font-size:18px;width:96px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.part input.wide{width:150px}
+.part select{font:inherit;font-size:16px;padding:7px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:130px}
+.ok-f{border-color:var(--ok)!important;background:var(--okbg)!important}.bad-f{border-color:var(--bad)!important;background:var(--badbg)!important}
+.part .fix{font-size:14.5px;color:var(--okink);background:var(--okbg);border-radius:8px;padding:3px 9px;font-weight:700}
+.tfrow{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.tfrow:first-child{border-top:0}
+.tfbtns{display:flex;gap:6px}
+.tfb,.pill{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+.tfb.sel,.pill.sel{border-color:var(--acc);background:var(--accbg);color:var(--accink)}
+.tfb.ok,.pill.ok{border-color:var(--ok);background:var(--okbg);color:var(--okink)} .tfb.bad,.pill.bad{border-color:var(--bad);background:var(--badbg);color:var(--badink)}
+.chrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.sent{line-height:1.5}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}
+table.t th{text-align:left;background:var(--accbg);color:var(--accink);padding:6px 8px;font-size:14px}
+table.t td{padding:6px 8px;border:1px solid var(--line);vertical-align:middle;line-height:1.4}
+.figs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.figs .fg{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.figs .fg b{display:block;color:var(--accink)}
+.figs select{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fb{border-radius:10px;padding:10px 14px;margin-top:12px;line-height:1.55;font-size:16px}
+.fb.ok{background:var(--okbg);color:var(--okink)} .fb.bad{background:var(--badbg);color:var(--badink)} .fb.mid{background:var(--midbg);color:var(--midink)}
+.expl{margin:6px 0 0;padding-left:20px}.expl li{margin:3px 0}
+.remember{background:var(--yellow);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.65;margin-bottom:14px}
+.remember b.h{color:var(--yellowink);font-size:17px}
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.task{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;line-height:1.3}
+.task b{color:var(--acc);font-size:18px;margin-right:4px}
+.big{font-size:46px;font-weight:900;color:var(--accink)}
+.rev{border-top:1px solid var(--line);padding:10px 0;line-height:1.5}
+.rev .c{color:var(--ok)}
+.hist{font-size:14px;color:var(--mute);line-height:1.6}
+@media (max-width:480px){.tab{font-size:14px;padding:6px 9px}.tasks{grid-template-columns:1fr}.tfrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>📐 W świecie figur płaskich</h1><p>Matematyka · klasa 5 · sprawdzian – za każdym razem inne liczby i rysunki</p></header>
+<nav class="tabs" role="tablist">
+  <button class="tab" type="button" role="tab" data-t="test">✅ Sprawdzian</button>
+  <button class="tab" type="button" role="tab" data-t="cwicz">✏️ Ćwicz zadanie</button>
+  <button class="tab" type="button" role="tab" data-t="sciaga">📖 Ściąga</button>
+</nav>
+<main id="app"></main>
+<script>
+// ===================== POMOCNICZE =====================
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const R5 = (a, b) => 5 * R(Math.ceil(a / 5), Math.floor(b / 5));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const ANG = "∢";
+
+// ===================== RYSUNKI (SVG) =====================
+const rad = d => d * Math.PI / 180;
+const dir = (d, r = 1) => [Math.cos(rad(d)) * r, Math.sin(rad(d)) * r];
+const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const sub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+const mul = (p, k) => [p[0] * k, p[1] * k];
+const len = p => Math.hypot(p[0], p[1]);
+const unit = p => mul(p, 1 / len(p));
+const ext = (p, q, e1, e2) => { const u = unit(sub(q, p)); return [sub(p, mul(u, e1)), add(q, mul(u, e2))]; };
+// rysunek w „jednostkach”, oś y w górę; k – piksele na jednostkę
+function pic(draw, o = {}) {
+  const k = o.k || 30, pad = o.pad == null ? 14 : o.pad, els = [], P = [];
+  const g = {
+    seg(p, q, w) { els.push({ t: "l", p, q, w }); P.push(p, q); },
+    dot(p) { els.push({ t: "d", p }); P.push(p); },
+    pt(p) { P.push(p); },
+    txt(p, s, c) { els.push({ t: "x", p, s, c }); const hw = (String(s).length * 8.5 / 2 + 2) / k, hh = 10 / k; P.push([p[0] - hw, p[1] - hh], [p[0] + hw, p[1] + hh]); },
+    arc(c, r, a1, a2, cl) { const sp = ((a2 - a1) % 360 + 360) % 360; els.push({ t: "a", c, r, a1, sp, cl }); for (let a = 0; a <= sp; a += 10) P.push(add(c, dir(a1 + a, r))); }
+  };
+  draw(g);
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const W = Math.round((maxx - minx) * k + 2 * pad), H = Math.round((maxy - miny) * k + 2 * pad);
+  const X = p => ((p[0] - minx) * k + pad).toFixed(1), Y = p => ((maxy - p[1]) * k + pad).toFixed(1);
+  const body = els.map(e => {
+    if (e.t === "l") return `<line x1="${X(e.p)}" y1="${Y(e.p)}" x2="${X(e.q)}" y2="${Y(e.q)}" stroke="currentColor" stroke-width="${e.w || 1.8}" stroke-linecap="round"/>`;
+    if (e.t === "d") return `<circle cx="${X(e.p)}" cy="${Y(e.p)}" r="3.3" fill="currentColor"/>`;
+    if (e.t === "x") return `<text x="${X(e.p)}" y="${Y(e.p)}" text-anchor="middle" dominant-baseline="central"${e.c ? ` class="${e.c}"` : ""}>${esc(e.s)}</text>`;
+    const p1 = add(e.c, dir(e.a1, e.r)), p2 = add(e.c, dir(e.a1 + e.sp, e.r));
+    return `<path class="arc${e.cl ? " " + e.cl : ""}" d="M${X(p1)} ${Y(p1)} A${(e.r * k).toFixed(1)} ${(e.r * k).toFixed(1)} 0 ${e.sp > 180 ? 1 : 0} 0 ${X(p2)} ${Y(p2)}"/>`;
+  }).join("");
+  return `<svg class="pic" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="${esc(o.alt || "rysunek")}">${body}</svg>`;
+}
+const ray = (g, O, a, r) => g.seg(O, add(O, dir(a, r)));
+const fullLine = (g, O, a, r) => g.seg(add(O, dir(a + 180, r)), add(O, dir(a, r)));
+
+// ===================== CZĘŚCI ODPOWIEDZI =====================
+// num – liczba stopni, sel – lista, tf – prawda/fałsz, ch – wybór (przyciski), scale – skala 1 : n
+const NUM = (label, ans, unit = "°") => ({ t: "num", label, ans, unit });
+const SEL = (label, opts, ans, after = "") => ({ t: "sel", label, opts, ans, after });
+const TFP = (label, ans) => ({ t: "tf", label, ans });
+
+// ===================== ZADANIA =====================
+const KIND3 = ["ostre", "proste", "rozwarte"];
+const TASKS = [];
+const T = (name, gen) => TASKS.push({ name, gen });
+
+// 1. Rodzaje kątów na rysunku z prostymi
+T("Rodzaje kątów na rysunku", () => {
+  let A, B, C, D, E, F, G, H, t1, t2;
+  for (;;) {
+    t1 = R(26, 38); t2 = R(26, 38);
+    const L = 10, tn1 = Math.tan(rad(t1)), tn2 = Math.tan(rad(t2)), xC = L * tn2 / (tn1 + tn2);
+    A = [0, 0]; E = [L, 0]; C = [xC, xC * tn1];
+    const tB = R(42, 55) / 100, tD = R(42, 55) / 100;
+    B = mul(C, tB); G = [len(B) / Math.cos(rad(t1)), 0];
+    D = add(C, mul(sub(E, C), tD)); F = [L - len(sub(E, D)) / Math.cos(rad(t2)), 0];
+    if (F[0] - G[0] < 1.3) continue;
+    // H – przecięcie prostych BG i DF
+    const u = sub(G, B), v = sub(F, D), den = u[0] * v[1] - u[1] * v[0];
+    const s = ((D[0] - B[0]) * v[1] - (D[1] - B[1]) * v[0]) / den;
+    H = add(B, mul(u, s));
+    if (H[1] < -1.5 && H[1] > -3.2) break;
+  }
+  const P = { obtuse: ["ACE", "BGF", "AGH", "DFG", "HFE"], right: ["CBG", "ABG", "EDF", "CDF"], acute: ["BAG", "GHF", "CEF", "BGA", "DFE", "HGF"] };
+  const two = l => shuffle(l).slice(0, 2);
+  const rows = shuffle([[two(P.obtuse), 2], [two(P.right), 1], [two(P.acute), 0]]);
+  const svg = pic(g => {
+    g.seg([-.9, 0], [10.9, 0]);
+    let [p, q] = ext(A, C, 1, 1.1); g.seg(p, q);
+    [p, q] = ext(C, E, 1.1, 1); g.seg(p, q);
+    [p, q] = ext(B, H, 1.3, .6); g.seg(p, q);
+    [p, q] = ext(D, H, 1.3, .6); g.seg(p, q);
+    const lb = (pt, s, a) => g.txt(add(pt, dir(a, .6)), s, "g L");
+    lb(A, "A", -55); lb(G, "G", -125); lb(F, "F", -55); lb(E, "E", 80); lb(C, "C", -90);
+    lb(B, "B", 135 + t1); lb(D, "D", 45 - t2); lb(H, "H", (t1 - t2) / 2);
+  }, { k: 29, alt: "Pięć prostych przecinających się w punktach A–H" });
+  return {
+    q: "Uzupełnij zdania odpowiednimi określeniami: ostre, proste, rozwarte.", pics: [svg], pts: { A, B, C, D, E, F, G, H },
+    parts: rows.map(([[a, b], k]) => SEL(`${ANG}${a} i ${ANG}${b} to kąty`, KIND3, k)),
+    expl: ["Kąt <b>ostry</b> jest mniejszy od prostego (< 90°), <b>prosty</b> ma 90°, <b>rozwarty</b> jest większy od prostego, ale mniejszy od 180°.",
+      "Środkowa litera to wierzchołek kąta: np. w ∢ABC wierzchołek to B, a ramiona idą do A i do C.",
+      "Na tym rysunku proste BH i AC są prostopadłe (przecinają się w B pod kątem prostym), tak samo proste DH i CE (w punkcie D)."]
+  };
+});
+
+// 2. Dwie przecinające się proste: kąty wierzchołkowe i przyległe
+T("Kąty przy dwóch prostych", () => {
+  const phi = R5(25, 75), pos = R(0, 3); // 0 lewy, 1 górny, 2 prawy, 3 dolny
+  const POS = [180, 90, 0, 270], val = i => i % 2 === 0 ? phi : 180 - phi;
+  const greek = ["α", "β", "γ"], names = {};
+  for (let j = 1; j <= 3; j++) names[(pos + j) % 4] = greek[j - 1];
+  const svg = pic(g => {
+    const O = [0, 0]; fullLine(g, O, phi / 2, 3.4); fullLine(g, O, -phi / 2, 3.4);
+    for (let i = 0; i < 4; i++) { const r = i % 2 === 0 ? 1.9 : 1.0; g.txt(dir(POS[i], r), i === pos ? val(i) + "°" : names[i], i === pos ? "" : "g"); }
+  }, { k: 34, alt: "Dwie przecinające się proste" });
+  const parts = greek.map(gk => { const i = +Object.keys(names).find(k => names[k] === gk); return NUM(`${gk} =`, val(i)); });
+  return {
+    q: "Podaj miary kątów α, β i γ.", pics: [svg], parts,
+    expl: [`Kąty <b>wierzchołkowe</b> (naprzeciwko siebie) są równe.`, `Kąty <b>przyległe</b> (obok siebie, na jednej prostej) razem mają 180°.`,
+      `Tu: ${val(pos)}° i ${180 - val(pos)}° (bo 180° − ${val(pos)}° = ${180 - val(pos)}°). ` + greek.map(gk => { const i = +Object.keys(names).find(k => names[k] === gk); return `${gk} = ${val(i)}°`; }).join(", ") + "."]
+  };
+});
+
+// 3. Kąty przyległe – dwa rysunki
+T("Uzupełnij miary kątów", () => {
+  let r; do { r = R(28, 152); } while (r > 80 && r < 100);
+  const givenRight = Math.random() < .5, given = givenRight ? r : 180 - r;
+  const a = pic(g => {
+    const O = [0, 0]; g.seg([-3, 0], [3.2, 0]); ray(g, O, r, 2.8);
+    const rr = givenRight ? [0, r] : [r, 180];
+    const ask = givenRight ? [r, 180] : [0, r];
+    g.arc(O, .75, rr[0], rr[1]); g.txt(dir((rr[0] + rr[1]) / 2, given < 50 ? 2.1 : 1.35), given + "°");
+    g.arc(O, 1.05, ask[0], ask[1], "ask"); g.txt(dir((ask[0] + ask[1]) / 2, 180 - given < 50 ? 2.1 : 1.6), "?", "ask");
+  }, { k: 30, alt: "Prosta i półprosta" });
+  const u = R(5, 25); let w; do { w = R(40, 140); } while (w > 80 && w < 100);
+  const sec = [[u, u + w], [u + w, u + 180], [u + 180, u + 180 + w], [u + 180 + w, u + 360]], val = i => i % 2 === 0 ? w : 180 - w;
+  const gi = R(0, 3), ai = (gi + pick([1, 3])) % 4;
+  const b = pic(g => {
+    const O = [0, 0]; fullLine(g, O, u, 3); fullLine(g, O, u + w, 3);
+    const mid = i => (sec[i][0] + sec[i][1]) / 2;
+    g.arc(O, .6, sec[gi][0], sec[gi][1]); g.txt(dir(mid(gi), 1.3), val(gi) + "°");
+    g.arc(O, .9, sec[ai][0], sec[ai][1], "ask"); g.txt(dir(mid(ai), 1.45), "?", "ask");
+  }, { k: 30, alt: "Dwie przecinające się proste" });
+  return {
+    q: "Uzupełnij miary kątów zaznaczonych znakiem „?”.", pics: [["a)", a], ["b)", b]],
+    parts: [NUM("a) ? =", 180 - given), NUM("b) ? =", 180 - val(gi))],
+    expl: ["W obu rysunkach kąt „?” leży obok podanego kąta – to kąty <b>przyległe</b>, razem mają <b>180°</b>.",
+      `a) 180° − ${given}° = ${180 - given}°`, `b) 180° − ${val(gi)}° = ${180 - val(gi)}°`]
+  };
+});
+
+// 4. Wskazówki zegara – nazwy kątów
+const HW = ["", "jednej godziny", "dwóch godzin", "trzech godzin", "czterech godzin", "pięciu godzin", "sześciu godzin", "", "", "", "", "", "dwunastu godzin"];
+const NAMES = ["ostry", "prosty", "rozwarty", "półpełny", "pełny"];
+const nameOf = d => d < 90 ? 0 : d === 90 ? 1 : d < 180 ? 2 : d === 180 ? 3 : 4;
+T("Wskazówki zegara – nazwy kątów", () => {
+  const n = pick([1, 2, 3, 4, 5, 6, 12]), m = pick([5, 10, 15, 20, 25, 30, 60]);
+  return {
+    q: "Uzupełnij zdania, wybierając odpowiednie nazwy kątów.", pics: [],
+    parts: [SEL(`W ciągu ${HW[n]} wskazówka godzinowa obróci się o kąt`, NAMES, nameOf(n * 30), "."),
+            SEL(`W ciągu ${m} minut wskazówka minutowa obróci się o kąt`, NAMES, nameOf(m * 6), ".")],
+    expl: ["Wskazówka <b>godzinowa</b> w 12 godzin robi pełny obrót (360°), więc w 1 godzinę obraca się o <b>30°</b>.",
+      `${n} × 30° = ${n * 30}° → kąt ${NAMES[nameOf(n * 30)]}.`,
+      "Wskazówka <b>minutowa</b> w 60 minut robi pełny obrót (360°), więc w 1 minutę obraca się o <b>6°</b> (w 5 minut o 30°).",
+      `${m} × 6° = ${m * 6}° → kąt ${NAMES[nameOf(m * 6)]}.`,
+      "Ostry < 90°, prosty = 90°, rozwarty: 90°–180°, półpełny = 180°, pełny = 360°."]
+  };
+});
+
+// 5. Kąty wokół punktu – razem 360°
+T("Kąty wokół punktu", () => {
+  let a, b, c, x;
+  for (;;) { x = R5(40, 150); a = R5(45, 165); b = R5(45, 165); c = 360 - x - a - b; if (c >= 45 && c <= 165 && c % 5 === 0) break; }
+  const s = R(0, 359), A = [s, s + a, s + a + b, s + a + b + c];
+  const svg = pic(g => {
+    const O = [0, 0]; A.forEach(t => ray(g, O, t, 2.7));
+    [[A[0], a], [A[1], b], [A[2], c]].forEach(([t, v]) => g.txt(dir(t + v / 2, v < 60 ? 1.8 : 1.4), v + "°"));
+    g.arc(O, .7, A[3], A[0] + 360, "ask"); g.txt(dir(A[3] + x / 2, x < 60 ? 1.8 : 1.4), "?", "ask");
+  }, { k: 30, alt: "Cztery półproste o wspólnym początku" });
+  return {
+    q: "Wpisz, ile stopni ma kąt zaznaczony łukiem.", pics: [svg], parts: [NUM("? =", x)],
+    expl: ["Wszystkie kąty dookoła punktu tworzą <b>kąt pełny – 360°</b>.", `${a}° + ${b}° + ${c}° = ${a + b + c}°`, `360° − ${a + b + c}° = <b>${x}°</b>`]
+  };
+});
+
+// 6. Dwie proste i półprosta – oblicz α, β, γ
+T("Oblicz miary kątów α, β, γ", () => {
+  const h = R(4, 12), B = R(110, 140), small = R(12, 180 - B - 12), s = 180 + h - B, al = 180 - B - small;
+  const svg = pic(g => {
+    const O = [0, 0]; fullLine(g, O, h, 3.2); fullLine(g, O, s, 3.2); ray(g, O, s - small, 3.2);
+    g.txt(dir((s + 180 + h) / 2, 1.25), B + "°");
+    g.txt(dir(s - small / 2, 2.55), small + "°");
+    g.txt(dir(h + al / 2, 2.6), "α", "g");
+    g.txt(dir((h + s - 180) / 2, 1.15), "β", "g");
+    g.txt(dir((s + 180 + h + 180) / 2, 1.05), "γ", "g");
+  }, { k: 34, alt: "Dwie przecinające się proste i półprosta" });
+  return {
+    q: "Korzystając z rysunku, oblicz miary kątów α, β i γ.", pics: [svg],
+    parts: [NUM("α =", al), NUM("β =", B), NUM("γ =", 180 - B)],
+    expl: [`γ i ${B}° to kąty przyległe: γ = 180° − ${B}° = ${180 - B}°.`,
+      `β i ${B}° to kąty wierzchołkowe (naprzeciwko), więc β = ${B}°.`,
+      `Kąt naprzeciwko γ też ma ${180 - B}° – półprosta dzieli go na ${small}° i α. Więc α = ${180 - B}° − ${small}° = ${al}°.`]
+  };
+});
+
+// 7. Zegar – TAK/NIE i uzasadnienie
+T("Zegar – TAK/NIE i uzasadnienie", () => {
+  const wantYes = Math.random() < .5, d = wantYes ? R(1, 5) : R(1, 6), h1 = R(7, 15), h2 = h1 + d, deg = d * 30;
+  const kind = wantYes ? nameOf(deg) : pick([0, 1, 2].filter(k => k !== nameOf(deg))), yes = nameOf(deg) === kind;
+  const KN = ["ostry", "prosty", "rozwarty"];
+  const just = shuffle([[`wskazówka godzinowa obróci się o kąt ${deg}°.`, true], ["1 godzina to 60 minut.", false], [`${h2} − ${h1} = ${d}.`, false]]);
+  const ci = just.findIndex(j => j[1]);
+  const tbl = `<table class="t"><tr><td rowspan="3" style="width:44%"><b>A.</b> TAK, &nbsp;&nbsp;<b>B.</b> NIE,<br><span class="small">… ponieważ</span></td>${just.map((j, i) => `${i ? "<tr>" : ""}<td style="width:34px"><b>${i + 1}.</b></td><td>${esc(j[0])}</td></tr>`).join("")}</table>`;
+  return {
+    q: `Czy wskazówka godzinowa obraca się o kąt ${KN[kind]} od godziny ${h1}:00 do godziny ${h2}:00? Wybierz odpowiedź A albo B i jej uzasadnienie spośród 1., 2. albo 3.`,
+    html: tbl,
+    parts: [SEL("Odpowiedź:", ["A. TAK", "B. NIE"], yes ? 0 : 1, ""), SEL("ponieważ", ["1.", "2.", "3."], ci, "")], group: true,
+    expl: [`Od ${h1}:00 do ${h2}:00 mijają ${d} h. Wskazówka godzinowa obraca się o 30° na godzinę: ${d} × 30° = ${deg}°.`,
+      `${deg}° to kąt ${NAMES[nameOf(deg)]}, więc odpowiedź: <b>${yes ? "A. TAK" : "B. NIE"}</b>, uzasadnienie <b>${ci + 1}.</b>`,
+      "Pozostałe zdania są prawdziwe, ale nic nie mówią o kącie – nie są uzasadnieniem."]
+  };
+});
+
+// 8. Połącz figurę z nazwą
+const FIG_NAMES = ["odcinek", "półprosta", "prosta", "łamana"];
+T("Połącz figurę z nazwą", () => {
+  const order = shuffle([0, 1, 2, 3]);
+  const figSvg = t => pic(g => {
+    const a = R(-22, 22), O = [0, 0];
+    if (t === 0) { const p = dir(a + 180, 2), q = dir(a, 2); g.seg(p, q); g.dot(p); g.dot(q); g.pt(dir(a + 180, 2.6)); g.pt(dir(a, 2.6)); }
+    if (t === 1) { const p = dir(a + 180, 2.6), q = dir(a, 2.6); g.seg(add(p, dir(a, .6)), q); g.dot(add(p, dir(a, .6))); g.pt(p); }
+    if (t === 2) { g.seg(dir(a + 180, 2.6), dir(a, 2.6)); }
+    if (t === 3) { const n = R(3, 4), pts = []; for (let i = 0; i <= n; i++) pts.push([-2.4 + i * 4.8 / n, (i % 2 ? 1 : -1) * R(4, 9) / 10]);
+      for (let i = 0; i < n; i++) g.seg(pts[i], pts[i + 1]); pts.forEach(p => g.dot(p)); }
+  }, { k: 24, pad: 8, alt: "figura" });
+  return {
+    q: "Połącz figurę z jej nazwą – wybierz nazwę dla każdej figury.", pics: [],
+    figs: order.map(t => figSvg(t)),
+    parts: order.map((t, i) => SEL(`Figura ${i + 1}:`, FIG_NAMES, t)),
+    expl: ["<b>Odcinek</b> ma dwa końce (dwa punkty na końcach).", "<b>Półprosta</b> ma jeden koniec, a z drugiej strony biegnie bez końca.",
+      "<b>Prosta</b> nie ma końców – biegnie bez końca w obie strony.", "<b>Łamana</b> składa się z kilku odcinków połączonych końcami."]
+  };
+});
+
+// 9. Odcinki prostopadłe i równoległe – figura w kształcie litery L
+T("Odcinki prostopadłe i równoległe", () => {
+  const w = R(42, 60) / 10, e = R(22, Math.round(w * 10) - 14) / 10, H = R(42, 56) / 10, h1 = R(20, Math.round(H * 10) - 13) / 10;
+  const A = [0, 0], B = [w, 0], C = [w, h1], D = [e, h1], E = [e, H], F = [0, H];
+  const svg = pic(g => {
+    [[A, B], [B, C], [C, D], [D, E], [E, F], [F, A]].forEach(([p, q]) => g.seg(p, q));
+    const o = .38;
+    g.txt(add(A, [-o, -o]), "A", "g"); g.txt(add(B, [o, -o]), "B", "g"); g.txt(add(C, [o, o * .6]), "C", "g");
+    g.txt(add(D, [-o, -o]), "D", "g"); g.txt(add(E, [o * .6, o]), "E", "g"); g.txt(add(F, [-o, o]), "F", "g");
+  }, { k: 30, alt: "Figura w kształcie litery L o wierzchołkach A–F" });
+  const HOR = ["AB", "CD", "EF"], VER = ["AF", "BC", "DE"], isH = s => HOR.includes(s);
+  const st = [];
+  // a) liczba par prostopadłych
+  const nTrue = Math.random() < .45, N = nTrue ? 9 : pick([6, 3, 12]);
+  st.push([`Na rysunku jest dokładnie ${N === 3 ? "trzy pary" : N + " par"} odcinków prostopadłych.`, nTrue,
+    "Poziome: AB, CD, EF. Pionowe: AF, BC, DE. Każdy poziomy jest prostopadły do każdego pionowego: 3 × 3 = <b>9 par</b>."]);
+  // b) para odcinków
+  const perp = Math.random() < .5;
+  let p1, p2;
+  if (perp) { p1 = pick(HOR); p2 = pick(VER); } else { const l = pick([HOR, VER]); [p1, p2] = shuffle(l).slice(0, 2); }
+  [p1, p2] = shuffle([p1, p2]);
+  st.push([`Odcinki ${p1} i ${p2} są prostopadłe.`, perp, perp ? `${p1} i ${p2} – jeden poziomy, drugi pionowy, tworzą kąt prosty.` : `${p1} i ${p2} są oba ${isH(p1) ? "poziome" : "pionowe"} – są równoległe, nie prostopadłe.`]);
+  // c) trzy równoległe
+  const par = Math.random() < .5;
+  let tri;
+  if (par) tri = shuffle(pick([HOR, VER])); else { const l = shuffle(pick([HOR, VER])).slice(0, 2), o = pick(isH(l[0]) ? VER : HOR); tri = shuffle([...l, o]); }
+  st.push([`${tri.join(" ∥ ")}`, par, par ? `Wszystkie trzy są ${isH(tri[0]) ? "poziome" : "pionowe"}, więc są równoległe.` : `Nie wszystkie są równoległe: ${tri.filter(isH).join(", ")} – ${tri.filter(isH).length > 1 ? "poziome" : "poziomy"}, ${tri.filter(s => !isH(s)).join(", ")} – ${tri.filter(s => !isH(s)).length > 1 ? "pionowe" : "pionowy"}.`]);
+  return {
+    q: "Oceń prawdziwość zdań.", pics: [svg],
+    parts: st.map(([s, v]) => TFP(s, v)),
+    expl: ["Znak ⟂ – prostopadłe (przecinają się pod kątem prostym), znak ∥ – równoległe (nigdy się nie przetną).", ...st.map(([s, v, why]) => `<b>${esc(s)}</b> – ${v ? "prawda" : "fałsz"}. ${why}`)]
+  };
+});
+
+// 10. Prawda / fałsz – prosta, półprosta, odcinek, łamana
+const NUMW = { 2: "dwóch", 3: "trzech", 4: "czterech", 5: "pięciu", 6: "sześciu", 7: "siedmiu" };
+T("Prawda czy fałsz – figury", () => {
+  const [fig, n] = pick([["trójkąt", 3], ["prostokąt", 4], ["kwadrat", 4], ["równoległobok", 4], ["pięciokąt", 5], ["sześciokąt", 6]]);
+  const ok = Math.random() < .55, k = ok ? n : n + pick([-1, 1]);
+  const s1 = [`Rysując ${fig}, rysujemy łamaną zamkniętą złożoną z ${NUMW[k]} odcinków.`, ok, `${fig[0].toUpperCase() + fig.slice(1)} ma ${n} boki${n >= 5 ? "" : ""} – to łamana zamknięta z ${NUMW[n]} odcinków.`.replace(/ma (5|6) boki/, "ma $1 boków")];
+  const s2 = pick([["Prosta nie ma końca.", true, "Prosta biegnie bez końca w obie strony."], ["Półprosta ma jeden koniec.", true, "Półprosta ma początek i biegnie bez końca w jedną stronę."],
+    ["Odcinek ma dwa końce.", true, "Odcinek jest ograniczony dwoma punktami."], ["Prosta ma dwa końce.", false, "Prosta nie ma końców. Dwa końce ma odcinek."],
+    ["Półprosta nie ma końca.", false, "Półprosta ma jeden koniec (początek)."], ["Odcinek ma jeden koniec.", false, "Odcinek ma dwa końce."]]);
+  const s3 = pick([["Przez dwa punkty można poprowadzić dwie proste.", false, "Przez dwa punkty można poprowadzić tylko <b>jedną</b> prostą."],
+    ["Przez dwa punkty można poprowadzić dokładnie jedną prostą.", true, "Tak – przez dwa punkty przechodzi tylko jedna prosta."],
+    ["Przez jeden punkt można poprowadzić nieskończenie wiele prostych.", true, "Przez jeden punkt przechodzi nieskończenie wiele prostych."],
+    ["Przez jeden punkt można poprowadzić tylko jedną prostą.", false, "Przez jeden punkt można poprowadzić nieskończenie wiele prostych."]]);
+  const st = [s1, s2, s3];
+  return { q: "Oceń prawdziwość zdań.", pics: [], parts: st.map(([s, v]) => TFP(s, v)), expl: st.map(([s, v, why]) => `<b>${esc(s)}</b> – ${v ? "prawda" : "fałsz"}. ${why}`) };
+});
+
+// 11. Skala – uzupełnij zdania (A/B, C/D)
+T("Skala – uzupełnij zdania", () => {
+  let k1, L; do { k1 = R(2, 5); L = R(4, 20); } while (L % k1 || L / k1 === L * k1);
+  let k2, d; do { k2 = R(2, 5); d = R(4, 15); } while (d % k2);
+  const o1 = shuffle([[`${L * k1} cm`, false], [`${L / k1} cm`, true]]), o2 = shuffle([[`${d * k2} mm`, false], [`${d / k2} cm`, true]]);
+  return {
+    q: "Uzupełnij zdania. Wybierz odpowiedź spośród A i B oraz spośród C i D.", pics: [],
+    parts: [{ t: "ch", label: `Odcinek AB o długości ${L} cm narysowany w skali 1 : ${k1} ma długość …`, opts: o1.map((o, i) => `${"AB"[i]}. ${o[0]}`), ans: o1.findIndex(o => o[1]) },
+            { t: "ch", label: `Igła narysowana w skali ${k2} : 1 ma długość ${d} cm, a w rzeczywistości …`, opts: o2.map((o, i) => `${"CD"[i]}. ${o[0]}`), ans: o2.findIndex(o => o[1]) }],
+    expl: [`Skala 1 : ${k1} – rysunek jest <b>${k1} razy mniejszy</b> niż w rzeczywistości: ${L} cm : ${k1} = ${L / k1} cm.`,
+      `Skala ${k2} : 1 – rysunek jest <b>${k2} razy większy</b> niż w rzeczywistości, więc prawdziwa igła jest ${k2} razy krótsza: ${d} cm : ${k2} = ${d / k2} cm.`]
+  };
+});
+
+// 12. Skala mapy
+T("Skala mapy", () => {
+  const cm = R(2, 6), r = pick([2, 3, 4, 5]), km = cm * r, n = r * 100000;
+  const [a, b] = pick([["Wilkowo", "Lisewo"], ["Borkowo", "Dąbrowa"], ["Jeziorno", "Zalesie"], ["Lipowo", "Brzozówka"]]);
+  const svg = `<svg class="pic" viewBox="0 0 330 150" style="max-width:330px" role="img" aria-label="Fragment mapy">
+    <rect x="0" y="0" width="330" height="150" rx="10" fill="var(--land)"/>
+    <path d="M0 70 Q60 95 95 150" stroke="var(--road)" stroke-width="3" fill="none"/>
+    <path d="M28 0 L36 78" stroke="var(--road)" stroke-width="3" fill="none"/>
+    <path d="M70 112 L225 52 L260 0 M225 52 L250 110 L300 112" stroke="var(--road)" stroke-width="3" fill="none"/>
+    <g fill="var(--house)"><rect x="18" y="100" width="12" height="9"/><rect x="34" y="112" width="11" height="8"/><rect x="50" y="98" width="9" height="12"/><rect x="20" y="122" width="10" height="9"/>
+    <rect x="240" y="30" width="10" height="8"/><rect x="254" y="22" width="9" height="9"/><rect x="246" y="42" width="11" height="8"/></g>
+    <text x="45" y="143" text-anchor="middle" style="font-size:13px;font-style:italic">${a}</text>
+    <text x="286" y="62" text-anchor="middle" style="font-size:13px;font-style:italic">${b}</text>
+    <text x="150" y="68" text-anchor="middle" class="ask" transform="rotate(-21 150 68)">${cm} cm</text></svg>`;
+  return {
+    q: `Pan Kowalski zauważył na liczniku w samochodzie, że jadąc z miejscowości ${a} do miejscowości ${b}, przejechał ${km} km. Na mapie ta droga ma długość ${cm} cm. Jaka jest skala mapy?`,
+    pics: [svg], parts: [{ t: "scale", label: "Skala: 1 :", ans: n }],
+    expl: [`${cm} cm na mapie – ${km} km w rzeczywistości.`, `1 cm na mapie – ${km} km : ${cm} = ${r} km.`,
+      `${r} km = ${nf(r * 1000)} m = ${nf(n)} cm.`, `Skala: <b>1 : ${nf(n)}</b>`]
+  };
+});
+
+// ===================== ŚCIĄGA =====================
+function cheat() {
+  $("#app").innerHTML = `
+  <div class="card"><h2>Rodzaje kątów</h2>
+    <table class="t"><tr><th>kąt</th><th>miara</th></tr>
+      <tr><td>ostry</td><td>mniejszy od 90°</td></tr><tr><td>prosty</td><td>90°</td></tr>
+      <tr><td>rozwarty</td><td>większy od 90°, mniejszy od 180°</td></tr><tr><td>półpełny</td><td>180°</td></tr><tr><td>pełny</td><td>360°</td></tr></table>
+    <p class="small">W nazwie ∢ABC środkowa litera (B) to wierzchołek kąta.</p></div>
+  <div class="card"><h2>Kąty przy prostych</h2>
+    <p><b>Przyległe</b> – leżą obok siebie i razem tworzą kąt półpełny: <b>suma 180°</b>.</p>
+    <p><b>Wierzchołkowe</b> – leżą naprzeciwko siebie przy dwóch przecinających się prostych: <b>są równe</b>.</p>
+    <p>Kąty dookoła jednego punktu razem mają <b>360°</b>.</p></div>
+  <div class="card"><h2>Zegar</h2>
+    <p>Wskazówka <b>godzinowa</b>: 1 godzina = <b>30°</b> (12 h = 360°).</p>
+    <p>Wskazówka <b>minutowa</b>: 1 minuta = <b>6°</b>, 5 minut = 30°, 15 minut = 90°, 30 minut = 180°, 60 minut = 360°.</p></div>
+  <div class="card"><h2>Figury</h2>
+    <p><b>Prosta</b> – bez końców. <b>Półprosta</b> – jeden koniec. <b>Odcinek</b> – dwa końce. <b>Łamana</b> – kilka odcinków połączonych końcami; zamknięta łamana to np. trójkąt czy prostokąt.</p>
+    <p>Przez dwa punkty można poprowadzić <b>tylko jedną</b> prostą.</p>
+    <p><b>⟂</b> prostopadłe – przecinają się pod kątem prostym. <b>∥</b> równoległe – nigdy się nie przecinają.</p></div>
+  <div class="card"><h2>Skala</h2>
+    <p><b>1 : 2</b> – rysunek 2 razy mniejszy (dzielimy przez 2). <b>3 : 1</b> – rysunek 3 razy większy (prawdziwy przedmiot jest 3 razy mniejszy).</p>
+    <p>Skala mapy: ile cm w terenie przypada na 1 cm mapy. 1 km = 100&nbsp;000 cm, więc 1 cm – 4 km to skala <b>1 : 400&nbsp;000</b>.</p></div>
+  <div class="actions center"><button class="btn" id="go" type="button">Rozwiąż sprawdzian ✅</button></div>`;
+  $("#go").onclick = () => setTab("test");
+}
+
+// ===================== MENU =====================
+let ST = null, cur = null;
+const histTxt = key => { const h = store.get(key, []); return h.length ? `<div class="card hist"><b>Ostatnie wyniki</b><br>${h.map(x => `${x.d} – ${x.p}% (${x.g})`).join("<br>")}</div>` : ""; };
+const make = i => Object.assign(TASKS[i].gen(), { ti: i });
+function testMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Sprawdzian: W świecie figur płaskich</h2>
+    <p><b>12 zadań</b> w tej samej kolejności co na sprawdzianie: kąty, wskazówki zegara, proste i odcinki, figury i skala.</p>
+    <p class="small">Za każdym razem są inne liczby, kąty i rysunki. Każda dobrze uzupełniona luka to 1 punkt. Po każdym zadaniu zobaczysz wyjaśnienie, a na końcu – ocenę.</p>
+    <div class="actions center"><button class="btn" id="go" type="button" style="font-size:19px;padding:14px 40px">Rozpocznij sprawdzian ▶</button></div></div>
+  ${histTxt("fig5_hist_test")}`;
+  $("#go").onclick = () => begin(TASKS.map((_, i) => make(i)), "test");
+}
+function practiceMenu() {
+  ST = null; cur = null;
+  $("#app").innerHTML = `
+  <div class="card"><h2>Ćwicz jedno zadanie</h2><p class="small" style="margin-top:0">Wybierz zadanie – dostaniesz 5 wersji z innymi liczbami i rysunkami.</p>
+    <div class="tasks">${TASKS.map((t, i) => `<button class="task" type="button" data-i="${i}"><b>${i + 1}.</b>${t.name}</button>`).join("")}</div></div>
+  ${histTxt("fig5_hist_cw")}`;
+  $$(".task").forEach(b => b.onclick = () => begin(Array.from({ length: 5 }, () => make(+b.dataset.i)), "cw"));
+}
+
+// ===================== ROZWIĄZYWANIE =====================
+function begin(qs, mode) { ST = { qs, i: 0, got: 0, max: 0, log: [], mode }; show(); }
+const pts = q => q.group ? 1 : q.parts.length;
+function partHtml(p, i) {
+  if (p.t === "num") return `<div class="part"><span class="lb">${p.label}</span><input type="text" inputmode="numeric" data-i="${i}" autocomplete="off" aria-label="${esc(p.label)}"><span>${p.unit}</span></div>`;
+  if (p.t === "scale") return `<div class="part"><span class="lb">${p.label}</span><input type="text" inputmode="numeric" class="wide" data-i="${i}" autocomplete="off" aria-label="Skala"></div>`;
+  if (p.t === "sel") return `<div class="part"><span class="lb">${p.label}</span><select data-i="${i}" aria-label="${esc(p.label)}"><option value="">wybierz…</option>${p.opts.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join("")}</select>${p.after ? `<span>${p.after}</span>` : ""}</div>`;
+  if (p.t === "tf") return `<div class="tfrow" data-i="${i}"><div>${esc(p.label)}</div><div class="tfbtns"><button class="tfb" type="button" data-i="${i}" data-v="1">prawda</button><button class="tfb" type="button" data-i="${i}" data-v="0">fałsz</button></div></div>`;
+  if (p.t === "ch") return `<div class="part" style="display:block" data-i="${i}"><div class="sent">${esc(p.label)}</div><div class="chrow">${p.opts.map((o, j) => `<button class="pill" type="button" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`;
+}
+function show() {
+  const q = ST.qs[ST.i]; cur = { q, done: false, v: {} };
+  const picsHtml = q.pics && q.pics.length ? `<div class="pics">${q.pics.map(p => Array.isArray(p) ? `<figure><figcaption>${p[0]}</figcaption>${p[1]}</figure>` : `<figure style="flex:1 1 100%">${p}</figure>`).join("")}</div>` : "";
+  let partsHtml;
+  if (q.figs) partsHtml = `<div class="figs">${q.figs.map((f, i) => `<div class="fg"><b>Figura ${i + 1}</b>${f}<select data-i="${i}" aria-label="Nazwa figury ${i + 1}"><option value="">wybierz…</option>${FIG_NAMES.map((o, j) => `<option value="${j}">${o}</option>`).join("")}</select></div>`).join("")}</div>`;
+  else partsHtml = `<div class="parts">${q.parts.map(partHtml).join("")}</div>`;
+  $("#app").innerHTML = `
+  <div class="top"><span>${ST.mode === "test" ? "Sprawdzian · " : ""}Zadanie ${ST.mode === "test" ? q.ti + 1 : ST.i + 1} z ${ST.qs.length}</span><span>Punkty: <b>${fmt(ST.got)}</b> / ${ST.max}</span></div>
+  <div class="bar"><div style="width:${Math.round(ST.i / ST.qs.length * 100)}%"></div></div>
+  <div class="card">
+    <span class="tag">Zadanie ${q.ti + 1} · ${TASKS[q.ti].name} · ${pts(q)} pkt</span>
+    <div class="q">${esc(q.q)}</div>
+    ${picsHtml}${q.html || ""}
+    ${partsHtml}
+    <div id="fb"></div>
+    <div class="actions"><button class="btn sec" id="quit" type="button">Zakończ</button><button class="btn" id="chk" type="button">Sprawdź</button></div>
+  </div>`;
+  $$(".tfb").forEach(b => b.onclick = () => { if (cur.done) return; const i = +b.dataset.i; cur.v[i] = b.dataset.v === "1"; $$(`.tfb[data-i="${i}"]`).forEach(x => x.classList.toggle("sel", x === b)); });
+  $$(".pill").forEach(b => b.onclick = () => { if (cur.done) return; const i = +b.dataset.i; cur.v[i] = +b.dataset.j; $$(`.pill[data-i="${i}"]`).forEach(x => x.classList.toggle("sel", x === b)); });
+  $$(".part input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#chk").click(); } }));
+  $("#chk").onclick = check;
+  $("#quit").onclick = () => ST.log.length ? results() : setTab(store.get("fig5_tab", "test"), true);
+  window.scrollTo(0, 0);
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
+const numVal = s => { const t = String(s).toLowerCase().replace(/stopni[a]?|°|\s| /g, "").replace(",", "."); return t === "" || isNaN(+t) ? NaN : +t; };
+const scaleVal = s => { const t = String(s).replace(/\s| |\./g, "").replace(/^1:/, ""); return /^\d+$/.test(t) ? +t : NaN; };
+function readVal(p, i) {
+  if (p.t === "num" || p.t === "scale") { const el = $(`.part input[data-i="${i}"]`); return el.value.trim() === "" ? null : el.value; }
+  if (p.t === "sel") { const el = $(`select[data-i="${i}"]`); return el.value === "" ? null : +el.value; }
+  return cur.v[i] === undefined ? null : cur.v[i];
+}
+const isRight = (p, v) => p.t === "num" ? numVal(v) === p.ans : p.t === "scale" ? scaleVal(v) === p.ans : v === p.ans;
+const ansTxt = p => p.t === "num" ? `${p.ans}°` : p.t === "scale" ? `1 : ${nf(p.ans)}` : p.t === "tf" ? (p.ans ? "prawda" : "fałsz") : p.t === "ch" ? p.opts[p.ans] : p.opts[p.ans];
+const yourTxt = (p, v) => p.t === "num" ? `${esc(v)}${/°/.test(v) ? "" : "°"}` : p.t === "scale" ? `1 : ${esc(String(v).replace(/^\s*1\s*:\s*/, ""))}` : p.t === "tf" ? (v ? "prawda" : "fałsz") : p.opts[v];
+function check() {
+  if (cur.done) { ST.i++; return ST.i >= ST.qs.length ? results() : show(); }
+  const q = cur.q, vals = q.parts.map(readVal);
+  if (vals.some(v => v === null)) return hint(q.parts.length > 1 ? "Uzupełnij wszystkie odpowiedzi." : "Wpisz odpowiedź.");
+  const right = q.parts.map((p, i) => isRight(p, vals[i]));
+  // oznacz
+  q.parts.forEach((p, i) => {
+    const ok = right[i];
+    if (p.t === "num" || p.t === "scale" || p.t === "sel") {
+      const el = $(`.part input[data-i="${i}"]`) || $(`select[data-i="${i}"]`); el.disabled = true; el.classList.add(ok ? "ok-f" : "bad-f");
+      if (!ok) (el.closest(".part") || el.parentElement).insertAdjacentHTML("beforeend", `<span class="fix">✔ ${esc(ansTxt(p))}</span>`);
+    } else if (p.t === "tf") {
+      $$(`.tfb[data-i="${i}"]`).forEach(b => { b.disabled = true; const v = b.dataset.v === "1"; if (v === vals[i]) b.classList.add(ok ? "ok" : "bad"); else if (v === p.ans) b.classList.add("ok"); });
+    } else if (p.t === "ch") {
+      $$(`.pill[data-i="${i}"]`).forEach(b => { b.disabled = true; const j = +b.dataset.j; if (j === vals[i]) b.classList.add(ok ? "ok" : "bad"); else if (j === p.ans) b.classList.add("ok"); });
+    }
+  });
+  const got = q.group ? (right.every(Boolean) ? 1 : 0) : right.filter(Boolean).length, max = pts(q);
+  ST.got += got; ST.max += max;
+  ST.log.push({ q, got, max, wrong: q.parts.map((p, i) => right[i] ? null : `${esc(p.label.replace(/…$/, ""))} <span class="small">(twoja: ${yourTxt(p, vals[i])})</span> → <b>${esc(ansTxt(p))}</b>`).filter(Boolean) });
+  const cls = got === max ? "ok" : got > 0 ? "mid" : "bad";
+  const head = got === max ? pick(["Brawo!", "Świetnie!", "Bezbłędnie!", "Super!", "Doskonale!"]) : got > 0 ? `Częściowo dobrze: ${got} z ${max} pkt.` : (q.group ? "Niestety nie – trzeba wybrać dobrze i odpowiedź, i uzasadnienie." : "Niestety nie.");
+  $("#fb").innerHTML = `<div class="fb ${cls}"><b>${head}</b><ul class="expl">${q.expl.map(s => `<li>${s}</li>`).join("")}</ul></div>`;
+  cur.done = true; $("#chk").textContent = ST.i + 1 < ST.qs.length ? "Dalej ▶" : "Zobacz wynik 🏁"; $("#chk").focus();
+}
+function hint(m) { $("#fb").innerHTML = `<div class="fb mid">${m}</div>`; }
+const GRADES = [[96, "celujący", "🏆"], [86, "bardzo dobry", "🌟"], [71, "dobry", "👍"], [51, "dostateczny", "🙂"], [31, "dopuszczający", "📚"], [0, "niedostateczny", "💪"]];
+function results() {
+  cur = null;
+  const p = Math.round(ST.got / ST.max * 100), g = GRADES.find(x => p >= x[0]), mode = ST.mode;
+  const key = mode === "test" ? "fig5_hist_test" : "fig5_hist_cw";
+  const d = new Date(), h = store.get(key, []);
+  h.unshift({ d: d.toLocaleDateString("pl-PL") + " " + d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }), p, g: g[1] }); store.set(key, h.slice(0, 8));
+  const wrong = ST.log.filter(l => l.got < l.max);
+  $("#app").innerHTML = `
+  <div class="card" style="text-align:center"><h2>${mode === "test" ? "Koniec sprawdzianu!" : "Koniec!"}</h2><div style="font-size:42px">${g[2]}</div><div class="big">${p}%</div>
+    <div style="font-size:20px;font-weight:800">Ocena: ${g[1]}</div><div class="small">${fmt(ST.got)} / ${ST.max} pkt</div></div>
+  <div class="actions center">
+    ${wrong.length ? `<button class="btn warm" id="again" type="button">Podobne zadania jeszcze raz (${wrong.length})</button>` : ""}
+    <button class="btn" id="newq" type="button">${mode === "test" ? "Nowy sprawdzian" : "Jeszcze raz"}</button><button class="btn sec" id="menu" type="button">Menu</button>
+  </div>
+  ${wrong.length ? `<div class="card"><h2>Do poprawki</h2>${wrong.map(l => `<div class="rev"><b>Zadanie ${l.q.ti + 1}. ${TASKS[l.q.ti].name}</b> <span class="small">(${l.got}/${l.max} pkt)</span>${l.q.group ? `<div class="c">Poprawnie: ${l.q.parts.map(ansTxt).join(", ")}</div>` : `<div class="c">${l.wrong.join("<br>")}</div>`}</div>`).join("")}</div>`
+                 : `<div class="card" style="text-align:center">Wszystko bezbłędnie – gratulacje! 🎉</div>`}`;
+  if (wrong.length) $("#again").onclick = () => begin(wrong.map(l => make(l.q.ti)), "cw");
+  const last = ST.qs.map(q => q.ti);
+  $("#newq").onclick = () => mode === "test" ? begin(TASKS.map((_, i) => make(i)), "test") : begin(last.map(make), "cw");
+  $("#menu").onclick = () => setTab(store.get("fig5_tab", "test"), true);
+  window.scrollTo(0, 0);
+}
+
+// ===================== ZAKŁADKI =====================
+function setTab(t, force) {
+  if (!force && ST && ST.log.length && ST.i < ST.qs.length && !confirm("Przerwać? Wynik nie zostanie zapisany.")) return;
+  store.set("fig5_tab", t);
+  $$(".tab").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  ST = null; cur = null;
+  ({ test: testMenu, cwicz: practiceMenu, sciaga: cheat }[t] || testMenu)();
+  window.scrollTo(0, 0);
+}
+$$(".tab").forEach(b => b.onclick = () => setTab(b.dataset.t));
+setTab(store.get("fig5_tab", "test"), true);
+</script>
+</body>
+</html>
